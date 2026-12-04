@@ -16,18 +16,26 @@ import { bookingsRouter } from './routes/bookings.ts';
 import { errorHandler, notFound } from './middleware/errors.ts';
 import { createMailer, type Mailer } from './mail/mailer.ts';
 import { createPayments, type Payments } from './payments/providers.ts';
+import { adminRouter } from './admin/router.ts';
+import type { LoginLimits } from './admin/authRoutes.ts';
+import { serveUploads } from './admin/uploads.ts';
+import { localDiskStorage, type Storage } from './storage/storage.ts';
 
 export interface AppDeps {
   mailer?: Mailer;
   payments?: Payments;
   /** Overrides FORM_RATE_LIMIT (submissions per IP per 15 minutes). */
   formRateLimit?: number;
+  storage?: Storage;
+  /** Failed admin sign-ins allowed per 15 minutes. */
+  loginLimits?: LoginLimits;
 }
 
 export function createApp(env: Env, deps: AppDeps = {}): Express {
   const app = express();
   const mailer = deps.mailer ?? createMailer(env);
   const payments = deps.payments ?? createPayments(env);
+  const storage = deps.storage ?? localDiskStorage(env.UPLOAD_DIR);
 
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
@@ -42,6 +50,8 @@ export function createApp(env: Env, deps: AppDeps = {}): Express {
       limit: env.NODE_ENV === 'test' ? 10_000 : 300,
       standardHeaders: 'draft-7',
       legacyHeaders: false,
+      // The admin API has its own login limits and requires a session for everything else.
+      skip: (req) => req.path.startsWith('/admin/'),
     }),
   );
 
@@ -63,6 +73,8 @@ export function createApp(env: Env, deps: AppDeps = {}): Express {
   app.use('/api/rates', ratesRouter);
   app.use('/api/enquiries', enquiriesRouter(env, mailer, formLimiter));
   app.use('/api/bookings', bookingsRouter(env, mailer, payments, formLimiter));
+  app.use('/api/admin', adminRouter(env, storage, deps.loginLimits ?? { perIp: 20, perEmail: 5 }));
+  app.use('/uploads', serveUploads(env.UPLOAD_DIR));
 
   app.use('/api', notFound);
   app.use(errorHandler);

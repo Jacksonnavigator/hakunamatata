@@ -5,6 +5,8 @@ export default defineConfig({
     environment: 'node',
     include: ['test/**/*.test.ts'],
     globalSetup: ['test/global-setup.ts'],
+    // Test files share one SQLite database; run them one at a time so counts are deterministic.
+    fileParallelism: false,
     env: {
       NODE_ENV: 'test',
       CLIENT_ORIGIN: 'http://localhost:5173',

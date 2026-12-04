@@ -12,8 +12,8 @@ export default function setup(): void {
   const env = {
     ...process.env,
     DATABASE_URL: 'file:./test.db',
-    ADMIN_EMAIL: '',
-    ADMIN_PASSWORD: '',
+    ADMIN_EMAIL: 'admin@example.test',
+    ADMIN_PASSWORD: 'test-admin-password-123',
   };
   for (const f of ['test.db', 'test.db-journal']) rmSync(join(serverDir, 'prisma', f), { force: true });
 

@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import type { RouteObject } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import NotFoundPage from '@/pages/NotFoundPage';
@@ -18,7 +18,32 @@ const PlanSafariPage = lazy(() => import('@/pages/PlanSafariPage'));
 const BookPage = lazy(() => import('@/pages/BookPage'));
 const BookingConfirmationPage = lazy(() => import('@/pages/BookingConfirmationPage'));
 
+// Admin (noindex, not in the nav or sitemap; the server guards every /api/admin route).
+const AdminLayout = lazy(() => import('@/admin/AdminLayout'));
+const AdminLoginPage = lazy(() => import('@/admin/pages/LoginPage'));
+const AdminDashboardPage = lazy(() => import('@/admin/pages/DashboardPage'));
+const AdminInboxPage = lazy(() => import('@/admin/pages/InboxPage'));
+const AdminLeadDetailPage = lazy(() => import('@/admin/pages/LeadDetailPage'));
+const AdminPasswordPage = lazy(() => import('@/admin/pages/PasswordPage'));
+const AdminResourceListPage = lazy(() => import('@/admin/pages/ResourcePages').then((m) => ({ default: m.ResourceListPage })));
+const AdminResourceEditPage = lazy(() => import('@/admin/pages/ResourcePages').then((m) => ({ default: m.ResourceEditPage })));
+
+const AdminSuspense = ({ children }: { children: ReactNode }) => <Suspense fallback={null}>{children}</Suspense>;
+
 export const routes: RouteObject[] = [
+  { path: '/admin/login', element: <AdminSuspense><AdminLoginPage /></AdminSuspense> },
+  {
+    path: '/admin',
+    element: <AdminSuspense><AdminLayout /></AdminSuspense>,
+    children: [
+      { index: true, element: <AdminDashboardPage /> },
+      { path: 'inbox/:kind', element: <AdminInboxPage /> },
+      { path: 'inbox/:kind/:id', element: <AdminLeadDetailPage /> },
+      { path: 'password', element: <AdminPasswordPage /> },
+      { path: ':resource', element: <AdminResourceListPage /> },
+      { path: ':resource/:id', element: <AdminResourceEditPage /> },
+    ],
+  },
   {
     path: '/',
     element: <Layout />,

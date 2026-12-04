@@ -17,9 +17,12 @@ export const slug = z
 
 export const slugParams = z.object({ slug });
 
-/** Sets public cache headers for read-only content. */
-export function cachePublic(res: Response, seconds = 60): void {
-  res.set('Cache-Control', `public, max-age=${seconds}`);
+/**
+ * Public content may be cached but must be revalidated (ETag) on every use, so admin edits show on
+ * the next page load without a restart.
+ */
+export function cachePublic(res: Response): void {
+  res.set('Cache-Control', 'public, no-cache');
 }
 
 export function notFoundError(what: string): HttpError {
