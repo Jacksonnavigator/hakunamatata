@@ -30,6 +30,17 @@ Everything below is placeholder or draft content in the seed data. Search the co
 - [ ] All 36 seasonal rate rows (4 categories × 3 styles × 3 seasons). These are placeholder base prices
       per person per day, with season months and multipliers (`server/prisma/seed-data/misc.ts`).
 
+## Page copy
+
+- [ ] Hero text, intros, "why us" points and section copy for Home, Safaris, Parks, Kilimanjaro and
+      Zanzibar (`server/src/content/pages.ts`). Brand facts come from the brief; the rest is draft copy.
+- [ ] Zanzibar section copy: Stone Town, Beaches, Mnemba Atoll, Jozani Forest.
+
+## Photography
+
+- [ ] Every image under `client/public/images/` is a generated SVG placeholder
+      (`npm run images:placeholders`). Replace them with real photos (and update the seed paths from `.svg`).
+
 ## Other
 
 - [ ] The 3 testimonials are labelled placeholders. Replace them with real, consented reviews before launch.

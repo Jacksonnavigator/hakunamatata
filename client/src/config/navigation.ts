@@ -1,4 +1,5 @@
 // Site structure (information architecture). Page content itself comes from the API.
+import { isLive } from './livePaths';
 
 export interface NavLink {
   label: string;
@@ -27,7 +28,7 @@ export const mainNav: NavItem[] = [
         links: [
           { label: 'All safaris', to: '/safaris', description: 'Filter by park, length, style and budget' },
           { label: 'Plan My Safari', to: '/plan-my-safari', description: 'A tailor-made trip with an instant estimate' },
-          { label: 'Safari & beach combo', to: '/zanzibar/safari-beach-combo' },
+          { label: 'Safari & beach combo', to: '/safaris/safari-and-zanzibar-combo' },
         ],
       },
       {
@@ -126,3 +127,20 @@ export const footerNav: NavGroup[] = [
     ],
   },
 ];
+
+/** Navigation with links to unbuilt pages removed (see livePaths.ts). */
+function liveGroups(groups: NavGroup[]): NavGroup[] {
+  return groups
+    .map((g) => ({ ...g, links: g.links.filter((l) => isLive(l.to)) }))
+    .filter((g) => g.links.length > 0);
+}
+
+export const liveMainNav: NavItem[] = mainNav
+  .filter((item) => isLive(item.to))
+  .map((item) => (item.mega ? { ...item, mega: liveGroups(item.mega) } : item));
+
+export const liveFooterNav: NavGroup[] = liveGroups(footerNav);
+/** Header call to action. Falls back to the safari list until Plan My Safari ships. */
+export const primaryCta: NavLink = isLive('/plan-my-safari')
+  ? { label: 'Plan My Safari', to: '/plan-my-safari' }
+  : { label: 'Browse safaris', to: '/safaris' };

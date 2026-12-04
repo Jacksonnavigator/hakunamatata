@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { footerNav } from '@/config/navigation';
+import { liveFooterNav } from '@/config/navigation';
 import { site } from '@/config/site';
 import { Logo } from '@/components/ui/Logo';
 
@@ -18,7 +18,7 @@ export function Footer() {
             ))}
           </ul>
         </div>
-        {footerNav.map((group) => (
+        {liveFooterNav.map((group) => (
           <nav key={group.heading} aria-label={group.heading}>
             <p className="mb-4 text-xs font-semibold tracking-[0.18em] text-sunset-300 uppercase">{group.heading}</p>
             <ul className="space-y-2">

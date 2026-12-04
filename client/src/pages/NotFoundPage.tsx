@@ -1,13 +1,10 @@
-import { Helmet } from 'react-helmet-async';
+import { Seo } from '@/components/Seo';
 import { ButtonLink } from '@/components/ui/Button';
 
 export default function NotFoundPage() {
   return (
-    <section className="container-page py-28 text-center">
-      <Helmet>
-        <title>Page not found | Hakuna Matata Tanzania</title>
-        <meta name="robots" content="noindex" />
-      </Helmet>
+    <section className="container-page py-28 text-center" data-page="not-found">
+      <Seo title="Page not found" description="The page you were looking for could not be found." noindex />
       <p className="eyebrow mb-4">404</p>
       <h1 className="text-4xl md:text-6xl">This trail goes nowhere.</h1>
       <p className="mx-auto mt-5 max-w-md text-lg text-ink-700">

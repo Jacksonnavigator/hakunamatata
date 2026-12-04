@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Kilimanjaro Lemosho Route, 8 Days · 2 (placeholder image)">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece0c9"/><stop offset="1" stop-color="#e9c57a"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#s)"/>
+<circle cx="442" cy="360" r="110" fill="#e9c57a" opacity=".9"/>
+<path d="M0 582 Q400 462 800 582 T1600 542 V900 H0Z" fill="#6e3d21" opacity=".85"/>
+<path d="M0 700 Q500 620 1000 700 T1600 680 V900 H0Z" fill="#142619"/>
+</svg>

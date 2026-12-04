@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Rumanyika-Karagwe National Park (placeholder image)">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c57a"/><stop offset="1" stop-color="#d9a441"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#s)"/>
+<circle cx="444" cy="360" r="110" fill="#d9a441" opacity=".9"/>
+<path d="M0 544 Q400 424 800 544 T1600 504 V900 H0Z" fill="#8a4f2b" opacity=".85"/>
+<path d="M0 700 Q500 620 1000 700 T1600 680 V900 H0Z" fill="#1f3a2b"/>
+</svg>

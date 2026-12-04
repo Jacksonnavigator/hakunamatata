@@ -15,7 +15,7 @@ async function seedParks() {
       name: p.name, circuit: p.circuit, type: p.type, summary: p.summary,
       description: `${p.summary}\n\n${PLACEHOLDER_COPY}`,
       wildlife: p.wildlife, bestMonths: p.bestMonths, activities: p.activities,
-      heroImage: `/images/parks/${p.slug}.jpg`, sortOrder: i, isPlaceholder: true,
+      heroImage: `/images/parks/${p.slug}.svg`, sortOrder: i, isPlaceholder: true,
     };
     await prisma.park.upsert({ where: { slug: p.slug }, update: data, create: { slug: p.slug, ...data } });
   }
@@ -27,7 +27,7 @@ async function seedRoutes() {
       name: r.name, minDays: r.minDays, maxDays: r.maxDays, successRate: r.successRate, difficulty: r.difficulty,
       summary: r.summary, description: `${r.summary}\n\n${PLACEHOLDER_COPY}`,
       itinerary: [], packingList: defaultPackingList,
-      heroImage: `/images/kilimanjaro/${r.slug}.jpg`, sortOrder: i, isPlaceholder: true,
+      heroImage: `/images/kilimanjaro/${r.slug}.svg`, sortOrder: i, isPlaceholder: true,
     };
     await prisma.kilimanjaroRoute.upsert({ where: { slug: r.slug }, update: data, create: { slug: r.slug, ...data } });
   }
@@ -42,8 +42,8 @@ async function seedTours() {
       fromPriceUsd: t.fromPriceUsd, priceConfirmed: t.priceConfirmed,
       highlights: t.highlights, itinerary: t.itinerary as object[],
       inclusions: defaultInclusions, exclusions: defaultExclusions, faqs: defaultFaqs,
-      gallery: [1, 2, 3].map((n) => ({ src: `/images/tours/${t.slug}-${n}.jpg`, alt: `${t.title} photo ${n}` })),
-      heroImage: `/images/tours/${t.slug}.jpg`, featured: t.featured, published: true,
+      gallery: [1, 2, 3].map((n) => ({ src: `/images/tours/${t.slug}-${n}.svg`, alt: `${t.title} photo ${n}` })),
+      heroImage: `/images/tours/${t.slug}.svg`, featured: t.featured, published: true,
       isPlaceholder: true, sortOrder: i, routeId: route?.id ?? null,
     };
     const parksConnect = t.parkSlugs.map((slug) => ({ slug }));
@@ -71,7 +71,7 @@ async function seedContent() {
     await prisma.testimonial.createMany({ data: testimonials.map((t) => ({ ...t, isPlaceholder: true })) });
   }
   for (const b of blogPosts) {
-    const data = { ...b, coverImage: `/images/blog/${b.slug}.jpg`, author: 'Hakuna Matata Tanzania', isPlaceholder: true };
+    const data = { ...b, coverImage: `/images/blog/${b.slug}.svg`, author: 'Hakuna Matata Tanzania', isPlaceholder: true };
     await prisma.blogPost.upsert({ where: { slug: b.slug }, update: data, create: data });
   }
 }

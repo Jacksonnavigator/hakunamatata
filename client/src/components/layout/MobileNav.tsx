@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import type { NavItem } from '@/config/navigation';
+import { primaryCta, type NavItem } from '@/config/navigation';
 import { ButtonLink } from '@/components/ui/Button';
 import { site } from '@/config/site';
 
@@ -82,8 +82,8 @@ export function MobileNav({ items, open, onClose }: MobileNavProps) {
           </ul>
         </nav>
         <div className="mt-8 space-y-4">
-          <ButtonLink to="/plan-my-safari" size="lg" className="w-full">
-            Plan My Safari
+          <ButtonLink to={primaryCta.to} size="lg" className="w-full">
+            {primaryCta.label}
           </ButtonLink>
           <p className="text-sm text-ink-500">{site.pricingNote}</p>
         </div>

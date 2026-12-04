@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Ibanda-Kyerwa National Park (placeholder image)">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dccaa6"/><stop offset="1" stop-color="#c48a26"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#s)"/>
+<circle cx="867" cy="360" r="110" fill="#c48a26" opacity=".9"/>
+<path d="M0 527 Q400 407 800 527 T1600 487 V900 H0Z" fill="#2f5a41" opacity=".85"/>
+<path d="M0 700 Q500 620 1000 700 T1600 680 V900 H0Z" fill="#1f3a2b"/>
+</svg>

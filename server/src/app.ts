@@ -5,6 +5,11 @@ import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
 import type { Env } from './config/env.ts';
 import { healthRouter } from './routes/health.ts';
+import { toursRouter } from './routes/tours.ts';
+import { parksRouter } from './routes/parks.ts';
+import { kilimanjaroRouter } from './routes/kilimanjaro.ts';
+import { testimonialsRouter } from './routes/testimonials.ts';
+import { pagesRouter } from './routes/pages.ts';
 import { errorHandler, notFound } from './middleware/errors.ts';
 
 export function createApp(env: Env): Express {
@@ -27,6 +32,11 @@ export function createApp(env: Env): Express {
   );
 
   app.use('/api/health', healthRouter);
+  app.use('/api/tours', toursRouter);
+  app.use('/api/parks', parksRouter);
+  app.use('/api/kilimanjaro', kilimanjaroRouter);
+  app.use('/api/testimonials', testimonialsRouter);
+  app.use('/api/pages', pagesRouter);
 
   app.use('/api', notFound);
   app.use(errorHandler);
