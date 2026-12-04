@@ -1,5 +1,5 @@
 import type { ErrorRequestHandler, RequestHandler } from 'express';
-import { ZodError } from 'zod';
+import { ZodError, z } from 'zod';
 
 export class HttpError extends Error {
   readonly status: number;
@@ -15,7 +15,7 @@ export const notFound: RequestHandler = (_req, res) => {
 
 export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   if (err instanceof ZodError) {
-    res.status(400).json({ error: 'Validation failed', issues: err.flatten() });
+    res.status(400).json({ error: 'Validation failed', issues: z.flattenError(err) });
     return;
   }
   if (err instanceof HttpError) {
