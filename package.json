@@ -21,6 +21,7 @@
     "typecheck": "npm run typecheck -w server && npm run typecheck -w client",
     "test": "npm run test -w server && npm run test -w client",
     "check:pages": "node scripts/check-pages.mjs",
+    "e2e:forms": "node scripts/e2e-forms.mjs",
     "images:placeholders": "node scripts/placeholder-images.mjs"
   },
   "allowScripts": {

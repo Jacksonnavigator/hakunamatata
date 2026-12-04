@@ -30,6 +30,16 @@ Everything below is placeholder or draft content in the seed data. Search the co
 - [ ] All 36 seasonal rate rows (4 categories × 3 styles × 3 seasons). These are placeholder base prices
       per person per day, with season months and multipliers (`server/prisma/seed-data/misc.ts`).
 
+## Pricing rules and payments (`server/src/shared/estimate.ts`)
+
+- [ ] Children's rate: currently 50% of the adult rate, for under-16s.
+- [ ] Solo supplement: currently 1.3 × the rate for a single traveller.
+- [ ] Estimate range shown to customers: currently −10% / +15% around the computed figure.
+- [ ] How interests map to rate tables (e.g. Kilimanjaro + safari is priced as a safari).
+- [ ] Deposit: currently 30% of the estimated total.
+- [ ] Bank details for deposits (`BANK_*` env vars). The deposit page shows a visible placeholder until they're set.
+- [ ] Whether card deposits are wanted (Stripe, currently off and test mode only).
+
 ## Page copy
 
 - [ ] Hero text, intros, "why us" points and section copy for Home, Safaris, Parks, Kilimanjaro and

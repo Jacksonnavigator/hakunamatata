@@ -51,7 +51,7 @@ describe('GET /api/testimonials', () => {
 });
 
 describe('GET /api/pages/:slug', () => {
-  it.each([['home'], ['safaris'], ['parks'], ['kilimanjaro'], ['zanzibar']])('returns %s', async (slug) => {
+  it.each([['home'], ['safaris'], ['parks'], ['kilimanjaro'], ['zanzibar'], ['rate-guide'], ['plan-my-safari'], ['book']])('returns %s', async (slug) => {
     const res = await api().get(`/api/pages/${slug}`);
     expect(res.status).toBe(200);
     expect(res.body.data).toMatchObject({ slug });

@@ -2,11 +2,43 @@ const BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
 
 export class ApiError extends Error {
   readonly status: number;
-  constructor(status: number, message: string) {
+  /** Field errors from a 400 "Validation failed" response, keyed by field name. */
+  readonly fieldErrors: Record<string, string[]>;
+  constructor(status: number, message: string, fieldErrors: Record<string, string[]> = {}) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
+    this.fieldErrors = fieldErrors;
   }
+}
+
+async function toApiError(res: Response): Promise<ApiError> {
+  try {
+    const body = (await res.json()) as { error?: string; issues?: { fieldErrors?: Record<string, string[]> } };
+    return new ApiError(res.status, body.error ?? res.statusText, body.issues?.fieldErrors ?? {});
+  } catch {
+    return new ApiError(res.status, res.statusText);
+  }
+}
+
+/** POST JSON to the API. Throws ApiError (with field errors on 400, status 429 when rate limited). */
+export async function apiPost<T>(path: string, body: unknown): Promise<T> {
+  const res = await fetch(`${BASE}/api${path}`, {
+    method: 'POST',
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw await toApiError(res);
+  return (await res.json()) as T;
+}
+
+/** User-facing message for a failed form submission. */
+export function submitErrorMessage(err: unknown): string {
+  if (err instanceof ApiError) {
+    if (err.status === 429) return err.message;
+    if (err.status === 400) return 'Some details need attention. Please check the highlighted fields.';
+  }
+  return 'We could not send your request. Please check your connection and try again.';
 }
 
 export const isNotFound = (err: unknown): boolean => err instanceof ApiError && err.status === 404;
@@ -19,14 +51,6 @@ export async function apiGet<T>(path: string, query?: Record<string, string | nu
   }
   const qs = params.toString();
   const res = await fetch(`${BASE}/api${path}${qs ? `?${qs}` : ''}`, { signal, headers: { Accept: 'application/json' } });
-  if (!res.ok) {
-    let message = res.statusText;
-    try {
-      message = ((await res.json()) as { error?: string }).error ?? message;
-    } catch {
-      // non-JSON error body
-    }
-    throw new ApiError(res.status, message);
-  }
+  if (!res.ok) throw await toApiError(res);
   return (await res.json()) as T;
 }

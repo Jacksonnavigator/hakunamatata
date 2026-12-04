@@ -138,3 +138,41 @@ export interface PageContent {
   sections: PageSection[];
   isPlaceholder: boolean;
 }
+
+export type SeasonLevel = 'LOW' | 'HIGH' | 'PEAK';
+
+export interface RateSeason {
+  category: TourCategory;
+  style: TourStyle;
+  level: SeasonLevel;
+  label: string;
+  months: number[];
+  pricePerPersonDayUsd: number;
+  notes: string | null;
+  confirmed: boolean;
+}
+
+export interface RatesResponse {
+  data: RateSeason[];
+  meta: { count: number; allConfirmed: boolean };
+}
+
+export interface BookingPublic {
+  reference: string;
+  tourTitle: string;
+  startDate: string;
+  adults: number;
+  children: number;
+  totalEstimateUsd: number;
+  depositUsd: number;
+  depositPercent: number;
+  status: string;
+  tour: { slug: string } | null;
+  bankTransfer: { kind: 'bank_transfer'; configured: boolean; details: { label: string; value: string }[] };
+  cardPayments: boolean;
+}
+
+export interface PlanSafariResult {
+  estimate: { lowUsd: number; highUsd: number; days: number } | null;
+  label: string;
+}

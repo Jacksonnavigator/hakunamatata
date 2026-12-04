@@ -2,9 +2,11 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { apiGet } from '@/lib/api';
 import type { TourApiQuery } from '@/lib/tourFilters';
 import type {
+  BookingPublic,
   ItemResponse,
   ListResponse,
   PageContent,
+  RatesResponse,
   ParkDetail,
   ParkSummary,
   RouteDetail,
@@ -64,4 +66,17 @@ export const usePage = (slug: string) =>
   useQuery({
     queryKey: ['page', slug],
     queryFn: ({ signal }) => apiGet<ItemResponse<PageContent>>(`/pages/${encodeURIComponent(slug)}`, undefined, signal),
+  });
+
+export const useRates = () =>
+  useQuery({
+    queryKey: ['rates'],
+    queryFn: ({ signal }) => apiGet<RatesResponse>('/rates', undefined, signal),
+  });
+
+export const useBooking = (reference: string) =>
+  useQuery({
+    queryKey: ['booking', reference],
+    queryFn: ({ signal }) => apiGet<ItemResponse<BookingPublic>>(`/bookings/${encodeURIComponent(reference)}`, undefined, signal),
+    staleTime: 0,
   });

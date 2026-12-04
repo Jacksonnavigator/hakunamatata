@@ -10,6 +10,10 @@ export default defineConfig({
       CLIENT_ORIGIN: 'http://localhost:5173',
       JWT_SECRET: 'test-only-secret-not-used-in-any-environment-000',
       DATABASE_URL: 'file:./test.db',
+      OWNER_EMAIL: 'owner@example.test',
+      SITE_URL: 'http://localhost:5173',
+      MAIL_TRANSPORT: 'log',
+      PAYMENTS_ENABLED: 'false',
     },
   },
 });

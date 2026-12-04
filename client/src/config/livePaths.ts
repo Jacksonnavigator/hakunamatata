@@ -11,6 +11,10 @@ export const livePatterns = [
   '/kilimanjaro',
   '/kilimanjaro/routes/:slug',
   '/zanzibar',
+  '/rate-guide',
+  '/plan-my-safari',
+  '/book',
+  '/book/confirmation/:reference',
 ] as const;
 
 export function isLive(to: string): boolean {

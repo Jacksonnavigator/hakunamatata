@@ -22,6 +22,16 @@ const schema = z.object({
   PAYMENTS_ENABLED: bool,
   STRIPE_SECRET_KEY: z.string().optional(),
   UPLOAD_DIR: z.string().default('uploads'),
+  // Public site URL used in email links
+  SITE_URL: z.url().default('http://localhost:5173'),
+  // Form endpoints: max submissions per IP per 15 minutes
+  FORM_RATE_LIMIT: z.coerce.number().int().positive().default(10),
+  // Deposit bank-transfer details. Unset values show a visible placeholder.
+  BANK_ACCOUNT_NAME: z.string().optional(),
+  BANK_NAME: z.string().optional(),
+  BANK_ACCOUNT_NUMBER: z.string().optional(),
+  BANK_SWIFT: z.string().optional(),
+  BANK_BRANCH: z.string().optional(),
 });
 
 export type Env = z.infer<typeof schema>;

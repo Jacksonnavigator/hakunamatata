@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { isNotFound } from '@/lib/api';
+import { ApiError, isNotFound } from '@/lib/api';
 import NotFoundPage from '@/pages/NotFoundPage';
 
 interface QueryStateProps<T> {
@@ -11,9 +11,12 @@ interface QueryStateProps<T> {
   children: (data: T) => ReactNode;
 }
 
-/** Loading / 404 / error / success switch for a detail query. A 404 renders the Not Found page. */
+/**
+ * Loading / 404 / error / success switch for a detail query. A 404, or a 400 for a malformed slug or
+ * reference in the URL, renders the Not Found page.
+ */
 export function QueryState<T>({ data, error, isPending, loading, children }: QueryStateProps<T>) {
-  if (isNotFound(error)) return <NotFoundPage />;
+  if (isNotFound(error) || (error instanceof ApiError && error.status === 400)) return <NotFoundPage />;
   if (error) return <ErrorMessage />;
   if (isPending || data === undefined) return <>{loading ?? <PageSkeleton />}</>;
   return <>{children(data)}</>;

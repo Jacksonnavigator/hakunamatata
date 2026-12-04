@@ -7,6 +7,7 @@ import { QueryState } from '@/components/QueryState';
 import { Prose } from '@/components/Prose';
 import { Faqs, Itinerary } from '@/components/Itinerary';
 import { Img } from '@/components/ui/Img';
+import { ButtonLink } from '@/components/ui/Button';
 import { useTour } from '@/hooks/queries';
 import { categoryLabel, formatDays, formatUsd, styleLabel } from '@/lib/format';
 import type { TourDetail } from '@/lib/types';
@@ -118,6 +119,14 @@ function TourView({ tour }: { tour: TourDetail }) {
             <p className="text-sm text-ink-500">{tour.priceConfirmed ? 'From' : 'Indicative price from'}</p>
             <p className="font-serif text-4xl text-acacia-900">{formatUsd(tour.fromPriceUsd)}</p>
             <p className="text-sm text-ink-500">per person, in US dollars (USD)</p>
+            <div className="mt-6 grid gap-3">
+              <ButtonLink to={`/book?tour=${encodeURIComponent(tour.slug)}`} className="w-full">
+                Request to book
+              </ButtonLink>
+              <ButtonLink to="/plan-my-safari" variant="ghost" className="w-full">
+                Plan a custom trip
+              </ButtonLink>
+            </div>
             <dl className="mt-6 space-y-3 border-t border-sand-200 pt-6 text-sm">
               <Fact label="Duration" value={formatDays(tour.durationDays)} />
               <Fact label="Style" value={styleLabel[tour.style]} />
