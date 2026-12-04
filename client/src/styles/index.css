@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+/* Design tokens — warm savanna palette.
+   Contrast checks (WCAG AA): ink-900 on sand-50 ≈ 15:1, acacia-800 on sand-50 ≈ 10:1,
+   sand-50 on acacia-800 ≈ 10:1, ink-900 on sunset-400 ≈ 8:1. */
+@theme {
+  --color-sand-50: #fbf8f2;
+  --color-sand-100: #f6efe3;
+  --color-sand-200: #ece0c9;
+  --color-sand-300: #dccaa6;
+
+  --color-earth-500: #a0623a;
+  --color-earth-600: #8a4f2b;
+  --color-earth-700: #6e3d21;
+
+  --color-acacia-600: #2f5a41;
+  --color-acacia-700: #264a35;
+  --color-acacia-800: #1f3a2b;
+  --color-acacia-900: #142619;
+
+  --color-sunset-300: #e9c57a;
+  --color-sunset-400: #d9a441;
+  --color-sunset-500: #c48a26;
+
+  --color-ink-500: #6b5f52;
+  --color-ink-700: #463c32;
+  --color-ink-900: #1f1a14;
+
+  --font-serif: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-sand-50 font-sans text-ink-900 antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif text-acacia-900;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    font-variation-settings: 'opsz' 96;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sunset-500;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) { padding-inline: 2rem; }
+  @media (width >= 80rem) { padding-inline: 3rem; }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-earth-600);
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}

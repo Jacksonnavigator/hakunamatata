@@ -1,0 +1,37 @@
+# Content to confirm with the client
+
+Everything below is placeholder or draft content in the seed data. Search the code for
+`TODO: confirm with client` to find each spot.
+
+## Parks and protected areas
+
+- [ ] **Ngorongoro is not a national park.** The site has 23 park pages: Tanzania's 22
+      national parks (TANAPA) plus the Ngorongoro Conservation Area, which is run separately by the
+      Ngorongoro Conservation Area Authority (NCAA). Please confirm you want Ngorongoro listed alongside
+      the national parks, and whether it should be labelled "Conservation Area" on the site.
+- [ ] Summaries, descriptions, wildlife lists, best months and activities for all 23 pages
+      (`server/prisma/seed-data/parks.ts`).
+- [ ] Photos for each park.
+
+## Tours
+
+- [ ] Itineraries, inclusions/exclusions, accommodation and meals for every tour
+      (`server/prisma/seed-data/tours.ts`).
+- [ ] Duration of the $890 Ngorongoro package.
+- [ ] **Combo tour price**: $5,400 for 10 days is a placeholder (`priceConfirmed: false`).
+- [ ] Tour highlights and FAQs.
+
+## Kilimanjaro routes
+
+- [ ] Success rates and difficulty ratings for all 5 routes.
+
+## Rates
+
+- [ ] All 36 seasonal rate rows (4 categories × 3 styles × 3 seasons). These are placeholder base prices
+      per person per day, with season months and multipliers (`server/prisma/seed-data/misc.ts`).
+
+## Other
+
+- [ ] The 3 testimonials are labelled placeholders. Replace them with real, consented reviews before launch.
+- [ ] The 3 blog posts are stubs (title, excerpt and outline only).
+- [ ] Real contact details: owner email, sending address, phone/WhatsApp.

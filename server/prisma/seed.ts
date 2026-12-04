@@ -1,0 +1,115 @@
+// Idempotent seed: safe to run repeatedly. Upserts by unique keys.
+// Admin password is read from ADMIN_PASSWORD; nothing secret is stored here.
+import { PrismaClient } from '@prisma/client';
+import bcrypt from 'bcrypt';
+import { parks } from './seed-data/parks.ts';
+import { defaultExclusions, defaultFaqs, defaultInclusions, defaultPackingList, routes, tours } from './seed-data/tours.ts';
+import { blogPosts, rates, testimonials } from './seed-data/misc.ts';
+
+const prisma = new PrismaClient();
+const PLACEHOLDER_COPY = 'Full description to be supplied by Hakuna Matata Tanzania.'; // TODO: confirm with client
+
+async function seedParks() {
+  for (const [i, p] of parks.entries()) {
+    const data = {
+      name: p.name, circuit: p.circuit, type: p.type, summary: p.summary,
+      description: `${p.summary}\n\n${PLACEHOLDER_COPY}`,
+      wildlife: p.wildlife, bestMonths: p.bestMonths, activities: p.activities,
+      heroImage: `/images/parks/${p.slug}.jpg`, sortOrder: i, isPlaceholder: true,
+    };
+    await prisma.park.upsert({ where: { slug: p.slug }, update: data, create: { slug: p.slug, ...data } });
+  }
+}
+
+async function seedRoutes() {
+  for (const [i, r] of routes.entries()) {
+    const data = {
+      name: r.name, minDays: r.minDays, maxDays: r.maxDays, successRate: r.successRate, difficulty: r.difficulty,
+      summary: r.summary, description: `${r.summary}\n\n${PLACEHOLDER_COPY}`,
+      itinerary: [], packingList: defaultPackingList,
+      heroImage: `/images/kilimanjaro/${r.slug}.jpg`, sortOrder: i, isPlaceholder: true,
+    };
+    await prisma.kilimanjaroRoute.upsert({ where: { slug: r.slug }, update: data, create: { slug: r.slug, ...data } });
+  }
+}
+
+async function seedTours() {
+  for (const [i, t] of tours.entries()) {
+    const route = t.routeSlug ? await prisma.kilimanjaroRoute.findUnique({ where: { slug: t.routeSlug } }) : null;
+    const data = {
+      title: t.title, category: t.category, style: t.style, durationDays: t.durationDays,
+      summary: t.summary, description: `${t.summary}\n\n${PLACEHOLDER_COPY}`,
+      fromPriceUsd: t.fromPriceUsd, priceConfirmed: t.priceConfirmed,
+      highlights: t.highlights, itinerary: t.itinerary as object[],
+      inclusions: defaultInclusions, exclusions: defaultExclusions, faqs: defaultFaqs,
+      gallery: [1, 2, 3].map((n) => ({ src: `/images/tours/${t.slug}-${n}.jpg`, alt: `${t.title} photo ${n}` })),
+      heroImage: `/images/tours/${t.slug}.jpg`, featured: t.featured, published: true,
+      isPlaceholder: true, sortOrder: i, routeId: route?.id ?? null,
+    };
+    const parksConnect = t.parkSlugs.map((slug) => ({ slug }));
+    await prisma.tour.upsert({
+      where: { slug: t.slug },
+      update: { ...data, parks: { set: parksConnect } },
+      create: { slug: t.slug, ...data, parks: { connect: parksConnect } },
+    });
+  }
+}
+
+async function seedRates() {
+  for (const r of rates) {
+    const data = { label: r.label, months: r.months, pricePerPersonDayUsd: r.pricePerPersonDayUsd, confirmed: false };
+    await prisma.rateSeason.upsert({
+      where: { category_style_level: { category: r.category, style: r.style, level: r.level } },
+      update: data,
+      create: { category: r.category, style: r.style, level: r.level, ...data },
+    });
+  }
+}
+
+async function seedContent() {
+  if ((await prisma.testimonial.count()) === 0) {
+    await prisma.testimonial.createMany({ data: testimonials.map((t) => ({ ...t, isPlaceholder: true })) });
+  }
+  for (const b of blogPosts) {
+    const data = { ...b, coverImage: `/images/blog/${b.slug}.jpg`, author: 'Hakuna Matata Tanzania', isPlaceholder: true };
+    await prisma.blogPost.upsert({ where: { slug: b.slug }, update: data, create: data });
+  }
+}
+
+async function seedAdmin() {
+  const email = process.env.ADMIN_EMAIL;
+  const password = process.env.ADMIN_PASSWORD;
+  if (!email || !password) {
+    console.warn('[seed] ADMIN_EMAIL / ADMIN_PASSWORD not set: skipping admin user.');
+    return;
+  }
+  if (password.length < 12) throw new Error('ADMIN_PASSWORD must be at least 12 characters.');
+  const passwordHash = await bcrypt.hash(password, 12);
+  await prisma.adminUser.upsert({
+    where: { email },
+    update: { passwordHash },
+    create: { email, name: 'Administrator', passwordHash },
+  });
+}
+
+async function main() {
+  await seedParks();
+  await seedRoutes();
+  await seedTours();
+  await seedRates();
+  await seedContent();
+  await seedAdmin();
+  const counts = {
+    parks: await prisma.park.count(), routes: await prisma.kilimanjaroRoute.count(), tours: await prisma.tour.count(),
+    rates: await prisma.rateSeason.count(), testimonials: await prisma.testimonial.count(),
+    blogPosts: await prisma.blogPost.count(), admins: await prisma.adminUser.count(),
+  };
+  console.log('[seed] done', counts);
+}
+
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  })
+  .finally(() => prisma.$disconnect());

@@ -1,0 +1,270 @@
+// Hakuna Matata Tanzania — data model.
+// Dev: SQLite. Production: change provider to "postgresql" and set DATABASE_URL.
+// List-like fields use Json so the same schema works on both databases.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Circuit {
+  NORTHERN
+  SOUTHERN
+  WESTERN
+  COASTAL
+}
+
+enum ParkType {
+  NATIONAL_PARK
+  CONSERVATION_AREA
+  GAME_RESERVE
+  MARINE_RESERVE
+}
+
+enum TourCategory {
+  SAFARI
+  KILIMANJARO
+  ZANZIBAR
+  COMBO
+}
+
+enum TourStyle {
+  BUDGET
+  MIDRANGE
+  LUXURY
+}
+
+enum SeasonLevel {
+  LOW
+  HIGH
+  PEAK
+}
+
+enum EnquiryType {
+  PLAN_MY_SAFARI
+  TOUR
+  CONTACT
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUOTED
+  CONFIRMED
+  LOST
+}
+
+model Park {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  name          String
+  circuit       Circuit
+  type          ParkType
+  summary       String
+  description   String
+  /// string[]
+  wildlife      Json
+  /// month numbers 1-12
+  bestMonths    Json
+  /// string[]
+  activities    Json
+  heroImage     String
+  sortOrder     Int      @default(0)
+  /// true while copy still needs client confirmation
+  isPlaceholder Boolean  @default(true)
+  tours         Tour[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([circuit])
+}
+
+model KilimanjaroRoute {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  name          String
+  minDays       Int
+  maxDays       Int
+  /// percent, 0-100
+  successRate   Int
+  /// 1 (easiest) to 5 (hardest)
+  difficulty    Int
+  summary       String
+  description   String
+  /// { day, title, description, elevationM?, hikingHours? }[]
+  itinerary     Json
+  /// { category, items: string[] }[]
+  packingList   Json
+  heroImage     String
+  sortOrder     Int      @default(0)
+  isPlaceholder Boolean  @default(true)
+  tours         Tour[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Tour {
+  id             String            @id @default(cuid())
+  slug           String            @unique
+  title          String
+  category       TourCategory
+  style          TourStyle
+  durationDays   Int
+  summary        String
+  description    String
+  fromPriceUsd   Int
+  /// true only for prices supplied by the client
+  priceConfirmed Boolean           @default(false)
+  /// string[]
+  highlights     Json
+  /// { day, title, description, accommodation?, meals? }[]
+  itinerary      Json
+  /// string[]
+  inclusions     Json
+  /// string[]
+  exclusions     Json
+  /// { question, answer }[]
+  faqs           Json
+  /// { src, alt }[]
+  gallery        Json
+  heroImage      String
+  featured       Boolean           @default(false)
+  published      Boolean           @default(true)
+  isPlaceholder  Boolean           @default(true)
+  sortOrder      Int               @default(0)
+  parks          Park[]
+  routeId        String?
+  route          KilimanjaroRoute? @relation(fields: [routeId], references: [id], onDelete: SetNull)
+  enquiries      Enquiry[]
+  bookings       Booking[]
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  @@index([category, published])
+}
+
+/// Seasonal per-person-per-day rates used by the Rate Guide and quote estimator.
+model RateSeason {
+  id                     String       @id @default(cuid())
+  category               TourCategory
+  style                  TourStyle
+  level                  SeasonLevel
+  label                  String
+  /// month numbers 1-12 covered by this season
+  months                 Json
+  /// price per person per day, USD, at 2 travellers sharing
+  pricePerPersonDayUsd   Int
+  notes                  String?
+  confirmed              Boolean      @default(false)
+  createdAt              DateTime     @default(now())
+  updatedAt              DateTime     @updatedAt
+
+  @@unique([category, style, level])
+}
+
+model Enquiry {
+  id               String      @id @default(cuid())
+  type             EnquiryType
+  status           LeadStatus  @default(NEW)
+  name             String
+  email            String
+  phone            String?
+  country          String?
+  arrivalDate      DateTime?
+  departureDate    DateTime?
+  adults           Int         @default(2)
+  children         Int         @default(0)
+  /// string[]
+  interests        Json?
+  budget           String?
+  accommodation    TourStyle?
+  message          String?
+  estimateLowUsd   Int?
+  estimateHighUsd  Int?
+  internalNotes    String?
+  tourId           String?
+  tour             Tour?       @relation(fields: [tourId], references: [id], onDelete: SetNull)
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model Booking {
+  id               String     @id @default(cuid())
+  reference        String     @unique
+  status           LeadStatus @default(NEW)
+  tourId           String?
+  tour             Tour?      @relation(fields: [tourId], references: [id], onDelete: SetNull)
+  tourTitle        String
+  startDate        DateTime
+  adults           Int
+  children         Int        @default(0)
+  name             String
+  email            String
+  phone            String?
+  country          String?
+  message          String?
+  totalEstimateUsd Int
+  depositUsd       Int
+  paymentProvider  String?
+  paymentRef       String?
+  internalNotes    String?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model Testimonial {
+  id            String    @id @default(cuid())
+  name          String
+  country       String?
+  rating        Int
+  quote         String
+  tripName      String?
+  travelDate    DateTime?
+  published     Boolean   @default(true)
+  /// placeholder reviews must never be shown as genuine
+  isPlaceholder Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model BlogPost {
+  id            String    @id @default(cuid())
+  slug          String    @unique
+  title         String
+  excerpt       String
+  /// Markdown-lite body: paragraphs separated by blank lines, "## " headings
+  body          String
+  category      String
+  coverImage    String
+  author        String
+  published     Boolean   @default(true)
+  publishedAt   DateTime  @default(now())
+  isPlaceholder Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([category, published])
+}
+
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
