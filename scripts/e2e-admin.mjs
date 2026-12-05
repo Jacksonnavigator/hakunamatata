@@ -8,12 +8,16 @@
 //  6. Change an enquiry's status and see the dashboard counts move
 //  7. Delete the e2e tour through the confirmation dialog; sign out; /admin requires login again
 // Usage: node scripts/e2e-admin.mjs [baseUrl] [--booked=<tour slug with a booking>]
+// Without baseUrl it starts its own API + client (lib/e2e-stack.mjs), so a dev-server restart cannot interfere.
 // Credentials: ADMIN_EMAIL / ADMIN_PASSWORD env vars, else server/.env. The password is never printed.
 import { readFileSync } from 'node:fs';
 import { launchPage, sleep } from './lib/cdp.mjs';
+import { startStack } from './lib/e2e-stack.mjs';
 
 const args = process.argv.slice(2);
-const base = (args.find((a) => !a.startsWith('--')) ?? 'http://localhost:5173').replace(/\/$/, '');
+const explicitBase = args.find((a) => !a.startsWith('--'));
+const stack = explicitBase ? null : await startStack('admin');
+const base = (explicitBase ?? stack.base).replace(/\/$/, '');
 const bookedSlug = args.find((a) => a.startsWith('--booked='))?.split('=')[1] ?? 'serengeti-6-day-safari';
 
 function credentials() {
@@ -241,6 +245,7 @@ await step('7. Delete the e2e tour via the confirmation dialog, then sign out', 
 
 collect();
 await page.close();
+stack?.stop();
 console.log(`\nUnexpected console errors / failed requests: ${consoleProblems.length}`);
 for (const p of consoleProblems) console.log(`  ${p}`);
 console.log(failures.length || consoleProblems.length ? `\nE2E ADMIN: FAILED (${failures.length} step(s))` : '\nE2E ADMIN: ALL PASSED');

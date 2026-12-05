@@ -7,15 +7,19 @@
 //  6. WhatsApp button: prefilled link, accessible label, hidden while a form is on screen (mobile),
 //     absent on admin pages, hidden when printing
 //  7. FAQ accordion works from the keyboard; Reviews page shows the sample label and no Review JSON-LD
-// Usage: node scripts/e2e-content.mjs [baseUrl] --mail-log=<dev server log file>
-// The dev server must use MAIL_TRANSPORT=log so emails (and unsubscribe links) appear in the log.
+// Usage: node scripts/e2e-content.mjs   (starts its own API + client, see lib/e2e-stack.mjs; the API log is the mail log)
+//    or: node scripts/e2e-content.mjs <baseUrl> --mail-log=<dev server log file>   (a running dev server that uses
+//        MAIL_TRANSPORT=log, so emails and unsubscribe links appear in the log)
 import { readFileSync } from 'node:fs';
 import { launchPage, sleep } from './lib/cdp.mjs';
+import { startStack } from './lib/e2e-stack.mjs';
 
 const args = process.argv.slice(2);
-const base = (args.find((a) => !a.startsWith('--')) ?? 'http://localhost:5173').replace(/\/$/, '');
-const mailLog = args.find((a) => a.startsWith('--mail-log='))?.split('=').slice(1).join('=');
-if (!mailLog) throw new Error('Pass --mail-log=<path to the dev server log>');
+const explicitBase = args.find((a) => !a.startsWith('--'));
+const stack = explicitBase ? null : await startStack('content');
+const base = (explicitBase ?? stack.base).replace(/\/$/, '');
+const mailLog = args.find((a) => a.startsWith('--mail-log='))?.split('=').slice(1).join('=') ?? stack?.apiLog;
+if (!mailLog) throw new Error('Pass --mail-log=<path to the dev server log> when testing a running server');
 
 const run = Date.now().toString(36);
 const emails = { contact: `e2e-contact-${run}@example.test`, news: `e2e-news-${run}@example.test` };
@@ -237,6 +241,7 @@ await step('7. FAQ accordion (keyboard) and Reviews labelling', async () => {
 
 collect();
 await page.close();
+stack?.stop();
 console.log(`\nUnexpected console errors / failed requests: ${consoleProblems.length}`);
 for (const p of consoleProblems) console.log(`  ${p}`);
 console.log(failures.length || consoleProblems.length ? `\nE2E CONTENT: FAILED (${failures.length} step(s))` : '\nE2E CONTENT: ALL PASSED');
