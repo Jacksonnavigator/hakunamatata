@@ -6,6 +6,7 @@ import { credentials } from '@/config/brand';
 import { site } from '@/config/site';
 import { Logo } from '@/components/ui/Logo';
 import { useSiteInfo } from '@/hooks/queries';
+import { useMounted } from '@/hooks/useMounted';
 import { useMainNav } from './useMainNav';
 
 // Lazy: keeps zod and the form schemas out of the bundle every page loads.
@@ -14,6 +15,8 @@ const NewsletterSignup = lazy(() => import('@/components/NewsletterSignup').then
 const TBC = ({ children }: { children: string }) => <span className="italic text-sand-300">{children}</span>;
 
 export function Footer() {
+  // Build year in the prerendered HTML and the hydration render; the visitor's current year after mount.
+  const year = useMounted() ? new Date().getFullYear() : new Date(__BUILD_TIME__).getFullYear();
   const info = useSiteInfo().data?.data;
   const { hasDayTrips } = useMainNav();
   const columns = liveFooterNav.map((g) => ({ ...g, links: g.links.filter((l) => hasDayTrips || l.to !== DAY_TRIPS_PATH) }));
@@ -150,7 +153,7 @@ export function Footer() {
       <div className="border-t border-sand-50/10">
         <div className="container-page flex flex-col gap-3 py-6 text-sm text-sand-200 lg:flex-row lg:items-center lg:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.name}. 100% locally owned and operated.
+            © {year} {site.name}. 100% locally owned and operated.
           </p>
           <nav aria-label="Policies">
             <ul className="flex flex-wrap gap-x-5 gap-y-2">

@@ -21,7 +21,7 @@ export function TourCard({ tour, headingLevel = 'h3' }: { tour: TourSummary; hea
     <article className={card} data-trip-card={tour.category}>
       <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[4/5]">
         {/* Decorative: the title over the photo names the trip. */}
-        <Img src={tour.heroImage} alt="" sizes={CARD_SIZES} className={`h-full w-full ${zoom}`} />
+        <Img src={tour.heroImage} alt="" sizes={CARD_SIZES} deferred className={`h-full w-full ${zoom}`} />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-acacia-900/90 via-acacia-900/25 to-acacia-900/10" />
         <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-sand-50/95 px-3 py-1 text-sm font-semibold text-acacia-900 shadow-sm">
           <Clock aria-hidden="true" size={15} /> {formatDays(tour.durationDays)}
@@ -59,7 +59,7 @@ export function ParkCard({ park }: { park: ParkSummary }) {
   return (
     <article className={card}>
       <div className="relative aspect-[4/3] overflow-hidden">
-        <Img src={park.heroImage} alt="" sizes={CARD_SIZES} className={`h-full w-full ${zoom}`} />
+        <Img src={park.heroImage} alt="" sizes={CARD_SIZES} deferred className={`h-full w-full ${zoom}`} />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-acacia-900/90 via-acacia-900/20 to-transparent" />
         {park.unescoSite && <UnescoBadge className="absolute top-3 left-3" />}
         <div className="absolute right-5 bottom-4 left-5 text-sand-50">
@@ -100,7 +100,7 @@ export function RouteCard({ route }: { route: RouteSummary }) {
   return (
     <article className={card}>
       <div className="aspect-[16/9] overflow-hidden">
-        <Img src={route.heroImage} alt="" sizes={CARD_SIZES} className={`h-full w-full ${zoom}`} />
+        <Img src={route.heroImage} alt="" sizes={CARD_SIZES} deferred className={`h-full w-full ${zoom}`} />
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-xl">

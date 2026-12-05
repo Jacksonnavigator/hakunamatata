@@ -20,6 +20,16 @@
   font-weight: 600 700;
   size-adjust: 76.5%;
 }
+/* Metric-matched fallback for Inter: Arial with Inter's width and vertical metrics, so body text keeps its
+   line breaks and height when the web font swaps in (Google Fonts loads with display=swap). */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 107.1%;
+  ascent-override: 90.5%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
 @theme {
   --color-sand-50: #fbf8f2;
   --color-sand-100: #f6efe3;
@@ -44,7 +54,7 @@
   --color-ink-900: #1f1a14;
 
   --font-serif: 'Fraunces', 'Fraunces Fallback', ui-serif, Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
 }

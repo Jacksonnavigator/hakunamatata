@@ -1,14 +1,12 @@
 import { Helmet } from 'react-helmet-async';
 import { Seo } from '@/components/Seo';
 import { PageHero } from '@/components/PageHero';
-import { QueryState } from '@/components/QueryState';
+import { CardGridSkeleton, QueryState } from '@/components/QueryState';
 import { Testimonials } from '@/components/Testimonials';
 import { usePage, useTestimonials } from '@/hooks/queries';
 import { site } from '@/config/site';
+import { organizationId, safeJson } from '@/lib/jsonLd';
 import type { Testimonial } from '@/lib/types';
-
-/** JSON for a <script> tag: "<" escaped so text can never close the script element. */
-const safeJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 
 /**
  * Review structured data, built ONLY from reviews marked verified in the database. Placeholder
@@ -21,6 +19,7 @@ export function reviewJsonLd(items: Testimonial[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'TravelAgency',
+    '@id': organizationId(),
     name: site.name,
     url: site.url,
     aggregateRating: { '@type': 'AggregateRating', ratingValue: avg.toFixed(1), reviewCount: verified.length, bestRating: 5, worstRating: 1 },
@@ -59,7 +58,7 @@ export default function ReviewsPage() {
                   Sample reviews, to be replaced with real guest reviews before launch.
                 </p>
               )}
-              {reviews.isPending && <p className="text-ink-500">Loading reviews…</p>}
+              {reviews.isPending && <CardGridSkeleton count={3} />}
               {reviews.isError && <p role="alert">We could not load reviews. Please try again.</p>}
               {reviews.data && items.length === 0 && <p className="text-ink-700">Reviews from our guests will appear here soon.</p>}
               {items.length > 0 && <Testimonials items={items} />}

@@ -9,6 +9,7 @@ import { Field, FormAlert, Honeypot, describedBy, inputClass } from '@/component
 import { ESTIMATE_LABEL } from '@/components/EstimatePanel';
 import { Button } from '@/components/ui/Button';
 import { usePage, useTours } from '@/hooks/queries';
+import { useMounted } from '@/hooks/useMounted';
 import { ApiError, apiPost, submitErrorMessage } from '@/lib/api';
 import { formatDays, formatUsd } from '@/lib/format';
 import { zodResolver } from '@/lib/zodResolver';
@@ -34,6 +35,8 @@ export default function BookPage() {
 
 function BookingForm() {
   const [params] = useSearchParams();
+  // "Today" is the visitor's date: set the date input's minimum after hydration.
+  const mounted = useMounted();
   const navigate = useNavigate();
   const tours = useTours();
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -101,7 +104,7 @@ function BookingForm() {
             </select>
           </Field>
           <Field id="startDate" label="Start date" error={err('startDate')}>
-            <input id="startDate" type="date" min={localToday()} className={inputClass} aria-invalid={!!err('startDate')} aria-describedby={describedBy('startDate', undefined, err('startDate'))} {...register('startDate')} />
+            <input id="startDate" type="date" min={mounted ? localToday() : undefined} className={inputClass} aria-invalid={!!err('startDate')} aria-describedby={describedBy('startDate', undefined, err('startDate'))} {...register('startDate')} />
           </Field>
         </fieldset>
 

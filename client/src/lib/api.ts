@@ -1,4 +1,9 @@
-const BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
+let BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
+
+/** Absolute API origin for server-side rendering (the prerenderer), where relative URLs cannot be fetched. */
+export function setApiBase(url: string) {
+  BASE = url.replace(/\/$/, '');
+}
 
 export class ApiError extends Error {
   readonly status: number;

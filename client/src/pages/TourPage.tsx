@@ -16,6 +16,7 @@ import { site } from '@/config/site';
 import { useSiteInfo, useTestimonials, useTour, useTours } from '@/hooks/queries';
 import { categoryLabel, formatDays, formatUsd, styleLabel } from '@/lib/format';
 import type { TourDetail } from '@/lib/types';
+import { faqPageJsonLd, touristTripJsonLd } from '@/lib/jsonLd';
 
 export default function TourPage() {
   const { slug = '' } = useParams();
@@ -50,7 +51,12 @@ function TourView({ tour }: { tour: TourDetail }) {
 
   return (
     <>
-      <Seo title={tour.title} description={tour.summary} image={tour.heroImage} />
+      <Seo
+        title={tour.title}
+        description={tour.summary}
+        image={tour.heroImage}
+        jsonLd={[touristTripJsonLd(tour, `/safaris/${tour.slug}`), faqPageJsonLd(tour.faqs)]}
+      />
       <PageHero eyebrow={`${categoryLabel[tour.category]} · ${styleLabel[tour.style]}`} title={tour.title} intro={tour.summary} image={tour.heroImage} imageAlt={tour.title} tall>
         <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sand-100">
           <span className="inline-flex items-center gap-2">

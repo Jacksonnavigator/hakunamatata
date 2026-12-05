@@ -4,6 +4,8 @@
 //  - one <h1>, a <title>, meta description and canonical on every page
 //  - no horizontal overflow at 375, 768 and 1440px
 //  - unknown or malformed slugs render the 404 page
+//  - 0 hydration warnings (run against the prerendered build: scripts/serve-dist.mjs); unique title and
+//    description on every indexable page
 // Usage: node scripts/check-pages.mjs [baseUrl] [--screenshots=dir]
 // Requires Chrome or Edge installed (set CHROME_PATH to override) and the dev or preview server running.
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -55,6 +57,7 @@ async function inspect(path, width) {
       description: document.querySelector('meta[name="description"]')?.content ?? '',
       canonical: document.querySelector('link[rel="canonical"]')?.href ?? '',
       robots: document.querySelector('meta[name="robots"]')?.content ?? '',
+      hydrated: document.documentElement.dataset.hydrated ?? null,
       overflow: doc.scrollWidth - doc.clientWidth,
       links: [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')),
       ids: [...document.querySelectorAll('[id]')].map((e) => e.id),
@@ -124,13 +127,27 @@ while (queue.length) {
 }
 
 const failures = [];
+const hydrationWarnings = [];
+const seenMeta = new Map();
+// React's hydration mismatch messages (development: "did not match" / "Hydration failed"; production:
+// errors #418, #423, #425), plus the [hydration] report from onRecoverableError in main.tsx.
+const HYDRATION = /hydrat|did not match|Minified React error #(418|423|425)|\[hydration\]/i;
 for (const [path, r] of results) {
   if (r.notFound) failures.push(`BROKEN LINK ${path} (linked from ${linkSources.get(path)})`);
   for (const p of r.problems) failures.push(`${path}: ${p}`);
   if (r.h1 !== 1) failures.push(`${path}: expected 1 <h1>, found ${r.h1}`);
   if (!r.title) failures.push(`${path}: missing <title>`);
   if (r.description.length < 20) failures.push(`${path}: missing/short meta description`);
-  if (!r.canonical) failures.push(`${path}: missing canonical`);
+  const indexable = !r.robots.includes('noindex');
+  if (indexable && !r.canonical) failures.push(`${path}: missing canonical`);
+  for (const p of r.problems) if (HYDRATION.test(p)) hydrationWarnings.push(`${path}: ${p.slice(0, 200)}`);
+  if (indexable && !path.includes('?')) {
+    for (const [kind, value] of [['title', r.title], ['description', r.description]]) {
+      const key = `${kind}:${value}`;
+      if (seenMeta.has(key)) failures.push(`${path}: same ${kind} as ${seenMeta.get(key)}`);
+      else seenMeta.set(key, path);
+    }
+  }
   for (const w of WIDTHS) if (r.overflow[w] > 0) failures.push(`${path}: horizontal overflow ${r.overflow[w]}px at ${w}px`);
   for (const id of new Set(r.duplicateIds)) failures.push(`${path}: duplicate id "${id}"`);
   for (const o of r.whatsappOverlaps) failures.push(`${path}: WhatsApp button covers ${o} at 375px`);
@@ -172,6 +189,9 @@ for (const p of results.keys()) {
 console.log(`Base: ${base}`);
 console.log(`Pages crawled: ${results.size} at ${WIDTHS.join('/')}px`);
 console.log(`By section: ${JSON.stringify(byPrefix)}`);
+const hydrated = [...results.values()].filter((r) => r.hydrated).length;
+console.log(`Hydrated from prerendered HTML: ${hydrated} of ${results.size} pages; hydration warnings: ${hydrationWarnings.length}`);
+for (const h of hydrationWarnings) console.log(`  HYDRATION ${h}`);
 console.log(`Internal links found: ${linkSources.size} unique paths, ${hashLinks.length} hash links`);
 console.log(`404 checks:\n${notFoundChecks.map((c) => `  ${c.path} -> ${c.notFound ? '404 page' : 'NOT 404'}${c.noindex ? ' (noindex)' : ''}`).join('\n')}`);
 if (failures.length) {
@@ -179,5 +199,5 @@ if (failures.length) {
   for (const f of failures) console.log(`  - ${f}`);
   process.exitCode = 1;
 } else {
-  console.log('\nAll checks passed: 0 broken internal links, 0 console errors, 0 overflow issues.');
+  console.log('\nAll checks passed: 0 broken internal links, 0 console errors, 0 hydration warnings, 0 overflow issues, no duplicate titles or descriptions.');
 }

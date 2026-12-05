@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type ImgHTMLAttributes } from 'react';
 import { Helmet } from 'react-helmet-async';
 import manifest from '@/generated/photos.json';
+import { useMounted } from '@/hooks/useMounted';
 
 /** One processed photo (see scripts/process-photos.mjs). */
 export interface Photo {
@@ -30,6 +31,12 @@ interface ImgProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'al
   priority?: boolean;
   /** Rendered slot width for srcset selection, e.g. "(min-width: 1024px) 33vw, 100vw". */
   sizes?: string;
+  /**
+   * Below-the-fold image (cards, carousels): left out of the prerendered HTML and requested only after
+   * hydration, so it never competes with the hero (LCP) image for bandwidth. The box keeps its size and
+   * shows the photo's colour meanwhile, so nothing shifts.
+   */
+  deferred?: boolean;
 }
 
 /**
@@ -38,8 +45,9 @@ interface ImgProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'al
  * photo's dominant colour as the background until it arrives. Without one: the SVG placeholder,
  * so a partially filled photo folder never shows a broken image.
  */
-export function Img({ src, alt, priority = false, sizes = '100vw', className = '', style, width, height, ...rest }: ImgProps) {
+export function Img({ src, alt, priority = false, deferred = false, sizes = '100vw', className = '', style, width, height, ...rest }: ImgProps) {
   const [failed, setFailed] = useState(false);
+  const mounted = useMounted();
   // If a processed file is missing on the server, fall back to the SVG instead of a broken image.
   const photo = failed ? undefined : photoFor(src);
   // A photo can carry its own alt text describing what it actually shows (e.g. the Shira Plateau
@@ -54,6 +62,9 @@ export function Img({ src, alt, priority = false, sizes = '100vw', className = '
     ...rest,
   };
 
+  if (deferred && !mounted) {
+    return <span aria-hidden="true" className={`block ${photo ? '' : 'bg-sand-200'} ${className}`} style={{ backgroundColor: photo?.color, ...style }} />;
+  }
   if (!photo) {
     return <img src={src} width={width ?? 1600} height={height ?? 900} style={style} {...common} />;
   }

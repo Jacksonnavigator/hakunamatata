@@ -9,6 +9,7 @@ import { ContactFields } from '@/components/form/ContactFields';
 import { Field, FieldError, FormAlert, Honeypot, describedBy, inputClass } from '@/components/form/Field';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { usePage, useRates } from '@/hooks/queries';
+import { useMounted } from '@/hooks/useMounted';
 import { ApiError, apiPost, submitErrorMessage } from '@/lib/api';
 import { formatUsd } from '@/lib/format';
 import type { PlanSafariResult } from '@/lib/types';
@@ -50,6 +51,8 @@ function PlanForm() {
   const firstRender = useRef(true);
   // Choices from the home hero planner (initial values only).
   const [params] = useSearchParams();
+  // "Today" is the visitor's date: set the date inputs' minimum after hydration.
+  const mounted = useMounted();
   const [prefill] = useState(() => readPlanPrefill(params));
 
   const {
@@ -201,10 +204,10 @@ function PlanForm() {
           {/* All steps stay mounted (hidden when inactive) so values persist and the resolver sees every field. */}
           <div hidden={current.id !== 'dates'} className="grid gap-5 sm:grid-cols-2">
             <Field id="arrivalDate" label="Arrival in Tanzania" error={err('arrivalDate')}>
-              <input id="arrivalDate" type="date" min={localToday()} className={inputClass} aria-invalid={!!err('arrivalDate')} aria-describedby={describedBy('arrivalDate', undefined, err('arrivalDate'))} {...register('arrivalDate')} />
+              <input id="arrivalDate" type="date" min={mounted ? localToday() : undefined} className={inputClass} aria-invalid={!!err('arrivalDate')} aria-describedby={describedBy('arrivalDate', undefined, err('arrivalDate'))} {...register('arrivalDate')} />
             </Field>
             <Field id="departureDate" label="Departure" error={err('departureDate')} hint={tripHint}>
-              <input id="departureDate" type="date" min={values.arrivalDate || localToday()} className={inputClass} aria-invalid={!!err('departureDate')} aria-describedby={describedBy('departureDate', tripHint, err('departureDate'))} {...register('departureDate')} />
+              <input id="departureDate" type="date" min={values.arrivalDate || (mounted ? localToday() : undefined)} className={inputClass} aria-invalid={!!err('departureDate')} aria-describedby={describedBy('departureDate', tripHint, err('departureDate'))} {...register('departureDate')} />
             </Field>
           </div>
 

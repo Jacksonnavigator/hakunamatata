@@ -4,10 +4,16 @@ import { Header } from './Header';
 import { Footer } from './Footer';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { HeaderOverlayProvider } from './headerOverlay';
+import { JsonLd } from '@/components/Seo';
+import { useSiteInfo } from '@/hooks/queries';
+import { travelAgencyJsonLd } from '@/lib/jsonLd';
+import { PageSkeleton } from '@/components/QueryState';
 
 export function Layout() {
+  const siteInfo = useSiteInfo();
   return (
     <HeaderOverlayProvider>
+    <JsonLd data={travelAgencyJsonLd(siteInfo.data?.data)} />
     <div className="flex min-h-screen flex-col">
       <a
         href="#main"
@@ -18,7 +24,7 @@ export function Layout() {
       <Header />
       {/* Top padding = fixed header height; full-bleed heroes slide back under it (headerOverlay.tsx). */}
       <main id="main" className="min-h-svh flex-1 pt-16 md:pt-20" tabIndex={-1}>
-        <Suspense fallback={<div className="container-page py-24 text-ink-500">Loading…</div>}>
+        <Suspense fallback={<PageSkeleton />}>
           <Outlet />
         </Suspense>
       </main>
