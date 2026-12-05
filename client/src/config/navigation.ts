@@ -124,6 +124,7 @@ export const footerNav: NavGroup[] = [
       { label: 'Privacy', to: '/privacy' },
       { label: 'Terms', to: '/terms' },
       { label: 'Cancellation Policy', to: '/cancellation-policy' },
+      { label: 'Photo credits', to: '/photo-credits' },
     ],
   },
 ];

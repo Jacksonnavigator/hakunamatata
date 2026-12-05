@@ -14,7 +14,7 @@ export function Layout() {
         Skip to content
       </a>
       <Header />
-      <main id="main" className="flex-1" tabIndex={-1}>
+      <main id="main" className="min-h-svh flex-1" tabIndex={-1}>
         <Suspense fallback={<div className="container-page py-24 text-ink-500">Loading…</div>}>
           <Outlet />
         </Suspense>

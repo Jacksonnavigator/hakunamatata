@@ -28,6 +28,7 @@ const ContactPage = lazy(() => import('@/pages/ContactPage'));
 const LegalPage = lazy(() => import('@/pages/LegalPage'));
 const SearchPage = lazy(() => import('@/pages/SearchPage'));
 const UnsubscribePage = lazy(() => import('@/pages/UnsubscribePage'));
+const PhotoCreditsPage = lazy(() => import('@/pages/PhotoCreditsPage'));
 
 // Admin (noindex, not in the nav or sitemap; the server guards every /api/admin route).
 const AdminLayout = lazy(() => import('@/admin/AdminLayout'));
@@ -84,6 +85,7 @@ export const routes: RouteObject[] = [
       { path: 'cancellation-policy', element: <LegalPage key="cancellation-policy" slug="cancellation-policy" /> },
       { path: 'search', element: <SearchPage /> },
       { path: 'newsletter/unsubscribe', element: <UnsubscribePage /> },
+      { path: 'photo-credits', element: <PhotoCreditsPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

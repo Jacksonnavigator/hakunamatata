@@ -28,6 +28,7 @@ export const livePatterns = [
   '/cancellation-policy',
   '/search',
   '/newsletter/unsubscribe',
+  '/photo-credits',
 ] as const;
 
 export function isLive(to: string): boolean {

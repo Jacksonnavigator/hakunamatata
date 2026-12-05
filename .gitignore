@@ -11,3 +11,8 @@ coverage/
 .vite/
 *.log
 .DS_Store
+
+# Original photos (processed versions in client/public/images are committed)
+client/photos/**/*.jpg
+client/photos/**/*.jpeg
+client/photos/**/*.png

@@ -24,7 +24,7 @@ function RouteView({ route }: { route: RouteDetail }) {
   return (
     <>
       <Seo title={`${route.name}, Kilimanjaro`} description={route.summary} image={route.heroImage} />
-      <PageHero eyebrow="Kilimanjaro route" title={route.name} intro={route.summary} image={route.heroImage} />
+      <PageHero eyebrow="Kilimanjaro route" title={route.name} intro={route.summary} image={route.heroImage} imageAlt={`Kilimanjaro, ${route.name}`} tall />
 
       <div className="container-page space-y-14 py-12 md:py-16">
         <nav aria-label="Breadcrumb" className="text-sm text-ink-500">

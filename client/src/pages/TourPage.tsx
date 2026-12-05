@@ -6,7 +6,7 @@ import { PageHero } from '@/components/PageHero';
 import { QueryState } from '@/components/QueryState';
 import { Prose } from '@/components/Prose';
 import { Faqs, Itinerary } from '@/components/Itinerary';
-import { Img } from '@/components/ui/Img';
+import { Gallery } from '@/components/Gallery';
 import { ButtonLink } from '@/components/ui/Button';
 import { useTour } from '@/hooks/queries';
 import { categoryLabel, formatDays, formatUsd, styleLabel } from '@/lib/format';
@@ -26,7 +26,7 @@ function TourView({ tour }: { tour: TourDetail }) {
   return (
     <>
       <Seo title={tour.title} description={tour.summary} image={tour.heroImage} />
-      <PageHero eyebrow={`${categoryLabel[tour.category]} · ${styleLabel[tour.style]}`} title={tour.title} intro={tour.summary} image={tour.heroImage} />
+      <PageHero eyebrow={`${categoryLabel[tour.category]} · ${styleLabel[tour.style]}`} title={tour.title} intro={tour.summary} image={tour.heroImage} imageAlt={tour.title} tall />
 
       <div className="container-page grid gap-12 py-12 md:py-16 lg:grid-cols-[1fr_20rem]">
         <div className="min-w-0 space-y-14">
@@ -94,13 +94,9 @@ function TourView({ tour }: { tour: TourDetail }) {
           {tour.gallery.length > 0 && (
             <section aria-labelledby="gallery">
               <h2 id="gallery" className="text-3xl">Gallery</h2>
-              <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
-                {tour.gallery.map((g) => (
-                  <li key={g.src}>
-                    <Img src={g.src} alt={g.alt} className="aspect-[4/3] w-full rounded-xl" />
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-6">
+                <Gallery images={tour.gallery} title={tour.title} />
+              </div>
             </section>
           )}
 

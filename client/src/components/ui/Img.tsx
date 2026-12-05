@@ -1,26 +1,91 @@
-import type { ImgHTMLAttributes } from 'react';
+import { useState, type CSSProperties, type ImgHTMLAttributes } from 'react';
+import { Helmet } from 'react-helmet-async';
+import manifest from '@/generated/photos.json';
 
-interface ImgProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt'> {
-  src: string;
-  alt: string;
-  /** Above-the-fold images load eagerly with high priority (LCP). */
-  priority?: boolean;
+/** One processed photo (see scripts/process-photos.mjs). */
+export interface Photo {
+  base: string;
+  widths: number[];
+  width: number;
+  height: number;
+  /** Dominant colour, shown while the photo loads */
+  color: string;
+  credit?: { author: string; licence?: string; url?: string };
 }
 
-/** Image with intrinsic size set (prevents layout shift) and lazy loading by default. */
-export function Img({ src, alt, priority = false, className = '', width = 1600, height = 900, ...rest }: ImgProps) {
+const photos = manifest as Record<string, Photo>;
+
+/** The processed photo for an image path from the database (e.g. /images/tours/x.svg), if one exists. */
+export const photoFor = (src: string): Photo | undefined => photos[src];
+export const allPhotos = (): [string, Photo][] => Object.entries(photos);
+
+const srcset = (p: Photo, ext: 'webp' | 'jpg') => p.widths.map((w) => `${p.base}-${w}.${ext} ${w}w`).join(', ');
+const fallbackSrc = (p: Photo) => `${p.base}-${p.widths.find((w) => w >= 960) ?? p.widths[p.widths.length - 1]}.jpg`;
+
+interface ImgProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt'> {
+  /** Image path as stored in the database. A processed photo is used when one exists; otherwise the SVG placeholder. */
+  src: string;
+  alt: string;
+  /** Above-the-fold image: eager, high fetch priority. */
+  priority?: boolean;
+  /** Rendered slot width for srcset selection, e.g. "(min-width: 1024px) 33vw, 100vw". */
+  sizes?: string;
+}
+
+/**
+ * Responsive image. Give it a fixed aspect-ratio box via className (e.g. "aspect-[4/3] w-full"),
+ * so nothing shifts while it loads. With a photo: <picture> with WebP and JPEG srcsets and the
+ * photo's dominant colour as the background until it arrives. Without one: the SVG placeholder,
+ * so a partially filled photo folder never shows a broken image.
+ */
+export function Img({ src, alt, priority = false, sizes = '100vw', className = '', style, width, height, ...rest }: ImgProps) {
+  const [failed, setFailed] = useState(false);
+  // If a processed file is missing on the server, fall back to the SVG instead of a broken image.
+  const photo = failed ? undefined : photoFor(src);
+  const common = {
+    alt,
+    loading: priority ? ('eager' as const) : ('lazy' as const),
+    decoding: priority ? ('sync' as const) : ('async' as const),
+    // React 18 does not know fetchPriority as a prop; pass the lowercase DOM attribute.
+    ...(priority ? { fetchpriority: 'high' } : {}),
+    className: `object-cover ${photo ? '' : 'bg-sand-200'} ${className}`,
+    ...rest,
+  };
+
+  if (!photo) {
+    return <img src={src} width={width ?? 1600} height={height ?? 900} style={style} {...common} />;
+  }
+  const bg: CSSProperties = { backgroundColor: photo.color, ...style };
   return (
-    <img
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      loading={priority ? 'eager' : 'lazy'}
-      decoding={priority ? 'sync' : 'async'}
-      // React 18 does not know fetchPriority as a prop; pass the lowercase DOM attribute.
-      {...(priority ? { fetchpriority: 'high' } : {})}
-      className={`bg-sand-200 object-cover ${className}`}
-      {...rest}
-    />
+    <picture className="contents">
+      <source type="image/webp" srcSet={srcset(photo, 'webp')} sizes={sizes} />
+      <img
+        src={fallbackSrc(photo)}
+        srcSet={srcset(photo, 'jpg')}
+        sizes={sizes}
+        width={width ?? photo.width}
+        height={height ?? photo.height}
+        style={bg}
+        {...common}
+        onError={() => setFailed(true)}
+      />
+    </picture>
+  );
+}
+
+/**
+ * Preloads the hero (LCP) image: the WebP srcset when a photo exists, else the SVG placeholder.
+ * Rendered once per page by the hero component.
+ */
+export function HeroPreload({ src, sizes = '100vw' }: { src: string; sizes?: string }) {
+  const photo = photoFor(src);
+  return (
+    <Helmet>
+      {photo ? (
+        <link rel="preload" as="image" type="image/webp" {...{ imagesrcset: srcset(photo, 'webp'), imagesizes: sizes, fetchpriority: 'high' }} />
+      ) : (
+        <link rel="preload" as="image" href={src} {...{ fetchpriority: 'high' }} />
+      )}
+    </Helmet>
   );
 }

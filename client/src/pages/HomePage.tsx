@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { Seo } from '@/components/Seo';
-import { PageHero } from '@/components/PageHero';
+import { HeroPreload, Img } from '@/components/ui/Img';
 import { QueryState, CardGridSkeleton } from '@/components/QueryState';
 import { CardGrid, ParkCard, TourCard } from '@/components/cards';
 import { Testimonials } from '@/components/Testimonials';
@@ -10,6 +10,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { primaryCta } from '@/config/navigation';
 import { isLive } from '@/config/livePaths';
 import { useParks, usePage, useTestimonials, useTours } from '@/hooks/queries';
+import type { PageContent } from '@/lib/types';
 
 export default function HomePage() {
   const page = usePage('home');
@@ -18,33 +19,7 @@ export default function HomePage() {
       {(content) => (
         <>
           <Seo title={content.metaTitle} description={content.metaDescription} image={content.heroImage} appendSiteName={false} />
-          <PageHero eyebrow={content.eyebrow} title={content.title} intro={content.intro} image={content.heroImage}>
-            <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
-              <ButtonLink to={primaryCta.to} size="lg">
-                {primaryCta.label}
-              </ButtonLink>
-              <ButtonLink to="/kilimanjaro" size="lg" variant="light">
-                Climb Kilimanjaro
-              </ButtonLink>
-            </div>
-          </PageHero>
-
-          <section aria-labelledby="why-heading" className="border-b border-sand-200 bg-sand-100">
-            <div className="container-page py-14 md:py-20">
-              <h2 id="why-heading" className="sr-only">
-                Why travel with us
-              </h2>
-              <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                {content.features.map((f) => (
-                  <li key={f.title}>
-                    <h3 className="text-xl">{f.title}</h3>
-                    <p className="mt-2 text-ink-700">{f.body}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-
+          <HomeHero content={content} />
           <FeaturedTours />
 
           <section aria-labelledby="destinations-heading" className="bg-acacia-900 text-sand-50">
@@ -52,27 +27,33 @@ export default function HomePage() {
               <h2 id="destinations-heading" className="text-3xl !text-sand-50 md:text-5xl">
                 Where would you like to go?
               </h2>
-              <ul className="mt-10 grid gap-6 md:grid-cols-3">
+              <ul className="mt-10 grid gap-5 md:grid-cols-3">
                 {content.sections
                   .filter((s) => isLive(`/${s.id}`))
                   .map((s) => (
                     <li key={s.id}>
                       <Link
                         to={`/${s.id}`}
-                        className="group block h-full rounded-2xl border border-sand-50/15 p-6 transition-colors hover:bg-sand-50/5"
+                        className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl p-6 ring-sunset-400 focus-visible:ring-4 focus-visible:outline-none md:aspect-[3/4] lg:aspect-[4/5]"
                       >
-                        <h3 className="flex items-center justify-between text-2xl !text-sand-50">
+                        <Img
+                          src={`/images/pages/${s.id}.svg`}
+                          alt=""
+                          sizes="(min-width: 768px) 33vw, 100vw"
+                          className="absolute inset-0 -z-10 h-full w-full transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-acacia-900/95 via-acacia-900/45 to-acacia-900/5" />
+                        <h3 className="flex items-center justify-between text-3xl !text-sand-50">
                           {s.heading}
                           <ArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
                         </h3>
-                        <p className="mt-3 text-sand-200">{s.body}</p>
+                        <p className="mt-2 text-sand-100">{s.body}</p>
                       </Link>
                     </li>
                   ))}
               </ul>
             </div>
           </section>
-
           <ParksTeaser />
           <Reviews />
         </>
@@ -150,6 +131,53 @@ function Reviews() {
         <div className="mt-10">
           <Testimonials items={reviews.data.data} />
         </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Full-bleed photo hero. Two scrims (left-to-right and bottom-up) keep the headline, intro and trust
+ * bar at WCAG AA contrast whatever the photo; the photo's subject shows through on the right.
+ */
+function HomeHero({ content }: { content: PageContent }) {
+  return (
+    <section aria-labelledby="home-title" className="relative isolate overflow-hidden bg-acacia-900 text-sand-50">
+      <HeroPreload src={content.heroImage} />
+      <Img src={content.heroImage} alt="" priority className="absolute inset-0 -z-10 h-full w-full object-[70%_50%]" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-acacia-900/90 via-acacia-900/55 to-acacia-900/10" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-acacia-900 via-acacia-900/30 to-transparent" />
+      <div className="container-page flex min-h-[38rem] flex-col justify-center pt-16 pb-10 md:min-h-[44rem] lg:min-h-[calc(100svh-5rem)] lg:max-h-[56rem]">
+        <div className="max-w-2xl">
+          <p className="eyebrow mb-5 !text-sunset-300">{content.eyebrow}</p>
+          <h1 id="home-title" className="text-5xl leading-[1.05] !text-sand-50 [text-shadow:0_2px_16px_rgb(0_0_0/0.35)] sm:text-6xl lg:text-7xl">
+            {content.title}
+          </h1>
+          <p className="mt-6 max-w-xl text-lg text-sand-100 md:text-xl">{content.intro}</p>
+          <div className="mt-9 flex flex-wrap gap-3 sm:gap-4">
+            <ButtonLink to={primaryCta.to} size="lg">
+              {primaryCta.label}
+            </ButtonLink>
+            <ButtonLink to="/safaris" size="lg" variant="light">
+              Browse safaris
+            </ButtonLink>
+          </div>
+        </div>
+      </div>
+      {/* Trust bar: confirmed brand facts, overlaid on the photo. */}
+      <div className="border-t border-sand-50/15 bg-acacia-900/80 backdrop-blur-sm">
+        <h2 className="sr-only">Why travel with us</h2>
+        <ul className="container-page grid grid-cols-2 gap-x-6 gap-y-3 py-5 text-sm md:py-6 lg:grid-cols-4 lg:text-base">
+          {content.features.map((f) => (
+            <li key={f.title} className="flex items-start gap-2">
+              <Check aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-sunset-300" />
+              <span>
+                <span className="font-semibold text-sand-50">{f.title}</span>
+                <span className="hidden text-sand-200 xl:inline"> · {f.body.split('.')[0]}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

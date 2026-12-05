@@ -48,8 +48,10 @@ Everything below is placeholder or draft content in the seed data. Search the co
 
 ## Photography
 
-- [ ] Every image under `client/public/images/` is a generated SVG placeholder
-      (`npm run images:placeholders`). Replace them with real photos (and update the seed paths from `.svg`).
+- [ ] Every image under `client/public/images/` is still a generated SVG placeholder. Real photos replace them
+      without any data change: put originals in `client/photos/` (same path and name, `.jpg`) and run
+      `npm run images:photos`. The 25 highest-priority images, with sizes and suggested subjects, are listed in
+      `docs/photo-shotlist.md`. Add attribution for licensed photos to `client/photos/credits.json`.
 
 ## About, Why Us, FAQ, Travel Info (`server/src/content/infoPages.ts`)
 
