@@ -1,1 +1,467 @@
-{}
+{
+  "/images/pages/home.svg": {
+    "base": "/images/pages/home",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 3840,
+    "height": 2175,
+    "color": "#806e5b",
+    "credit": {
+      "title": "Serengeti sunset JF",
+      "author": "Wolves201",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Serengeti_sunset_JF.jpg",
+      "attribution": "“Serengeti sunset JF” by Wolves201, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Serengeti sunset JF.jpg"
+    }
+  },
+  "/images/pages/kilimanjaro.svg": {
+    "base": "/images/pages/kilimanjaro",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 2795,
+    "height": 1665,
+    "color": "#3b4334",
+    "credit": {
+      "title": "Mount Kilimanjaro,Moshi 1",
+      "author": "Erasmus Kamugisha",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Mount_Kilimanjaro,Moshi_1.jpg",
+      "attribution": "“Mount Kilimanjaro,Moshi 1” by Erasmus Kamugisha, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Mount Kilimanjaro,Moshi 1.jpg",
+      "alt": "Kibo, the snow-capped summit cone of Kilimanjaro, seen above the trees from Uru village near Moshi"
+    }
+  },
+  "/images/pages/safaris.svg": {
+    "base": "/images/pages/safaris",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 3840,
+    "height": 2560,
+    "color": "#928a7f",
+    "credit": {
+      "title": "Elephant Parade",
+      "author": "Eric Kilby",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Elephant_Parade.jpg",
+      "attribution": "“Elephant Parade” by Eric Kilby, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Elephant Parade.jpg"
+    }
+  },
+  "/images/pages/zanzibar.svg": {
+    "base": "/images/pages/zanzibar",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 3840,
+    "height": 2571,
+    "color": "#7d949c",
+    "credit": {
+      "title": "Zanzibar 2012 06 06 4165 (7592265338)",
+      "author": "Harvey Barrison from Massapequa, NY, USA",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Zanzibar_2012_06_06_4165_(7592265338).jpg",
+      "attribution": "“Zanzibar 2012 06 06 4165 (7592265338)” by Harvey Barrison from Massapequa, NY, USA, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Zanzibar 2012 06 06 4165 (7592265338).jpg"
+    }
+  },
+  "/images/parks/arusha.svg": {
+    "base": "/images/parks/arusha",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 3840,
+    "height": 1646,
+    "color": "#80939a",
+    "credit": {
+      "title": "Arusha National Park- Flamingos at Momella Lake 2",
+      "author": "Roman Boed",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Arusha_National_Park-_Flamingos_at_Momella_Lake_2.jpg",
+      "attribution": "“Arusha National Park- Flamingos at Momella Lake 2” by Roman Boed, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Arusha National Park- Flamingos at Momella Lake 2.jpg"
+    }
+  },
+  "/images/parks/gombe.svg": {
+    "base": "/images/parks/gombe",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 3648,
+    "height": 2736,
+    "color": "#95a5b1",
+    "credit": {
+      "title": "Lake Tanganyika at Gombe Stream National Park",
+      "author": "fabulousfabs",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Lake_Tanganyika_at_Gombe_Stream_National_Park.jpg",
+      "attribution": "“Lake Tanganyika at Gombe Stream National Park” by fabulousfabs, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Lake Tanganyika at Gombe Stream National Park.jpg"
+    }
+  },
+  "/images/parks/katavi.svg": {
+    "base": "/images/parks/katavi",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 3504,
+    "height": 2332,
+    "color": "#7f7d6c",
+    "credit": {
+      "title": "Katavi sunset",
+      "author": "Calle v H",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Katavi_sunset.jpg",
+      "attribution": "“Katavi sunset” by Calle v H, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Katavi sunset.jpg"
+    }
+  },
+  "/images/parks/kilimanjaro.svg": {
+    "base": "/images/parks/kilimanjaro",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 3272,
+    "height": 1841,
+    "color": "#7f857e",
+    "credit": {
+      "title": "Kilimanjaro seen from Meru Simba Lodge (16432035134)",
+      "author": "Christoph Strässler from Oberdorf BL, Schweiz",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_seen_from_Meru_Simba_Lodge_(16432035134).jpg",
+      "attribution": "“Kilimanjaro seen from Meru Simba Lodge (16432035134)” by Christoph Strässler from Oberdorf BL, Schweiz, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Kilimanjaro seen from Meru Simba Lodge (16432035134).jpg"
+    }
+  },
+  "/images/parks/lake-manyara.svg": {
+    "base": "/images/parks/lake-manyara",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 3840,
+    "height": 2880,
+    "color": "#9d9272",
+    "credit": {
+      "title": "Lakeshore and wildlife, Lake Manyara National Park (2015)",
+      "author": "John Mackenzie Burke",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Lakeshore_and_wildlife,_Lake_Manyara_National_Park_(2015).jpg",
+      "attribution": "“Lakeshore and wildlife, Lake Manyara National Park (2015)” by John Mackenzie Burke, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Lakeshore and wildlife, Lake Manyara National Park (2015).jpg"
+    }
+  },
+  "/images/parks/mahale.svg": {
+    "base": "/images/parks/mahale",
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "width": 3038,
+    "height": 2363,
+    "color": "#7c7567",
+    "credit": {
+      "title": "Adult male chimps in mahale",
+      "author": "Caelio",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Adult_male_chimps_in_mahale.jpg",
+      "attribution": "“Adult male chimps in mahale” by Caelio, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Adult male chimps in mahale.jpg"
+    }
+  },
+  "/images/parks/ngorongoro.svg": {
+    "base": "/images/parks/ngorongoro",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 3566,
+    "height": 2675,
+    "color": "#3d4c53",
+    "credit": {
+      "title": "Lesser Flamingoes in the Ngorongoro Crater (2405442606)",
+      "author": "William Warby from London, England",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Lesser_Flamingoes_in_the_Ngorongoro_Crater_(2405442606).jpg",
+      "attribution": "“Lesser Flamingoes in the Ngorongoro Crater (2405442606)” by William Warby from London, England, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Lesser Flamingoes in the Ngorongoro Crater (2405442606).jpg"
+    }
+  },
+  "/images/parks/nyerere.svg": {
+    "base": "/images/parks/nyerere",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 3840,
+    "height": 2571,
+    "color": "#648790",
+    "credit": {
+      "title": "Rufiji River, Selous",
+      "author": "Rob from United Kingdom",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Rufiji_River,_Selous.jpg",
+      "attribution": "“Rufiji River, Selous” by Rob from United Kingdom, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Rufiji River, Selous.jpg"
+    }
+  },
+  "/images/parks/ruaha.svg": {
+    "base": "/images/parks/ruaha",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 3840,
+    "height": 2560,
+    "color": "#8092a3",
+    "credit": {
+      "title": "Ruaha River, Ruaha National Park (9) (29028717505)",
+      "author": "Richard Mortel from Riyadh, Saudi Arabia",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ruaha_River,_Ruaha_National_Park_(9)_(29028717505).jpg",
+      "attribution": "“Ruaha River, Ruaha National Park (9) (29028717505)” by Richard Mortel from Riyadh, Saudi Arabia, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Ruaha River, Ruaha National Park (9) (29028717505).jpg"
+    }
+  },
+  "/images/parks/serengeti.svg": {
+    "base": "/images/parks/serengeti",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 3840,
+    "height": 2212,
+    "color": "#6e726a",
+    "credit": {
+      "title": "Serengeti-Landscape-2012",
+      "author": "Bjørn Christian Tørrissen",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Serengeti-Landscape-2012.JPG",
+      "attribution": "“Serengeti-Landscape-2012” by Bjørn Christian Tørrissen, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Serengeti-Landscape-2012.JPG"
+    }
+  },
+  "/images/parks/tarangire.svg": {
+    "base": "/images/parks/tarangire",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 2560,
+    "height": 1920,
+    "color": "#8b8a50",
+    "credit": {
+      "title": "ElefantenherdeTarangireFluss",
+      "author": "Fadez",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:ElefantenherdeTarangireFluss.jpg",
+      "attribution": "“ElefantenherdeTarangireFluss” by Fadez, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:ElefantenherdeTarangireFluss.jpg"
+    }
+  },
+  "/images/tours/kilimanjaro-lemosho-8-day.svg": {
+    "base": "/images/tours/kilimanjaro-lemosho-8-day",
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "width": 3840,
+    "height": 2560,
+    "color": "#88847f",
+    "credit": {
+      "title": "Shira plateau",
+      "author": "Stig Nygaard",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Shira_plateau.jpg",
+      "attribution": "“Shira plateau” by Stig Nygaard, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Shira plateau.jpg",
+      "alt": "Hikers on a trail across the moorland of the Shira Plateau on Kilimanjaro"
+    }
+  },
+  "/images/tours/ngorongoro-crater-day-safari.svg": {
+    "base": "/images/tours/ngorongoro-crater-day-safari",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 3840,
+    "height": 2560,
+    "color": "#454f5d",
+    "credit": {
+      "title": "Ngorongoro Conservation Area 2021-07 - the crater from the rim",
+      "author": "Thomas Fuhrmann",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ngorongoro_Conservation_Area_2021-07_-_the_crater_from_the_rim.jpg",
+      "attribution": "“Ngorongoro Conservation Area 2021-07 - the crater from the rim” by Thomas Fuhrmann, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Ngorongoro Conservation Area 2021-07 - the crater from the rim.jpg"
+    }
+  },
+  "/images/tours/nyerere-selous-safari.svg": {
+    "base": "/images/tours/nyerere-selous-safari",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 3840,
+    "height": 2549,
+    "color": "#808a93",
+    "credit": {
+      "title": "Hippo in the Rufiji River, Selous Game Reserve (3) (28774209220)",
+      "author": "Richard Mortel from Riyadh, Saudi Arabia",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Hippo_in_the_Rufiji_River,_Selous_Game_Reserve_(3)_(28774209220).jpg",
+      "attribution": "“Hippo in the Rufiji River, Selous Game Reserve (3) (28774209220)” by Richard Mortel from Riyadh, Saudi Arabia, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Hippo in the Rufiji River, Selous Game Reserve (3) (28774209220).jpg"
+    }
+  },
+  "/images/tours/serengeti-6-day-safari-1.svg": {
+    "base": "/images/tours/serengeti-6-day-safari-1",
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "width": 3840,
+    "height": 2561,
+    "color": "#c49e72",
+    "credit": {
+      "title": "002 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent",
+      "author": "Giles Laurent",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:002_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
+      "attribution": "“002 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent” by Giles Laurent, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:002 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent.jpg"
+    }
+  },
+  "/images/tours/serengeti-6-day-safari.svg": {
+    "base": "/images/tours/serengeti-6-day-safari",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 3087,
+    "height": 2205,
+    "color": "#97a785",
+    "credit": {
+      "title": "Zebra in the Serengeti Wildebeest Migration",
+      "author": "David Dennis from Pozuelo de Alarcón, Madrid, Spain",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Zebra_in_the_Serengeti_Wildebeest_Migration.jpg",
+      "attribution": "“Zebra in the Serengeti Wildebeest Migration” by David Dennis from Pozuelo de Alarcón, Madrid, Spain, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Zebra in the Serengeti Wildebeest Migration.jpg"
+    }
+  },
+  "/images/tours/tarangire-safari.svg": {
+    "base": "/images/tours/tarangire-safari",
+    "widths": [
+      480,
+      960,
+      1296
+    ],
+    "width": 2712,
+    "height": 2112,
+    "color": "#9c9790",
+    "credit": {
+      "title": "Elefanten fressen Baobab-Rinde",
+      "author": "Leyo",
+      "licence": "CC BY-SA 2.5 ch",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5/ch/deed.en",
+      "url": "https://commons.wikimedia.org/wiki/File:Elefanten_fressen_Baobab-Rinde.jpg",
+      "attribution": "“Elefanten fressen Baobab-Rinde” by Leyo, CC BY-SA 2.5 ch (https://creativecommons.org/licenses/by-sa/2.5/ch/deed.en), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Elefanten fressen Baobab-Rinde.jpg"
+    }
+  },
+  "/images/tours/zanzibar-6-day-escape.svg": {
+    "base": "/images/tours/zanzibar-6-day-escape",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 3648,
+    "height": 2736,
+    "color": "#7e756a",
+    "credit": {
+      "title": "View from Rooftop Lounge of Hotel Kiponda - Stone Town - Zanzibar - Tanzania (8830468156)",
+      "author": "Adam Jones from Kelowna, BC, Canada",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_Rooftop_Lounge_of_Hotel_Kiponda_-_Stone_Town_-_Zanzibar_-_Tanzania_(8830468156).jpg",
+      "attribution": "“View from Rooftop Lounge of Hotel Kiponda - Stone Town - Zanzibar - Tanzania (8830468156)” by Adam Jones from Kelowna, BC, Canada, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:View from Rooftop Lounge of Hotel Kiponda - Stone Town - Zanzibar - Tanzania (8830468156).jpg",
+      "alt": "Rusted tin roofs and carved wooden balconies of old Stone Town houses"
+    }
+  }
+}

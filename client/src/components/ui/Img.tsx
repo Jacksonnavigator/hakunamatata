@@ -10,7 +10,7 @@ export interface Photo {
   height: number;
   /** Dominant colour, shown while the photo loads */
   color: string;
-  credit?: { author: string; licence?: string; url?: string };
+  credit?: { author: string; licence?: string; url?: string; title?: string; alt?: string };
 }
 
 const photos = manifest as Record<string, Photo>;
@@ -42,8 +42,10 @@ export function Img({ src, alt, priority = false, sizes = '100vw', className = '
   const [failed, setFailed] = useState(false);
   // If a processed file is missing on the server, fall back to the SVG instead of a broken image.
   const photo = failed ? undefined : photoFor(src);
+  // A photo can carry its own alt text describing what it actually shows (e.g. the Shira Plateau
+  // on a Lemosho tour). Decorative images (alt=") stay decorative.
   const common = {
-    alt,
+    alt: alt && photo?.credit?.alt ? photo.credit.alt : alt,
     loading: priority ? ('eager' as const) : ('lazy' as const),
     decoding: priority ? ('sync' as const) : ('async' as const),
     // React 18 does not know fetchPriority as a prop; pass the lowercase DOM attribute.

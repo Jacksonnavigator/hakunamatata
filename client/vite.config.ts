@@ -13,6 +13,10 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    proxy: { '/api': 'http://localhost:4000', '/uploads': 'http://localhost:4000' },
+    // e2e suites start their own API on another port and point the proxy at it.
+    proxy: {
+      '/api': process.env.API_PROXY_TARGET ?? 'http://localhost:4000',
+      '/uploads': process.env.API_PROXY_TARGET ?? 'http://localhost:4000',
+    },
   },
 });

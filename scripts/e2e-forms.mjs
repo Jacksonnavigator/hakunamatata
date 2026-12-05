@@ -4,13 +4,17 @@
 //  3. Booking: choose a tour, date and travellers, submit, land on the deposit-instructions page
 //  4. Rate Guide: print to PDF and count pages
 // Usage: node scripts/e2e-forms.mjs [baseUrl] [--out=dir]
+// Without baseUrl it starts its own API + client (lib/e2e-stack.mjs), so a dev-server restart cannot interfere.
 // Prints the emails used so records can be checked in the database afterwards.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { launchPage, sleep } from './lib/cdp.mjs';
+import { startStack } from './lib/e2e-stack.mjs';
 
 const args = process.argv.slice(2);
-const base = (args.find((a) => !a.startsWith('--')) ?? 'http://localhost:5173').replace(/\/$/, '');
+const explicitBase = args.find((a) => !a.startsWith('--'));
+const stack = explicitBase ? null : await startStack('forms');
+const base = (explicitBase ?? stack.base).replace(/\/$/, '');
 // Generated files (rate guide PDF and print screenshot) go to a git-ignored folder by default.
 const outDir = args.find((a) => a.startsWith('--out='))?.split('=')[1] ?? 'tmp/e2e-output';
 mkdirSync(outDir, { recursive: true });
@@ -120,6 +124,7 @@ try {
   failures.push(String(err));
 } finally {
   await page.close();
+  stack?.stop();
 }
 
 for (const [k, v] of Object.entries(report)) {
