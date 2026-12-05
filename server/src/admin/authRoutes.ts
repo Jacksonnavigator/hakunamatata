@@ -20,7 +20,7 @@ const TOO_MANY = { error: 'Too many sign-in attempts. Please wait 15 minutes and
 
 // Compared against when the email is unknown, so both paths cost one bcrypt comparison.
 let dummyHash: Promise<string> | null = null;
-const getDummyHash = () => (dummyHash ??= bcrypt.hash('not-a-real-password-placeholder', 12));
+const getDummyHash = (cost: number) => (dummyHash ??= bcrypt.hash('not-a-real-password-placeholder', cost));
 
 export function authRouter(env: Env, limits: LoginLimits): Router {
   const router = Router();
@@ -58,7 +58,7 @@ export function authRouter(env: Env, limits: LoginLimits): Router {
       if (!parsed.success) throw new HttpError(401, GENERIC_LOGIN_ERROR);
       const { email, password } = parsed.data;
       const admin = await prisma.adminUser.findUnique({ where: { email } });
-      const ok = await bcrypt.compare(password, admin?.passwordHash ?? (await getDummyHash()));
+      const ok = await bcrypt.compare(password, admin?.passwordHash ?? (await getDummyHash(env.BCRYPT_COST)));
       if (!admin || !ok) throw new HttpError(401, GENERIC_LOGIN_ERROR);
       issueSession(res, env, admin);
       res.json({ data: { email: admin.email, name: admin.name } });
@@ -86,7 +86,7 @@ export function authRouter(env: Env, limits: LoginLimits): Router {
         res.status(400).json({ error: 'Validation failed', issues: { formErrors: [], fieldErrors: { currentPassword: ['Current password is incorrect'] } } });
         return;
       }
-      const passwordHash = await bcrypt.hash(input.newPassword, 12);
+      const passwordHash = await bcrypt.hash(input.newPassword, env.BCRYPT_COST);
       const updated = await prisma.adminUser.update({ where: { id: admin.id }, data: { passwordHash } });
       // New fingerprint: all other sessions are now invalid; this one is re-issued.
       issueSession(res, env, updated);

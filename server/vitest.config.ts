@@ -16,6 +16,8 @@ export default defineConfig({
       SITE_URL: 'http://localhost:5173',
       MAIL_TRANSPORT: 'log',
       PAYMENTS_ENABLED: 'false',
+      // Low bcrypt work factor so admin login/password tests are fast (production enforces 10 or more).
+      BCRYPT_COST: '4',
     },
   },
 });

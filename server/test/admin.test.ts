@@ -1,7 +1,7 @@
 import { mkdtempSync, readdirSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { describe, expect, it, beforeAll } from 'vitest';
+import { describe, expect, it, beforeAll, vi } from 'vitest';
 import request from 'supertest';
 import type { Express } from 'express';
 import { PrismaClient } from '@prisma/client';
@@ -9,6 +9,9 @@ import { createApp } from '../src/app.ts';
 import { env } from './helpers.ts';
 import { localDiskStorage } from '../src/storage/storage.ts';
 import { csvCell, neutralizeCell } from '../src/admin/csv.ts';
+
+// Admin tests do many bcrypt hashes and full HTTP round trips; allow more time in this file only.
+vi.setConfig({ testTimeout: 20_000 });
 
 const prisma = new PrismaClient();
 const ORIGIN = env.CLIENT_ORIGIN;

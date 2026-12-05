@@ -91,7 +91,9 @@ async function seedAdmin() {
     return;
   }
   if (password.length < 12) throw new Error('ADMIN_PASSWORD must be at least 12 characters.');
-  const passwordHash = await bcrypt.hash(password, 12);
+  // Low cost only where BCRYPT_COST says so (the test suite); 12 otherwise.
+  const cost = Math.min(15, Math.max(4, Number(process.env.BCRYPT_COST) || 12));
+  const passwordHash = await bcrypt.hash(password, cost);
   await prisma.adminUser.upsert({
     where: { email },
     update: { passwordHash },

@@ -42,6 +42,8 @@ const schema = z.object({
   OFFICE_ZANZIBAR_ADDRESS: z.string().optional(),
   // Show placeholder (sample) reviews, always labelled. Defaults to true outside production.
   SHOW_SAMPLE_REVIEWS: z.enum(['true', 'false', '']).optional(),
+  // bcrypt work factor for admin passwords. Tests set a low value for speed; production must stay at 10 or more.
+  BCRYPT_COST: z.coerce.number().int().min(4).max(15).default(12),
 });
 
 export type Env = Omit<z.infer<typeof schema>, 'SHOW_SAMPLE_REVIEWS'> & { SHOW_SAMPLE_REVIEWS: boolean };
@@ -53,6 +55,9 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
     throw new Error(`Invalid environment configuration:\n${issues}`);
   }
   const { SHOW_SAMPLE_REVIEWS, ...rest } = parsed.data;
+  if (rest.NODE_ENV === 'production' && rest.BCRYPT_COST < 10) {
+    throw new Error('Invalid environment configuration:\n  - BCRYPT_COST: must be at least 10 in production');
+  }
   return {
     ...rest,
     SHOW_SAMPLE_REVIEWS: SHOW_SAMPLE_REVIEWS ? SHOW_SAMPLE_REVIEWS === 'true' : rest.NODE_ENV !== 'production',
