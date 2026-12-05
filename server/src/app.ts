@@ -13,6 +13,10 @@ import { pagesRouter } from './routes/pages.ts';
 import { ratesRouter } from './routes/rates.ts';
 import { enquiriesRouter } from './routes/enquiries.ts';
 import { bookingsRouter } from './routes/bookings.ts';
+import { blogRouter } from './routes/blog.ts';
+import { legalRouter, siteRouter } from './routes/site.ts';
+import { searchRouter } from './routes/search.ts';
+import { newsletterRouter } from './routes/newsletter.ts';
 import { errorHandler, notFound } from './middleware/errors.ts';
 import { createMailer, type Mailer } from './mail/mailer.ts';
 import { createPayments, type Payments } from './payments/providers.ts';
@@ -47,7 +51,8 @@ export function createApp(env: Env, deps: AppDeps = {}): Express {
     '/api',
     rateLimit({
       windowMs: 15 * 60 * 1000,
-      limit: env.NODE_ENV === 'test' ? 10_000 : 300,
+      // Production: 300 per IP per 15 minutes. Higher in dev/test so local QA crawls are not throttled.
+      limit: env.NODE_ENV === 'production' ? 300 : env.NODE_ENV === 'test' ? 10_000 : 5_000,
       standardHeaders: 'draft-7',
       legacyHeaders: false,
       // The admin API has its own login limits and requires a session for everything else.
@@ -68,11 +73,16 @@ export function createApp(env: Env, deps: AppDeps = {}): Express {
   app.use('/api/tours', toursRouter);
   app.use('/api/parks', parksRouter);
   app.use('/api/kilimanjaro', kilimanjaroRouter);
-  app.use('/api/testimonials', testimonialsRouter);
+  app.use('/api/testimonials', testimonialsRouter(env));
   app.use('/api/pages', pagesRouter);
   app.use('/api/rates', ratesRouter);
   app.use('/api/enquiries', enquiriesRouter(env, mailer, formLimiter));
   app.use('/api/bookings', bookingsRouter(env, mailer, payments, formLimiter));
+  app.use('/api/blog', blogRouter);
+  app.use('/api/legal', legalRouter);
+  app.use('/api/site', siteRouter(env));
+  app.use('/api/search', searchRouter);
+  app.use('/api/newsletter', newsletterRouter(env, mailer, formLimiter));
   app.use('/api/admin', adminRouter(env, storage, deps.loginLimits ?? { perIp: 20, perEmail: 5 }));
   app.use('/uploads', serveUploads(env.UPLOAD_DIR));
 

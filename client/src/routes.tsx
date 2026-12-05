@@ -17,6 +17,17 @@ const RateGuidePage = lazy(() => import('@/pages/RateGuidePage'));
 const PlanSafariPage = lazy(() => import('@/pages/PlanSafariPage'));
 const BookPage = lazy(() => import('@/pages/BookPage'));
 const BookingConfirmationPage = lazy(() => import('@/pages/BookingConfirmationPage'));
+const BlogPage = lazy(() => import('@/pages/BlogPage'));
+const BlogPostPage = lazy(() => import('@/pages/BlogPostPage'));
+const AboutPage = lazy(() => import('@/pages/InfoPages').then((m) => ({ default: m.AboutPage })));
+const WhyUsPage = lazy(() => import('@/pages/InfoPages').then((m) => ({ default: m.WhyUsPage })));
+const FaqPage = lazy(() => import('@/pages/InfoPages').then((m) => ({ default: m.FaqPage })));
+const TravelInfoPage = lazy(() => import('@/pages/InfoPages').then((m) => ({ default: m.TravelInfoPage })));
+const ReviewsPage = lazy(() => import('@/pages/ReviewsPage'));
+const ContactPage = lazy(() => import('@/pages/ContactPage'));
+const LegalPage = lazy(() => import('@/pages/LegalPage'));
+const SearchPage = lazy(() => import('@/pages/SearchPage'));
+const UnsubscribePage = lazy(() => import('@/pages/UnsubscribePage'));
 
 // Admin (noindex, not in the nav or sitemap; the server guards every /api/admin route).
 const AdminLayout = lazy(() => import('@/admin/AdminLayout'));
@@ -60,6 +71,19 @@ export const routes: RouteObject[] = [
       { path: 'plan-my-safari', element: <PlanSafariPage /> },
       { path: 'book', element: <BookPage /> },
       { path: 'book/confirmation/:reference', element: <BookingConfirmationPage /> },
+      { path: 'blog', element: <BlogPage /> },
+      { path: 'blog/:slug', element: <BlogPostPage /> },
+      { path: 'about', element: <AboutPage /> },
+      { path: 'why-us', element: <WhyUsPage /> },
+      { path: 'reviews', element: <ReviewsPage /> },
+      { path: 'faq', element: <FaqPage /> },
+      { path: 'travel-info', element: <TravelInfoPage /> },
+      { path: 'contact', element: <ContactPage /> },
+      { path: 'privacy', element: <LegalPage key="privacy" slug="privacy" /> },
+      { path: 'terms', element: <LegalPage key="terms" slug="terms" /> },
+      { path: 'cancellation-policy', element: <LegalPage key="cancellation-policy" slug="cancellation-policy" /> },
+      { path: 'search', element: <SearchPage /> },
+      { path: 'newsletter/unsubscribe', element: <UnsubscribePage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

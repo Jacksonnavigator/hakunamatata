@@ -23,6 +23,7 @@
     "check:pages": "node scripts/check-pages.mjs",
     "e2e:forms": "node scripts/e2e-forms.mjs",
     "e2e:admin": "node scripts/e2e-admin.mjs",
+    "e2e:content": "node scripts/e2e-content.mjs",
     "images:placeholders": "node scripts/placeholder-images.mjs"
   },
   "allowScripts": {

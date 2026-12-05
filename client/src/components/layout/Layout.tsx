@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { Outlet, ScrollRestoration } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
+import { WhatsAppButton } from '@/components/WhatsAppButton';
 
 export function Layout() {
   return (
@@ -19,6 +20,7 @@ export function Layout() {
         </Suspense>
       </main>
       <Footer />
+      <WhatsAppButton />
       <ScrollRestoration />
     </div>
   );

@@ -4,7 +4,7 @@ import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcrypt';
 import { parks } from './seed-data/parks.ts';
 import { defaultExclusions, defaultFaqs, defaultInclusions, defaultPackingList, routes, tours } from './seed-data/tours.ts';
-import { blogPosts, rates, testimonials } from './seed-data/misc.ts';
+import { blogPosts, legalPages, rates, testimonials } from './seed-data/misc.ts';
 
 const prisma = new PrismaClient();
 const PLACEHOLDER_COPY = 'Full description to be supplied by Hakuna Matata Tanzania.'; // TODO: confirm with client
@@ -76,6 +76,13 @@ async function seedContent() {
   }
 }
 
+/** Legal pages are created once; later edits are never overwritten by re-seeding. */
+async function seedPages() {
+  for (const p of legalPages) {
+    await prisma.page.upsert({ where: { slug: p.slug }, update: {}, create: { ...p, published: true, isPlaceholder: true } });
+  }
+}
+
 async function seedAdmin() {
   const email = process.env.ADMIN_EMAIL;
   const password = process.env.ADMIN_PASSWORD;
@@ -98,11 +105,12 @@ async function main() {
   await seedTours();
   await seedRates();
   await seedContent();
+  await seedPages();
   await seedAdmin();
   const counts = {
     parks: await prisma.park.count(), routes: await prisma.kilimanjaroRoute.count(), tours: await prisma.tour.count(),
     rates: await prisma.rateSeason.count(), testimonials: await prisma.testimonial.count(),
-    blogPosts: await prisma.blogPost.count(), admins: await prisma.adminUser.count(),
+    blogPosts: await prisma.blogPost.count(), pages: await prisma.page.count(), admins: await prisma.adminUser.count(),
   };
   console.log('[seed] done', counts);
 }

@@ -8,7 +8,7 @@
 // Requires Chrome or Edge installed (set CHROME_PATH to override) and the dev or preview server running.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { launchPage } from './lib/cdp.mjs';
+import { launchPage, sleep } from './lib/cdp.mjs';
 
 const args = process.argv.slice(2);
 const base = (args.find((a) => !a.startsWith('--')) ?? 'http://localhost:5173').replace(/\/$/, '');
@@ -22,7 +22,11 @@ const MUST_404 = [
   '/kilimanjaro/routes/no-such-route',
   '/book/confirmation/HMT-AAAAAAAAAA',
   '/book/confirmation/not-a-reference',
+  '/blog/no-such-post',
+  '/blog/Bad_Slug',
 ];
+// Pages not linked from the navigation (reached from emails or the search box).
+const EXTRA_START = ['/search?q=serengeti', '/newsletter/unsubscribe?token=' + 'A'.repeat(43)];
 const SCREENSHOT_PATHS = ['/', '/safaris', '/safaris/serengeti-6-day-safari', '/parks/serengeti', '/kilimanjaro/routes/lemosho', '/zanzibar', '/rate-guide', '/plan-my-safari', '/book'];
 
 const page = await launchPage();
@@ -41,13 +45,42 @@ async function inspect(path, width) {
       overflow: doc.scrollWidth - doc.clientWidth,
       links: [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')),
       ids: [...document.querySelectorAll('[id]')].map((e) => e.id),
+      duplicateIds: [...document.querySelectorAll('[id]')].map((e) => e.id).filter((id, i, all) => all.indexOf(id) !== i),
     };
   })()`);
 }
 
+/**
+ * At 375px, scrolls top / middle / bottom and reports any visible form control the floating
+ * WhatsApp button overlaps. Returns [] when the button is not shown (WHATSAPP_NUMBER unset).
+ */
+async function whatsappOverlap() {
+  await page.send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
+  await sleep(300);
+  const found = [];
+  for (const pos of ['top', 'middle', 'bottom']) {
+    const hits = await page.evaluate(`(async () => {
+      const h = document.documentElement.scrollHeight;
+      window.scrollTo(0, '${pos}' === 'top' ? 0 : '${pos}' === 'middle' ? h / 2 - innerHeight / 2 : h);
+      await new Promise((r) => setTimeout(r, 250));
+      const btn = document.querySelector('[data-whatsapp]');
+      if (!btn) return [];
+      const s = getComputedStyle(btn);
+      if (s.visibility === 'hidden' || s.display === 'none' || Number(s.opacity) === 0) return [];
+      const b = btn.getBoundingClientRect();
+      return [...document.querySelectorAll('form button, form input:not([tabindex="-1"]), form textarea, form select, form a')]
+        .filter((el) => el.offsetParent !== null)
+        .filter((el) => { const r = el.getBoundingClientRect(); return r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top; })
+        .map((el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + ' (scroll ${pos})');
+    })()`);
+    found.push(...hits);
+  }
+  return found;
+}
+
 // ---------- crawl ----------
 const results = new Map();
-const queue = ['/'];
+const queue = ['/', ...EXTRA_START];
 const seen = new Set(queue);
 const hashLinks = [];
 const linkSources = new Map();
@@ -58,7 +91,8 @@ while (queue.length) {
   const problems = [...page.problems];
   const overflow = { 1440: r.overflow };
   for (const w of [375, 768]) overflow[w] = (await inspect(path, w)).overflow;
-  results.set(path, { ...r, problems, overflow });
+  const whatsappOverlaps = await whatsappOverlap(); // page is still loaded at 768; re-checked at 375 inside
+  results.set(path, { ...r, problems, overflow, whatsappOverlaps });
 
   for (const href of r.links) {
     let url;
@@ -83,6 +117,8 @@ for (const [path, r] of results) {
   if (r.description.length < 20) failures.push(`${path}: missing/short meta description`);
   if (!r.canonical) failures.push(`${path}: missing canonical`);
   for (const w of WIDTHS) if (r.overflow[w] > 0) failures.push(`${path}: horizontal overflow ${r.overflow[w]}px at ${w}px`);
+  for (const id of new Set(r.duplicateIds)) failures.push(`${path}: duplicate id "${id}"`);
+  for (const o of r.whatsappOverlaps) failures.push(`${path}: WhatsApp button covers ${o} at 375px`);
 }
 for (const h of hashLinks) {
   const target = results.get(h.path);

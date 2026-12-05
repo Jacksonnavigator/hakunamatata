@@ -32,9 +32,19 @@ const schema = z.object({
   BANK_ACCOUNT_NUMBER: z.string().optional(),
   BANK_SWIFT: z.string().optional(),
   BANK_BRANCH: z.string().optional(),
+  // Public contact details. Unset values show a visible "to be confirmed" placeholder on the site.
+  CONTACT_EMAIL: z.string().optional(),
+  CONTACT_PHONE: z.string().optional(),
+  /** International format, digits only or with + and spaces, e.g. +255 700 000 000 */
+  WHATSAPP_NUMBER: z.string().optional(),
+  OFFICE_ARUSHA_ADDRESS: z.string().optional(),
+  OFFICE_DAR_ADDRESS: z.string().optional(),
+  OFFICE_ZANZIBAR_ADDRESS: z.string().optional(),
+  // Show placeholder (sample) reviews, always labelled. Defaults to true outside production.
+  SHOW_SAMPLE_REVIEWS: z.enum(['true', 'false', '']).optional(),
 });
 
-export type Env = z.infer<typeof schema>;
+export type Env = Omit<z.infer<typeof schema>, 'SHOW_SAMPLE_REVIEWS'> & { SHOW_SAMPLE_REVIEWS: boolean };
 
 export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
   const parsed = schema.safeParse(source);
@@ -42,5 +52,9 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
     const issues = parsed.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`).join('\n');
     throw new Error(`Invalid environment configuration:\n${issues}`);
   }
-  return parsed.data;
+  const { SHOW_SAMPLE_REVIEWS, ...rest } = parsed.data;
+  return {
+    ...rest,
+    SHOW_SAMPLE_REVIEWS: SHOW_SAMPLE_REVIEWS ? SHOW_SAMPLE_REVIEWS === 'true' : rest.NODE_ENV !== 'production',
+  };
 }

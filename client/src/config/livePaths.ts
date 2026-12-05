@@ -15,6 +15,19 @@ export const livePatterns = [
   '/plan-my-safari',
   '/book',
   '/book/confirmation/:reference',
+  '/blog',
+  '/blog/:slug',
+  '/about',
+  '/why-us',
+  '/reviews',
+  '/faq',
+  '/travel-info',
+  '/contact',
+  '/privacy',
+  '/terms',
+  '/cancellation-policy',
+  '/search',
+  '/newsletter/unsubscribe',
 ] as const;
 
 export function isLive(to: string): boolean {

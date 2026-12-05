@@ -8,6 +8,8 @@ export interface EmailMessage {
   html: string;
   text: string;
   replyTo?: string;
+  /** Extra headers, e.g. List-Unsubscribe */
+  headers?: Record<string, string>;
 }
 
 export interface Mailer {
@@ -57,7 +59,7 @@ function resendMailer(env: Env, from: string): Mailer {
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from, to: [m.to], subject: m.subject, html: m.html, text: m.text, reply_to: m.replyTo }),
+        body: JSON.stringify({ from, to: [m.to], subject: m.subject, html: m.html, text: m.text, reply_to: m.replyTo, headers: m.headers }),
       });
       if (!res.ok) throw new Error(`Resend responded ${res.status}`);
     },

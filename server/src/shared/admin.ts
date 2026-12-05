@@ -153,6 +153,11 @@ export const testimonialSchema = z.object({
   travelDate: z.union([z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD'), z.literal('')]),
   published: z.boolean(),
   isPlaceholder: z.boolean(),
+  /** A real, consented review checked by the team. Only verified reviews get Review structured data. */
+  verified: z.boolean().default(false),
+}).refine((t) => !(t.verified && t.isPlaceholder), {
+  message: 'A sample (placeholder) review cannot be marked verified',
+  path: ['verified'],
 });
 
 export const leadUpdateSchema = z

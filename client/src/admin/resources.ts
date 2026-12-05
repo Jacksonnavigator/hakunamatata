@@ -248,8 +248,9 @@ export const RESOURCES: ResourceConfig[] = [
       { header: 'Name', cell: (r) => String(r.name) },
       { header: 'Rating', cell: (r) => `${r.rating}/5` },
       { header: 'Trip', cell: (r) => String(r.tripName ?? '—') },
+      { header: 'Verified', cell: (r) => (r.verified ? 'Yes' : r.isPlaceholder ? 'Sample' : 'No') },
     ],
-    defaults: () => ({ name: '', country: '', rating: 5, quote: '', tripName: '', travelDate: '', published: false, isPlaceholder: false }),
+    defaults: () => ({ name: '', country: '', rating: 5, quote: '', tripName: '', travelDate: '', published: false, isPlaceholder: false, verified: false }),
     fields: [
       { name: 'name', label: 'Guest name', kind: 'text' },
       { name: 'country', label: 'Country', kind: 'text' },
@@ -258,6 +259,7 @@ export const RESOURCES: ResourceConfig[] = [
       { name: 'travelDate', label: 'Travel date', kind: 'date' },
       { name: 'published', label: 'Published', kind: 'checkbox' },
       { name: 'isPlaceholder', label: 'Sample (placeholder) testimonial', kind: 'checkbox' },
+      { name: 'verified', label: 'Verified real review (adds review structured data)', kind: 'checkbox' },
       { name: 'quote', label: 'Quote', kind: 'textarea', wide: true, rows: 6 },
     ],
   },

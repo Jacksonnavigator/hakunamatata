@@ -4,7 +4,7 @@ import { asyncHandler } from '../lib/http.ts';
 import type { Env } from '../config/env.ts';
 import { sendAll, type EmailMessage, type Mailer } from '../mail/mailer.ts';
 import { formatUsd, renderEmail, type Row } from '../mail/templates.ts';
-import { ACCOMMODATION, BUDGETS, INTERESTS, parseIsoDate, planSafariSchema, type PlanSafari } from '../shared/forms.ts';
+import { ACCOMMODATION, BUDGETS, INTERESTS, contactSchema, parseIsoDate, planSafariSchema, type Contact, type PlanSafari } from '../shared/forms.ts';
 import { estimateRange, type Estimate, type RateRow } from '../shared/estimate.ts';
 
 const labelOf = (list: readonly { value: string; label: string }[], v: string) => list.find((i) => i.value === v)?.label ?? v;
@@ -72,6 +72,47 @@ export function planSafariEmails(env: Env, e: PlanSafari, estimate: Estimate | n
   return messages;
 }
 
+export function contactEmails(env: Env, c: Contact): EmailMessage[] {
+  const messages: EmailMessage[] = [];
+  const subject = c.subject?.trim() || 'General enquiry';
+  if (env.OWNER_EMAIL) {
+    messages.push({
+      to: env.OWNER_EMAIL,
+      replyTo: c.email,
+      subject: `New contact message: ${subject}`,
+      ...renderEmail({
+        preheader: `${c.name}: ${subject}`,
+        heading: 'New contact form message',
+        intro: ['A message was sent from the contact form. Reply to this email to answer directly.'],
+        rows: [
+          { label: 'Name', value: c.name },
+          { label: 'Email', value: c.email },
+          { label: 'Phone', value: c.phone ?? '' },
+          { label: 'Subject', value: subject },
+          { label: 'Message', value: c.message },
+        ],
+      }),
+    });
+  } else {
+    console.warn('[mail] OWNER_EMAIL not set: owner notification skipped');
+  }
+  messages.push({
+    to: c.email,
+    subject: 'We have received your message',
+    ...renderEmail({
+      preheader: 'Thank you for contacting Hakuna Matata Tanzania.',
+      heading: `Thank you, ${c.name}`,
+      intro: ['We have received your message and will reply as soon as we can.'],
+      rows: [
+        { label: 'Subject', value: subject },
+        { label: 'Your message', value: c.message },
+      ],
+      outro: ['If you need to add anything, simply reply to this email.'],
+    }),
+  });
+  return messages;
+}
+
 export function enquiriesRouter(env: Env, mailer: Mailer, formLimiter: RequestHandler): Router {
   const router = Router();
 
@@ -111,6 +152,31 @@ export function enquiriesRouter(env: Env, mailer: Mailer, formLimiter: RequestHa
         },
       });
       await sendAll(mailer, planSafariEmails(env, input, estimate));
+      res.status(201).json(body);
+    }),
+  );
+
+  router.post(
+    '/contact',
+    formLimiter,
+    asyncHandler(async (req, res) => {
+      const input = contactSchema.parse(req.body);
+      const body = { data: { message: 'Thank you. Your message has been sent and we will reply soon.' } };
+      if (input.website) {
+        res.status(201).json(body); // honeypot: looks like success, nothing stored or sent
+        return;
+      }
+      await prisma.enquiry.create({
+        data: {
+          type: 'CONTACT',
+          name: input.name,
+          email: input.email,
+          phone: blankToNull(input.phone),
+          message: input.subject?.trim() ? `Subject: ${input.subject.trim()}\n\n${input.message}` : input.message,
+          adults: 0,
+        },
+      });
+      await sendAll(mailer, contactEmails(env, input));
       res.status(201).json(body);
     }),
   );

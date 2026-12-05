@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Menu } from 'lucide-react';
-import { useLocation } from 'react-router-dom';
+import { Menu, Search } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import { liveMainNav, primaryCta } from '@/config/navigation';
 import { Logo } from '@/components/ui/Logo';
 import { ButtonLink } from '@/components/ui/Button';
@@ -32,7 +32,14 @@ export function Header() {
       <div className="container-page flex h-16 items-center justify-between gap-6 md:h-20">
         <Logo />
         <DesktopNav items={liveMainNav} />
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
+          <Link
+            to="/search"
+            aria-label="Search"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-acacia-900 hover:bg-sand-100"
+          >
+            <Search aria-hidden="true" />
+          </Link>
           {/* Wrapper controls visibility: ButtonLink's own inline-flex would override `hidden`. */}
           <div className="hidden sm:block">
             <ButtonLink to={primaryCta.to}>{primaryCta.label}</ButtonLink>

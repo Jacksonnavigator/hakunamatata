@@ -231,6 +231,8 @@ model Testimonial {
   published     Boolean   @default(true)
   /// placeholder reviews must never be shown as genuine
   isPlaceholder Boolean   @default(true)
+  /// a real, consented review checked by the team; only these get Review structured data
+  verified      Boolean   @default(false)
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 }
@@ -255,9 +257,31 @@ model BlogPost {
 }
 
 model Subscriber {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  createdAt DateTime @default(now())
+  id               String    @id @default(cuid())
+  email            String    @unique
+  /// unguessable token used in the unsubscribe link
+  unsubscribeToken String    @unique
+  /// when the subscriber ticked the consent checkbox
+  consentAt        DateTime
+  /// set when the subscriber unsubscribes; cleared if they subscribe again
+  unsubscribedAt   DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
+
+/// Long-form site pages stored in the database (privacy, terms, cancellation policy).
+model Page {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  metaDescription String
+  /// Structured text: paragraphs separated by blank lines, "## " headings, "- " list items
+  body            String
+  published       Boolean  @default(true)
+  /// true while the copy is a draft pending legal review
+  isPlaceholder   Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }
 
 model AdminUser {

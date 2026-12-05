@@ -134,3 +134,39 @@ export type Booking = z.output<typeof bookingSchema>;
 
 /** Booking references: unguessable, unambiguous characters (no 0/O, 1/I/L). */
 export const BOOKING_REFERENCE = /^HMT-[A-HJKMNP-Z2-9]{10}$/;
+
+// ---------- Phase 5: contact, newsletter, search ----------
+
+export const CONTACT_LIMITS = { subject: 120, message: 2000 } as const;
+
+export const contactSchema = z.object({
+  name,
+  email,
+  phone: phone.optional(),
+  subject: z.string().trim().max(CONTACT_LIMITS.subject, `At most ${CONTACT_LIMITS.subject} characters`).optional(),
+  message: z.string().trim().min(10, 'Please write at least 10 characters').max(CONTACT_LIMITS.message, `Keep it under ${CONTACT_LIMITS.message} characters`),
+  website: honeypot,
+});
+export type ContactInput = z.input<typeof contactSchema>;
+export type Contact = z.output<typeof contactSchema>;
+
+export const newsletterSchema = z.object({
+  email,
+  /** Explicit opt-in: the checkbox must be ticked. */
+  consent: z.literal(true, { error: 'Please tick the box to confirm you want our emails' }),
+  website: honeypot,
+});
+export type NewsletterInput = z.input<typeof newsletterSchema>;
+
+/** Unsubscribe tokens are 32 random bytes, base64url-encoded (43 characters). */
+export const UNSUBSCRIBE_TOKEN = /^[A-Za-z0-9_-]{43}$/;
+export const unsubscribeSchema = z.object({ token: z.string().regex(UNSUBSCRIBE_TOKEN, 'Invalid unsubscribe link') });
+
+export const SEARCH_LIMITS = { min: 2, max: 100, perType: 8 } as const;
+export const searchQuery = z.object({
+  q: z
+    .string()
+    .trim()
+    .max(SEARCH_LIMITS.max, `Search terms can be up to ${SEARCH_LIMITS.max} characters`)
+    .default(''),
+});

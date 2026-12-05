@@ -49,11 +49,11 @@ export function FieldError({ id, message }: { id: string; message?: string }) {
  * Honeypot: hidden from people (off-screen, not focusable, hidden from assistive tech) but present
  * for bots that fill every field. The server silently drops submissions where it is filled.
  */
-export function Honeypot({ registration }: { registration: UseFormRegisterReturn }) {
+export function Honeypot({ registration, id = 'hp-website' }: { registration: UseFormRegisterReturn; id?: string }) {
   return (
     <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', top: 'auto', width: 1, height: 1, overflow: 'hidden' }}>
-      <label htmlFor="hp-website">Leave this field empty</label>
-      <input id="hp-website" type="text" tabIndex={-1} autoComplete="off" {...registration} />
+      <label htmlFor={id}>Leave this field empty</label>
+      <input id={id} type="text" tabIndex={-1} autoComplete="off" {...registration} />
     </div>
   );
 }

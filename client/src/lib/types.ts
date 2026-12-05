@@ -117,6 +117,8 @@ export interface Testimonial {
   tripName: string | null;
   travelDate: string | null;
   isPlaceholder: boolean;
+  /** Real, consented review checked by the team: the only kind that gets Review structured data */
+  verified: boolean;
 }
 
 export interface PageSection {
@@ -137,6 +139,67 @@ export interface PageContent {
   features: { title: string; body: string }[];
   sections: PageSection[];
   isPlaceholder: boolean;
+  team?: { name: string; role: string; bio: string; isPlaceholder: boolean }[];
+  faqGroups?: { id: string; topic: string; items: { question: string; answer: string }[] }[];
+  links?: { label: string; url: string; note?: string }[];
+}
+
+export interface BlogPostSummary {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  coverImage: string;
+  author: string;
+  publishedAt: string;
+  isPlaceholder: boolean;
+  readingMinutes: number;
+}
+
+export interface BlogPostDetail extends BlogPostSummary {
+  body: string;
+  updatedAt: string;
+  related: BlogPostSummary[];
+}
+
+export interface BlogListResponse {
+  data: BlogPostSummary[];
+  meta: { count: number; total: number; page: number; pageSize: number; pages: number; categories: { name: string; count: number }[] };
+}
+
+export interface LegalPage {
+  slug: string;
+  title: string;
+  metaDescription: string;
+  body: string;
+  updatedAt: string;
+}
+
+export interface Office {
+  city: string;
+  role: string;
+  address: string | null;
+  mapUrl: string | null;
+}
+
+/** Contact details from server env vars; null = not set yet (show a placeholder). */
+export interface SiteInfo {
+  email: string | null;
+  phone: string | null;
+  whatsapp: string | null;
+  offices: Office[];
+}
+
+export type SearchKind = 'tour' | 'park' | 'route' | 'post';
+export interface SearchResult {
+  kind: SearchKind;
+  title: string;
+  summary: string;
+  url: string;
+}
+export interface SearchResponse {
+  data: SearchResult[];
+  meta: { q: string; count: number; tooShort: boolean; minLength: number };
 }
 
 export type SeasonLevel = 'LOW' | 'HIGH' | 'PEAK';

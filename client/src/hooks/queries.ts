@@ -2,7 +2,12 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { apiGet } from '@/lib/api';
 import type { TourApiQuery } from '@/lib/tourFilters';
 import type {
+  BlogListResponse,
+  BlogPostDetail,
   BookingPublic,
+  LegalPage,
+  SearchResponse,
+  SiteInfo,
   ItemResponse,
   ListResponse,
   PageContent,
@@ -79,4 +84,39 @@ export const useBooking = (reference: string) =>
     queryKey: ['booking', reference],
     queryFn: ({ signal }) => apiGet<ItemResponse<BookingPublic>>(`/bookings/${encodeURIComponent(reference)}`, undefined, signal),
     staleTime: 0,
+  });
+
+export const useBlogList = (query: { category?: string; page?: number }) =>
+  useQuery({
+    queryKey: ['blog', query],
+    queryFn: ({ signal }) => apiGet<BlogListResponse>('/blog', query, signal),
+    placeholderData: keepPreviousData,
+  });
+
+export const useBlogPost = (slug: string) =>
+  useQuery({
+    queryKey: ['blog-post', slug],
+    queryFn: ({ signal }) => apiGet<ItemResponse<BlogPostDetail>>(`/blog/${encodeURIComponent(slug)}`, undefined, signal),
+  });
+
+export const useLegalPage = (slug: string) =>
+  useQuery({
+    queryKey: ['legal', slug],
+    queryFn: ({ signal }) => apiGet<ItemResponse<LegalPage>>(`/legal/${encodeURIComponent(slug)}`, undefined, signal),
+  });
+
+/** Contact details (from server env vars). Rarely changes, so cached for the session. */
+export const useSiteInfo = () =>
+  useQuery({
+    queryKey: ['site'],
+    queryFn: ({ signal }) => apiGet<ItemResponse<SiteInfo>>('/site', undefined, signal),
+    staleTime: Infinity,
+  });
+
+export const useSearch = (q: string) =>
+  useQuery({
+    queryKey: ['search', q],
+    queryFn: ({ signal }) => apiGet<SearchResponse>('/search', { q }, signal),
+    enabled: q.trim().length > 0,
+    placeholderData: keepPreviousData,
   });

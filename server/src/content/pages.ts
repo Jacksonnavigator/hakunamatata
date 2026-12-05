@@ -1,6 +1,9 @@
 // Editorial copy for section landing pages, served by GET /api/pages/:slug.
 // Kept on the server so the client never hardcodes content; a later phase can move this into the
 // database behind the admin. Brand facts come from the client brief; everything else is draft copy.
+import { whyUs } from './brand.ts';
+import { infoPages } from './infoPages.ts';
+
 // TODO: confirm with client — all copy below (see CONTENT_TODO.md).
 
 export interface PageSection {
@@ -16,6 +19,26 @@ export interface PageFeature {
   body: string;
 }
 
+/** Team member card. Placeholders are always labelled; names and bios are never invented. */
+export interface TeamMember {
+  name: string;
+  role: string;
+  bio: string;
+  isPlaceholder: boolean;
+}
+
+export interface FaqGroup {
+  id: string;
+  topic: string;
+  items: { question: string; answer: string }[];
+}
+
+export interface ExternalLink {
+  label: string;
+  url: string;
+  note?: string;
+}
+
 export interface PageContent {
   slug: string;
   metaTitle: string;
@@ -27,16 +50,15 @@ export interface PageContent {
   features: PageFeature[];
   sections: PageSection[];
   isPlaceholder: boolean;
+  team?: TeamMember[];
+  faqGroups?: FaqGroup[];
+  /** Official sources, e.g. visa and health authorities */
+  links?: ExternalLink[];
 }
 
-const whyUs: PageFeature[] = [
-  { title: '100% local', body: 'Tanzanian-owned and operated, with offices in Arusha, Dar es Salaam and Zanzibar.' },
-  { title: 'A window seat for everyone', body: 'Extended 7-seater Land Cruisers with pop-up roofs, charging, Wi-Fi and a chilled fridge.' },
-  { title: 'Naturalist guides', body: 'Full-time Tanzanian guides with 8 to 15+ years in the field, trained in wilderness first aid.' },
-  { title: 'No hidden fees', body: 'Park and concession fees are itemised in your quote and locked at deposit. AMREF Flying Doctors cover included.' },
-];
 
 export const pages: Record<string, PageContent> = {
+  ...infoPages,
   home: {
     slug: 'home',
     metaTitle: 'Hakuna Matata Tanzania | Safaris, Kilimanjaro & Zanzibar',

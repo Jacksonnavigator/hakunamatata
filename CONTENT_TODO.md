@@ -51,8 +51,55 @@ Everything below is placeholder or draft content in the seed data. Search the co
 - [ ] Every image under `client/public/images/` is a generated SVG placeholder
       (`npm run images:placeholders`). Replace them with real photos (and update the seed paths from `.svg`).
 
-## Other
+## About, Why Us, FAQ, Travel Info (`server/src/content/infoPages.ts`)
 
-- [ ] The 3 testimonials are labelled placeholders. Replace them with real, consented reviews before launch.
-- [ ] The 3 blog posts are stubs (title, excerpt and outline only).
-- [ ] Real contact details: owner email, sending address, phone/WhatsApp.
+- [ ] **About: company story.** Founding year, founders and history (currently a "[Draft]" paragraph).
+- [ ] **About: team.** 3 placeholder profiles labelled "Team member to be confirmed" with a visible
+      "Placeholder profiles" badge. Supply real names, roles, photos and short bios (with each person's consent).
+      No names or biographies have been invented.
+- [ ] Why Us: built only from the brief's brand facts (100% local; offices in Arusha, Dar es Salaam and
+      Zanzibar; 7-seater Land Cruisers with pop-up roofs, charging, Wi-Fi and fridge; guides with 8 to 15+
+      years and wilderness first aid; itemised park fees locked at deposit; AMREF Flying Doctors cover).
+      Please confirm the wording.
+- [ ] FAQ: all answers are draft copy; those marked "[Draft]" (travelling with children, Kilimanjaro
+      experience) especially need confirming. Add or remove questions as needed.
+- [ ] Travel Info: visas, health, packing, best time to visit and safety are general draft guidance.
+      Confirm the copy and the four official links (Tanzania eVisa portal, US CDC, UK FCDO, US State Department).
+
+## Legal pages: DRAFT, pending legal review (database `Page` table, seeded from `server/prisma/seed-data/misc.ts`)
+
+The pages are live at /privacy, /terms and /cancellation-policy so links work, but the copy is a draft and
+**must be reviewed by a lawyer before launch**. Items in [brackets] on the pages are deliberately unfilled:
+- [ ] Privacy: data retention periods; data controller name, address and contact email.
+- [ ] Terms: when the balance is due; liability terms; governing law.
+- [ ] Cancellation policy: cancellation charges and the day thresholds; what happens when we change a trip;
+      which park and permit fees are non-refundable.
+- [ ] Re-seeding never overwrites these pages once created; edit them in the database after review.
+
+## Contact details (server env vars, shown on Contact, footer and WhatsApp button)
+
+Unset values show a visible "… to be confirmed" placeholder; the floating WhatsApp button stays hidden until
+`WHATSAPP_NUMBER` is set.
+- [ ] `CONTACT_EMAIL`: public contact email.
+- [ ] `CONTACT_PHONE`: public phone number.
+- [ ] `WHATSAPP_NUMBER`: WhatsApp number in international format.
+- [ ] `OFFICE_ARUSHA_ADDRESS`, `OFFICE_DAR_ADDRESS`, `OFFICE_ZANZIBAR_ADDRESS`: street addresses (each gets a
+      plain Google Maps link).
+- [ ] `OWNER_EMAIL` (team inbox for enquiries) and `MAIL_FROM` (sending address).
+
+## Reviews
+
+- [ ] The 3 testimonials are labelled placeholders. They show on the Reviews page with a visible
+      "Sample reviews, to be replaced" note while `SHOW_SAMPLE_REVIEWS` is on (default: on in
+      development/staging, **off in production**, which hides them).
+- [ ] Add real, consented reviews in the admin and tick "Verified real review" for each checked one. Only
+      verified, non-placeholder reviews produce Review structured data (JSON-LD) for search engines.
+
+## Blog and newsletter
+
+- [ ] The 3 blog posts are stubs (title, excerpt and outline only). Body format: paragraphs separated by
+      blank lines, "## " headings, "- " list items.
+- [ ] Newsletter: the site collects consented subscribers (Subscriber table) and sends a confirmation email
+      with an unsubscribe link. Decide which tool will send the newsletters themselves; every email must
+      keep the unsubscribe link.
+- [ ] Hero images for About, Why Us, Reviews, FAQ, Travel Info, Contact and Blog are generated placeholders.
