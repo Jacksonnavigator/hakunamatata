@@ -22,7 +22,7 @@ function ParkView({ park }: { park: ParkDetail }) {
   return (
     <>
       <Seo title={park.name} description={park.summary} image={park.heroImage} />
-      <PageHero eyebrow={`${parkTypeLabel[park.type]} · ${circuitLabel[park.circuit]}`} title={park.name} intro={park.summary} image={park.heroImage} imageAlt={park.name} tall />
+      <PageHero eyebrow={`${parkTypeLabel[park.type]} · ${circuitLabel[park.circuit]}${park.unescoSite ? ' · UNESCO World Heritage' : ''}`} title={park.name} intro={park.summary} image={park.heroImage} imageAlt={park.name} tall />
 
       <div className="container-page space-y-14 py-12 md:py-16">
         <nav aria-label="Breadcrumb" className="text-sm text-ink-500">

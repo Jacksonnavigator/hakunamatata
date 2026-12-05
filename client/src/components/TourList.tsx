@@ -6,7 +6,7 @@ export function TourList({ id, title, tours }: { id: string; title: string; tour
   if (tours.length === 0) return null;
   return (
     <section aria-labelledby={id}>
-      <h2 id={id} className="text-3xl">
+      <h2 id={id} className="text-3xl md:text-4xl">
         {title}
       </h2>
       <div className="mt-6">

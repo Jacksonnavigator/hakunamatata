@@ -18,7 +18,7 @@ function Shell({ slug, children }: { slug: string; children: (c: PageContent) =>
         <>
           <Seo title={content.metaTitle} description={content.metaDescription} image={content.heroImage} appendSiteName={false} />
           <PageHero eyebrow={content.eyebrow} title={content.title} intro={content.intro} image={content.heroImage} />
-          <div className="container-page space-y-16 py-12 md:py-16">{children(content)}</div>
+          <div className="container-page space-y-16 py-14 md:space-y-20 md:py-20">{children(content)}</div>
         </>
       )}
     </QueryState>
@@ -30,8 +30,8 @@ function Features({ items }: { items: PageContent['features'] }) {
   return (
     <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((f) => (
-        <li key={f.title} className="rounded-2xl border border-sand-200 bg-white p-6">
-          <h2 className="text-xl">{f.title}</h2>
+        <li key={f.title} className="rounded-3xl border border-sand-200 bg-white p-7">
+          <h2 className="text-2xl">{f.title}</h2>
           <p className="mt-2 text-ink-700">{f.body}</p>
         </li>
       ))}
@@ -44,7 +44,7 @@ function Sections({ sections }: { sections: PageContent['sections'] }) {
     <div className="max-w-3xl space-y-12">
       {sections.map((s) => (
         <section key={s.id} id={s.id} aria-labelledby={`h-${s.id}`} className="scroll-mt-24">
-          <h2 id={`h-${s.id}`} className="text-3xl">
+          <h2 id={`h-${s.id}`} className="text-3xl md:text-4xl">
             {s.heading}
           </h2>
           <Prose text={s.body} className="mt-4" />
@@ -61,14 +61,14 @@ export function AboutPage() {
         <>
           <Sections sections={c.sections} />
           <section aria-labelledby="why-heading">
-            <h2 id="why-heading" className="mb-6 text-3xl">
+            <h2 id="why-heading" className="mb-8 text-3xl md:text-4xl">
               What makes us different
             </h2>
             <Features items={c.features} />
           </section>
           {c.team && c.team.length > 0 && (
             <section id="team" aria-labelledby="team-heading" className="scroll-mt-24">
-              <h2 id="team-heading" className="text-3xl">
+              <h2 id="team-heading" className="text-3xl md:text-4xl">
                 Our team
               </h2>
               {c.team.some((m) => m.isPlaceholder) && (
@@ -78,7 +78,7 @@ export function AboutPage() {
               )}
               <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {c.team.map((m, i) => (
-                  <li key={i} className="rounded-2xl border border-dashed border-sand-300 bg-white p-6">
+                  <li key={i} className="rounded-3xl border border-dashed border-sand-300 bg-white p-7">
                     <div aria-hidden="true" className="mb-4 aspect-square w-24 rounded-full bg-sand-200" />
                     <h3 className="text-xl">{m.name}</h3>
                     <p className="text-sm font-medium text-earth-700">{m.role}</p>
@@ -127,7 +127,7 @@ export function FaqPage() {
           <div className="space-y-12">
             {c.faqGroups?.map((g) => (
               <section key={g.id} id={g.id} aria-labelledby={`h-${g.id}`} className="scroll-mt-24">
-                <h2 id={`h-${g.id}`} className="mb-4 text-3xl">
+                <h2 id={`h-${g.id}`} className="mb-5 text-3xl md:text-4xl">
                   {g.topic}
                 </h2>
                 <Accordion id={`faq-${g.id}`} items={g.items} />

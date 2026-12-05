@@ -3,9 +3,11 @@ import { Outlet, ScrollRestoration } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
+import { HeaderOverlayProvider } from './headerOverlay';
 
 export function Layout() {
   return (
+    <HeaderOverlayProvider>
     <div className="flex min-h-screen flex-col">
       <a
         href="#main"
@@ -14,7 +16,8 @@ export function Layout() {
         Skip to content
       </a>
       <Header />
-      <main id="main" className="min-h-svh flex-1" tabIndex={-1}>
+      {/* Top padding = fixed header height; full-bleed heroes slide back under it (headerOverlay.tsx). */}
+      <main id="main" className="min-h-svh flex-1 pt-16 md:pt-20" tabIndex={-1}>
         <Suspense fallback={<div className="container-page py-24 text-ink-500">Loading…</div>}>
           <Outlet />
         </Suspense>
@@ -23,5 +26,6 @@ export function Layout() {
       <WhatsAppButton />
       <ScrollRestoration />
     </div>
+    </HeaderOverlayProvider>
   );
 }

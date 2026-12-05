@@ -397,3 +397,30 @@ describe('GET /api/testimonials (reviews)', () => {
     expect(res.body.data.every((t: { isPlaceholder: boolean }) => !t.isPlaceholder)).toBe(true);
   });
 });
+
+// ------------------------------------------------------------------ unconfirmed figures (redesign)
+
+describe('Kilimanjaro success rates behind the sample-content flag', () => {
+  it('sends unconfirmed rates when the flag is on', async () => {
+    const { api: get } = appWithMailbox({}, { SHOW_SAMPLE_REVIEWS: true });
+    const res = await get().get('/api/kilimanjaro/routes');
+    expect(res.body.meta.showingSamples).toBe(true);
+    for (const r of res.body.data) expect(typeof r.successRate).toBe('number');
+  });
+
+  it('returns null for unconfirmed rates when the flag is off (production default)', async () => {
+    const { api: get } = appWithMailbox({}, { SHOW_SAMPLE_REVIEWS: false });
+    const list = await get().get('/api/kilimanjaro/routes');
+    for (const r of list.body.data) expect(r).toMatchObject({ successRateConfirmed: false, successRate: null });
+    const one = await get().get('/api/kilimanjaro/routes/lemosho');
+    expect(one.body.data.successRate).toBeNull();
+  });
+});
+
+describe('Park UNESCO flag', () => {
+  it('is true only for the seeded sites', async () => {
+    const res = await api().get('/api/parks');
+    const unesco = res.body.data.filter((p: { unescoSite: boolean }) => p.unescoSite).map((p: { slug: string }) => p.slug);
+    expect(unesco.sort()).toEqual(['kilimanjaro', 'ngorongoro', 'nyerere', 'serengeti']);
+  });
+});

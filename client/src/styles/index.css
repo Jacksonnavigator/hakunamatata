@@ -3,6 +3,23 @@
 /* Design tokens — warm savanna palette.
    Contrast checks (WCAG AA): ink-900 on sand-50 ≈ 15:1, acacia-800 on sand-50 ≈ 10:1,
    sand-50 on acacia-800 ≈ 10:1, ink-900 on sunset-400 ≈ 8:1. */
+/*
+ * Metric-matched fallback for Fraunces: Georgia scaled to Fraunces' width, so headings wrap the same
+ * before and after the web font swaps in (no layout shift, e.g. the hero planner under the mobile headline).
+ * Ratios measured from the rendered text: 400 → 85.7%, 600 (Georgia Bold) → 76.5%.
+ */
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia');
+  font-weight: 400;
+  size-adjust: 85.7%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia Bold'), local('Georgia-Bold');
+  font-weight: 600 700;
+  size-adjust: 76.5%;
+}
 @theme {
   --color-sand-50: #fbf8f2;
   --color-sand-100: #f6efe3;
@@ -26,7 +43,7 @@
   --color-ink-700: #463c32;
   --color-ink-900: #1f1a14;
 
-  --font-serif: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-serif: 'Fraunces', 'Fraunces Fallback', ui-serif, Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
@@ -35,6 +52,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keeps anchor targets clear of the fixed header. */
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }
   body {

@@ -44,6 +44,11 @@ const schema = z.object({
   SHOW_SAMPLE_REVIEWS: z.enum(['true', 'false', '']).optional(),
   // bcrypt work factor for admin passwords. Tests set a low value for speed; production must stay at 10 or more.
   BCRYPT_COST: z.coerce.number().int().min(4).max(15).default(12),
+  /** Emergency line for travellers on a trip (not for bookings). */
+  EMERGENCY_PHONE: z.string().optional(),
+  /** Social handles without @, e.g. hakunamatatatz */
+  INSTAGRAM_HANDLE: z.string().optional(),
+  YOUTUBE_HANDLE: z.string().optional(),
 });
 
 export type Env = Omit<z.infer<typeof schema>, 'SHOW_SAMPLE_REVIEWS'> & { SHOW_SAMPLE_REVIEWS: boolean };

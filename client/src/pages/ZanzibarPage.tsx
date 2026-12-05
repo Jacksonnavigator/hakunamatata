@@ -19,7 +19,7 @@ export default function ZanzibarPage() {
           <Seo title={content.metaTitle} description={content.metaDescription} image={content.heroImage} appendSiteName={false} />
           <PageHero eyebrow={content.eyebrow} title={content.title} intro={content.intro} image={content.heroImage} />
 
-          <div className="container-page space-y-16 py-12 md:py-16">
+          <div className="container-page space-y-16 py-14 md:space-y-24 md:py-20">
             <div className="space-y-14 md:space-y-20">
               {content.sections.map((s, i) => (
                 <section
@@ -29,7 +29,7 @@ export default function ZanzibarPage() {
                   className="grid scroll-mt-24 items-center gap-6 md:grid-cols-2 md:gap-12"
                 >
                   {s.image && (
-                    <Img src={s.image} alt="" className={`aspect-[4/3] w-full rounded-2xl ${i % 2 ? 'md:order-2' : ''}`} />
+                    <Img src={s.image} alt="" className={`aspect-[4/3] w-full rounded-3xl ${i % 2 ? 'md:order-2' : ''}`} />
                   )}
                   <div>
                     <h2 id={`h-${s.id}`} className="text-3xl md:text-4xl">

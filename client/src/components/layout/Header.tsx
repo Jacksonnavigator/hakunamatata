@@ -1,20 +1,39 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Menu, Search } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Menu, MessageCircle, Search, Star } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import { liveMainNav, primaryCta } from '@/config/navigation';
+import { primaryCta } from '@/config/navigation';
+import { headerTrustBadge } from '@/config/brand';
+import { site } from '@/config/site';
 import { Logo } from '@/components/ui/Logo';
 import { ButtonLink } from '@/components/ui/Button';
+import { whatsappHref } from '@/components/WhatsAppButton';
+import { useSiteInfo } from '@/hooks/queries';
 import { DesktopNav } from './DesktopNav';
 import { MobileNav } from './MobileNav';
+import { useHeaderOverlayState } from './headerOverlay';
+import { useMainNav } from './useMainNav';
 
+/**
+ * Fixed site header. Transparent with light text while it sits over a full-bleed hero
+ * (see headerOverlay.tsx); solid once the page scrolls, a menu opens, or on pages without a hero.
+ */
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
-  const closeMobile = useCallback(() => setMobileOpen(false), []);
+  const overHero = useHeaderOverlayState();
+  const { items } = useMainNav();
+  const whatsapp = useSiteInfo().data?.data.whatsapp;
+
+  const closeMobile = useCallback(() => {
+    setMobileOpen(false);
+    menuButton.current?.focus();
+  }, []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -23,30 +42,57 @@ export function Header() {
   // Close the mobile drawer on navigation.
   useEffect(() => setMobileOpen(false), [pathname]);
 
+  const transparent = overHero && !scrolled && !megaOpen;
+  const tone = transparent ? 'light' : 'dark';
+  const iconBtn = `inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors ${
+    transparent ? 'text-sand-50 hover:bg-sand-50/15' : 'text-acacia-900 hover:bg-sand-100'
+  }`;
+
   return (
     <header
-      className={`no-print sticky top-0 z-40 border-b transition-colors duration-300 ${
-        scrolled ? 'border-sand-200 bg-sand-50/95 backdrop-blur' : 'border-transparent bg-sand-50'
+      data-transparent={transparent || undefined}
+      className={`no-print fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,border-color] duration-300 ${
+        transparent
+          ? 'border-b border-sand-50/15 bg-gradient-to-b from-acacia-900/55 to-transparent'
+          : 'border-b border-sand-200 bg-sand-50/95 shadow-[0_8px_24px_-18px_rgb(31_26_20/0.4)] backdrop-blur'
       }`}
     >
-      <div className="container-page flex h-16 items-center justify-between gap-6 md:h-20">
-        <Logo />
-        <DesktopNav items={liveMainNav} />
-        <div className="flex items-center gap-1 sm:gap-3">
-          <Link
-            to="/search"
-            aria-label="Search"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-acacia-900 hover:bg-sand-100"
+      <div className="container-page flex h-16 items-center justify-between gap-4 md:h-20">
+        <Logo tone={tone} />
+        <DesktopNav items={items} tone={tone} onOpenChange={setMegaOpen} />
+        <div className="flex items-center gap-0.5 sm:gap-1.5">
+          <p
+            className={`mr-2 hidden flex-col text-right text-xs leading-tight min-[1420px]:flex ${transparent ? 'text-sand-100' : 'text-ink-700'}`}
+            data-trust-badge
           >
-            <Search aria-hidden="true" />
+            <span className={`inline-flex items-center justify-end gap-1 font-semibold ${transparent ? 'text-sand-50' : 'text-acacia-900'}`}>
+              <Star aria-hidden="true" size={13} className="fill-sunset-400 text-sunset-400" />
+              {headerTrustBadge.rating}
+            </span>
+            {headerTrustBadge.detail}
+          </p>
+          <Link to="/search" aria-label="Search" className={iconBtn}>
+            <Search aria-hidden="true" size={21} />
           </Link>
+          {whatsapp && (
+            <a
+              href={whatsappHref(whatsapp, `Hello ${site.name}, I would like to ask about a trip.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp us (opens in a new tab)"
+              className={`${iconBtn} max-sm:hidden`}
+            >
+              <MessageCircle aria-hidden="true" size={21} />
+            </a>
+          )}
           {/* Wrapper controls visibility: ButtonLink's own inline-flex would override `hidden`. */}
-          <div className="hidden sm:block">
+          <div className="ml-1 hidden sm:block">
             <ButtonLink to={primaryCta.to}>{primaryCta.label}</ButtonLink>
           </div>
           <button
+            ref={menuButton}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-acacia-900 hover:bg-sand-100 lg:hidden"
+            className={`${iconBtn} xl:hidden`}
             aria-label="Open menu"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
@@ -56,7 +102,7 @@ export function Header() {
           </button>
         </div>
       </div>
-      <MobileNav items={liveMainNav} open={mobileOpen} onClose={closeMobile} />
+      <MobileNav items={items} open={mobileOpen} onClose={closeMobile} whatsapp={whatsapp ?? null} />
     </header>
   );
 }

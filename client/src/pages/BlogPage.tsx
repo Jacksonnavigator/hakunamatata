@@ -27,7 +27,7 @@ export default function BlogPage() {
         <>
           <Seo title={content.metaTitle} description={content.metaDescription} image={content.heroImage} appendSiteName={false} />
           <PageHero eyebrow={content.eyebrow} title={content.title} intro={content.intro} image={content.heroImage} />
-          <div className="container-page space-y-10 py-12 md:py-16">
+          <div className="container-page space-y-12 py-14 md:py-20">
             {list.data && list.data.meta.categories.length > 0 && (
               <nav aria-label="Blog categories">
                 <ul className="flex flex-wrap gap-2">
@@ -84,8 +84,8 @@ export default function BlogPage() {
               </>
             )}
 
-            <section aria-labelledby="newsletter-heading" className="rounded-2xl border border-sand-200 bg-white p-6 md:p-8">
-              <h2 id="newsletter-heading" className="text-2xl">
+            <section aria-labelledby="newsletter-heading" className="rounded-3xl border border-sand-200 bg-white p-7 md:p-10">
+              <h2 id="newsletter-heading" className="text-3xl">
                 Get new articles by email
               </h2>
               <p className="mt-2 mb-4 text-ink-700">Occasional travel tips and news. No spam, unsubscribe at any time.</p>

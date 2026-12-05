@@ -130,7 +130,7 @@ export const RESOURCES: ResourceConfig[] = [
     ],
     defaults: () => ({
       slug: '', name: '', circuit: 'NORTHERN', type: 'NATIONAL_PARK', summary: '', description: '', wildlife: '',
-      bestMonths: '', activities: '', heroImage: '', sortOrder: 100, isPlaceholder: false,
+      bestMonths: '', activities: '', heroImage: '', sortOrder: 100, isPlaceholder: false, unescoSite: false,
     }),
     fields: [
       { name: 'name', label: 'Name', kind: 'text' },
@@ -140,6 +140,7 @@ export const RESOURCES: ResourceConfig[] = [
       { name: 'bestMonths', label: 'Best months', kind: 'months', hint: 'Month numbers separated by commas, e.g. 6, 7, 8, 9' },
       { name: 'sortOrder', label: 'Sort order', kind: 'number' },
       { name: 'isPlaceholder', label: 'Draft copy (flagged as placeholder)', kind: 'checkbox' },
+      { name: 'unescoSite', label: 'UNESCO World Heritage Site (confirmed)', kind: 'checkbox' },
       { name: 'summary', label: 'Summary', kind: 'textarea', wide: true, rows: 3 },
       { name: 'description', label: 'Description', kind: 'textarea', wide: true, rows: 8 },
       { name: 'heroImage', label: 'Hero image', kind: 'image', wide: true },
@@ -157,11 +158,11 @@ export const RESOURCES: ResourceConfig[] = [
     columns: [
       { header: 'Name', cell: (r) => String(r.name) },
       { header: 'Days', cell: (r) => `${r.minDays}–${r.maxDays}` },
-      { header: 'Success', cell: (r) => `${r.successRate}%` },
+      { header: 'Success', cell: (r) => `${r.successRate}%${r.successRateConfirmed ? '' : ' (unconfirmed)'}` },
       { header: 'Difficulty', cell: (r) => `${r.difficulty}/5` },
     ],
     defaults: () => ({
-      slug: '', name: '', minDays: 6, maxDays: 7, successRate: 85, difficulty: 3, summary: '', description: '',
+      slug: '', name: '', minDays: 6, maxDays: 7, successRate: 85, successRateConfirmed: false, difficulty: 3, summary: '', description: '',
       itinerary: [], packingList: [], heroImage: '', sortOrder: 100, isPlaceholder: false,
     }),
     fields: [
@@ -170,6 +171,7 @@ export const RESOURCES: ResourceConfig[] = [
       { name: 'minDays', label: 'Minimum days', kind: 'number' },
       { name: 'maxDays', label: 'Maximum days', kind: 'number' },
       { name: 'successRate', label: 'Summit success rate (%)', kind: 'number' },
+      { name: 'successRateConfirmed', label: 'Success rate is a confirmed, real figure (shown publicly)', kind: 'checkbox' },
       { name: 'difficulty', label: 'Difficulty (1–5)', kind: 'number' },
       { name: 'sortOrder', label: 'Sort order', kind: 'number' },
       { name: 'isPlaceholder', label: 'Draft copy (flagged as placeholder)', kind: 'checkbox' },

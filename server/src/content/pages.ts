@@ -3,6 +3,7 @@
 // database behind the admin. Brand facts come from the client brief; everything else is draft copy.
 import { whyUs } from './brand.ts';
 import { infoPages } from './infoPages.ts';
+import { homeBlocks, type HomeBlocks } from './home.ts';
 
 // TODO: confirm with client — all copy below (see CONTENT_TODO.md).
 
@@ -54,6 +55,8 @@ export interface PageContent {
   faqGroups?: FaqGroup[];
   /** Official sources, e.g. visa and health authorities */
   links?: ExternalLink[];
+  /** Home page sections (home only) */
+  home?: HomeBlocks;
 }
 
 
@@ -69,6 +72,7 @@ export const pages: Record<string, PageContent> = {
     intro: 'Tanzania safaris, hiking, vacation, and local activities. All 22 national parks and iconic reserves.',
     heroImage: '/images/pages/home.svg',
     features: whyUs,
+    home: homeBlocks,
     sections: [
       { id: 'safaris', heading: 'Safaris', body: 'From a single day in Ngorongoro Crater to a week following the herds across the Serengeti.' },
       { id: 'kilimanjaro', heading: 'Kilimanjaro', body: 'Five routes to Uhuru Peak, 5,895m, with experienced mountain crews.' },
@@ -118,7 +122,14 @@ export const pages: Record<string, PageContent> = {
       { title: 'Acclimatisation first', body: 'Longer routes give your body time to adjust, which is the biggest factor in reaching the summit.' },
       { title: 'Experienced crews', body: 'Mountain guides, cooks and porters who climb Kilimanjaro season after season.' },
     ],
-    sections: [],
+    // Scenery notes for the Compare routes table, keyed by route slug (DRAFT).
+    sections: [
+      { id: 'lemosho', heading: 'Scenery', body: 'Rainforest, the Shira Plateau and the Barranco Wall' },
+      { id: 'machame', heading: 'Scenery', body: 'Rainforest, Shira, Lava Tower and the Barranco Wall' },
+      { id: 'northern-circuit', heading: 'Scenery', body: 'Quiet northern slopes with wide views towards Kenya' },
+      { id: 'rongai', heading: 'Scenery', body: 'Drier northern approach through remote wilderness' },
+      { id: 'marangu', heading: 'Scenery', body: 'Rainforest and moorland, with hut accommodation' },
+    ],
     isPlaceholder: true,
   },
   'rate-guide': {

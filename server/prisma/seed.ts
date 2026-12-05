@@ -9,6 +9,8 @@ import { blogPosts, legalPages, rates, testimonials } from './seed-data/misc.ts'
 const prisma = new PrismaClient();
 const PLACEHOLDER_COPY = 'Full description to be supplied by Hakuna Matata Tanzania.'; // TODO: confirm with client
 
+const UNESCO_SLUGS = new Set(['serengeti', 'ngorongoro', 'kilimanjaro', 'nyerere']);
+
 async function seedParks() {
   for (const [i, p] of parks.entries()) {
     const data = {
@@ -16,6 +18,8 @@ async function seedParks() {
       description: `${p.summary}\n\n${PLACEHOLDER_COPY}`,
       wildlife: p.wildlife, bestMonths: p.bestMonths, activities: p.activities,
       heroImage: `/images/parks/${p.slug}.svg`, sortOrder: i, isPlaceholder: true,
+      // Client to confirm (CONTENT_TODO.md). Nyerere is the national park carved from the Selous Game Reserve listing.
+      unescoSite: UNESCO_SLUGS.has(p.slug),
     };
     await prisma.park.upsert({ where: { slug: p.slug }, update: data, create: { slug: p.slug, ...data } });
   }

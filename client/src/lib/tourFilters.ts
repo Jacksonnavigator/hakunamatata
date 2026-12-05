@@ -7,6 +7,7 @@ export interface FilterOption {
 }
 
 export const durationOptions = [
+  { value: 'day-trip', label: 'Day trips (1 day)', minDays: 1, maxDays: 1 },
   { value: '1-3', label: '1 to 3 days', minDays: 1, maxDays: 3 },
   { value: '4-7', label: '4 to 7 days', minDays: 4, maxDays: 7 },
   { value: '8-plus', label: '8 days or more', minDays: 8, maxDays: undefined },

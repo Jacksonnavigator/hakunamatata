@@ -72,7 +72,7 @@ export function createApp(env: Env, deps: AppDeps = {}): Express {
   app.use('/api/health', healthRouter);
   app.use('/api/tours', toursRouter);
   app.use('/api/parks', parksRouter);
-  app.use('/api/kilimanjaro', kilimanjaroRouter);
+  app.use('/api/kilimanjaro', kilimanjaroRouter(env));
   app.use('/api/testimonials', testimonialsRouter(env));
   app.use('/api/pages', pagesRouter);
   app.use('/api/rates', ratesRouter);

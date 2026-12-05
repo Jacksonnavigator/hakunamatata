@@ -4,6 +4,7 @@ import { PageHero } from '@/components/PageHero';
 import { QueryState } from '@/components/QueryState';
 import { Prose } from '@/components/Prose';
 import { Itinerary } from '@/components/Itinerary';
+import { successRateLabel } from '@/components/cards';
 import { TourList } from '@/components/TourList';
 import { useRoute } from '@/hooks/queries';
 import { formatDays } from '@/lib/format';
@@ -39,12 +40,14 @@ function RouteView({ route }: { route: RouteDetail }) {
           </ol>
         </nav>
 
-        <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {[
-            ['Length', days],
-            ['Summit success rate', `${route.successRate}%`],
-            ['Difficulty', `${route.difficulty} out of 5`],
-          ].map(([label, value]) => (
+        <dl className={`grid grid-cols-1 gap-4 ${route.successRate === null ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
+          {(
+            [
+              ['Length', days],
+              ['Summit success rate', successRateLabel(route)],
+              ['Difficulty', `${route.difficulty} out of 5`],
+            ].filter((s): s is [string, string] => s[1] !== null)
+          ).map(([label, value]) => (
             <div key={label} className="rounded-2xl bg-sand-100 p-5">
               <dt className="text-sm text-ink-500">{label}</dt>
               <dd className="mt-1 font-serif text-2xl text-acacia-900">{value}</dd>

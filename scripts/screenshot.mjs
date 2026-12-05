@@ -23,13 +23,21 @@ for (const t of targets) {
   await page.evaluate(`document.querySelectorAll('header').forEach((h) => { h.style.position = 'relative'; }); true`);
   await sleep(800);
   const height = await page.evaluate('Math.ceil(document.documentElement.scrollHeight)');
-  const { data } = await page.send('Page.captureScreenshot', {
-    format: 'png',
-    captureBeyondViewport: true,
-    clip: { x: 0, y: 0, width, height, scale: 1 },
-  });
-  const name = `${prefix}-${path === '/' ? 'home' : path.replace(/\W+/g, '-').replace(/^-|-$/g, '')}-${width}.png`;
-  writeFileSync(join(out, name), Buffer.from(data, 'base64'));
-  console.log(`${name}: ${width}x${height}${page.problems.length ? ` (problems: ${page.problems.join('; ')})` : ''}`);
+  // Chrome cannot capture more than ~16k px in one image: split very tall pages into numbered parts.
+  const PART = 14000;
+  const parts = Math.ceil(height / PART);
+  const stem = `${prefix}-${path === '/' ? 'home' : path.replace(/\W+/g, '-').replace(/^-|-$/g, '')}-${width}`;
+  for (let i = 0; i < parts; i++) {
+    const y = i * PART;
+    const h = Math.min(PART, height - y);
+    const { data } = await page.send('Page.captureScreenshot', {
+      format: 'png',
+      captureBeyondViewport: true,
+      clip: { x: 0, y, width, height: h, scale: 1 },
+    });
+    const name = parts > 1 ? `${stem}-part${i + 1}.png` : `${stem}.png`;
+    writeFileSync(join(out, name), Buffer.from(data, 'base64'));
+    console.log(`${name}: ${width}x${h}${parts > 1 ? ` (y ${y} of ${height})` : ''}${page.problems.length ? ` (problems: ${page.problems.join('; ')})` : ''}`);
+  }
 }
 await page.close();

@@ -34,7 +34,7 @@ export default function RateGuidePage() {
             <p className="mt-1 text-xs">Printed {new Date().toLocaleDateString('en-GB', { dateStyle: 'long' })}</p>
           </header>
 
-          <div className="container-page space-y-12 py-10 md:py-16 print:space-y-6 print:p-0">
+          <div className="container-page space-y-14 py-14 md:space-y-16 md:py-20 print:space-y-6 print:p-0">
             {rates.error ? (
               <ErrorMessage />
             ) : !rates.data ? (
@@ -60,7 +60,7 @@ export default function RateGuidePage() {
                 {content.features.length > 0 && (
                   <ul className="grid gap-6 md:grid-cols-2 print:grid-cols-2 print:gap-4 print:text-sm">
                     {content.features.map((f) => (
-                      <li key={f.title} className="rounded-2xl bg-sand-100 p-6 print:break-inside-avoid print:border print:border-black print:bg-transparent print:p-3">
+                      <li key={f.title} className="rounded-3xl bg-sand-100 p-7 print:break-inside-avoid print:border print:border-black print:bg-transparent print:p-3">
                         <h2 className="text-xl print:text-base">{f.title}</h2>
                         <p className="mt-2 text-ink-700">{f.body}</p>
                       </li>

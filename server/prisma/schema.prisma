@@ -76,6 +76,8 @@ model Park {
   sortOrder     Int      @default(0)
   /// true while copy still needs client confirmation
   isPlaceholder Boolean  @default(true)
+  /// UNESCO World Heritage listing (client to confirm); the badge shows only when true
+  unescoSite    Boolean  @default(false)
   tours         Tour[]
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
@@ -91,6 +93,8 @@ model KilimanjaroRoute {
   maxDays       Int
   /// percent, 0-100
   successRate   Int
+  /// false until the client confirms the figure in the admin; unconfirmed rates are hidden in production
+  successRateConfirmed Boolean @default(false)
   /// 1 (easiest) to 5 (hardest)
   difficulty    Int
   summary       String

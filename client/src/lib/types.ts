@@ -75,6 +75,7 @@ export interface ParkSummary {
   bestMonths: number[];
   heroImage: string;
   isPlaceholder: boolean;
+  unescoSite: boolean;
 }
 
 export interface ParkDetail extends ParkSummary {
@@ -89,7 +90,9 @@ export interface RouteSummary {
   name: string;
   minDays: number;
   maxDays: number;
-  successRate: number;
+  /** null when the figure is unconfirmed and sample content is switched off (production). */
+  successRate: number | null;
+  successRateConfirmed: boolean;
   difficulty: number;
   summary: string;
   heroImage: string;
@@ -142,6 +145,29 @@ export interface PageContent {
   team?: { name: string; role: string; bio: string; isPlaceholder: boolean }[];
   faqGroups?: { id: string; topic: string; items: { question: string; answer: string }[] }[];
   links?: { label: string; url: string; note?: string }[];
+  home?: HomeBlocks;
+}
+
+export interface HomeCard {
+  icon: string;
+  title: string;
+  body: string;
+  image?: string;
+}
+
+/** Home page sections (server/src/content/home.ts). */
+export interface HomeBlocks {
+  planner: { heading: string; note: string };
+  intro: { heading: string; body: string };
+  pillars: { id: string; title: string; tagline: string; to: string; image: string }[];
+  why: { heading: string; items: HomeCard[] };
+  adventures: { heading: string; intro: string };
+  expert: { heading: string; body: string };
+  match: { heading: string; items: HomeCard[] };
+  credentials: { heading: string; note: string };
+  stories: { heading: string; intro: string };
+  social: { heading: string; intro: string };
+  closing: { heading: string };
 }
 
 export interface BlogPostSummary {
@@ -187,6 +213,10 @@ export interface SiteInfo {
   email: string | null;
   phone: string | null;
   whatsapp: string | null;
+  emergencyPhone: string | null;
+  /** Social handles without @ */
+  instagram: string | null;
+  youtube: string | null;
   offices: Office[];
 }
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Mountain, TrendingUp } from 'lucide-react';
+import { ArrowRight, Clock, Mountain, TrendingUp } from 'lucide-react';
 import { Img } from '@/components/ui/Img';
 import { categoryLabel, circuitLabel, formatDays, formatUsd, parkTypeLabel, styleLabel } from '@/lib/format';
 import type { ParkSummary, RouteSummary, TourSummary } from '@/lib/types';
@@ -11,37 +11,45 @@ const card =
 const zoom = 'transition-transform duration-500 ease-out motion-safe:group-hover:scale-105';
 export const CARD_SIZES = '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw';
 
+/**
+ * Trip card (home "Popular adventures", safari list, related trips): tall photo with duration badge
+ * and title, then "Starts from $X per person" and a "View trip" cue. One stretched link per card.
+ */
 export function TourCard({ tour, headingLevel = 'h3' }: { tour: TourSummary; headingLevel?: 'h2' | 'h3' }) {
   const H = headingLevel;
   return (
-    <article className={card}>
-      <div className="relative aspect-[4/3] overflow-hidden">
-        {/* Decorative here: the card title right below names the trip. */}
+    <article className={card} data-trip-card={tour.category}>
+      <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[4/5]">
+        {/* Decorative: the title over the photo names the trip. */}
         <Img src={tour.heroImage} alt="" sizes={CARD_SIZES} className={`h-full w-full ${zoom}`} />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-acacia-900/85 via-acacia-900/10 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-acacia-900/90 via-acacia-900/25 to-acacia-900/10" />
         <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-sand-50/95 px-3 py-1 text-sm font-semibold text-acacia-900 shadow-sm">
           <Clock aria-hidden="true" size={15} /> {formatDays(tour.durationDays)}
         </span>
-        <p className="absolute right-4 bottom-3 left-4 flex items-end justify-between gap-3 text-sand-50">
-          <span className="text-xs font-semibold tracking-[0.14em] uppercase">
+        <div className="absolute right-5 bottom-4 left-5 text-sand-50">
+          <p className="text-xs font-semibold tracking-[0.14em] text-sunset-300 uppercase">
             {categoryLabel[tour.category]} · {styleLabel[tour.style]}
-          </span>
-          <span className="text-right leading-tight">
-            <span className="block text-xs text-sand-100">{tour.priceConfirmed ? 'From' : 'Indicative from'}</span>
-            <span className="font-serif text-2xl">{formatUsd(tour.fromPriceUsd)}</span>
-            <span className="sr-only"> per person</span>
-          </span>
-        </p>
+          </p>
+          <H className="mt-1.5 text-2xl leading-tight !text-sand-50">
+            {/* Stretched link: whole card is clickable, one accessible link per card. */}
+            <Link to={`/safaris/${tour.slug}`} className="after:absolute after:inset-0 focus:outline-none">
+              {tour.title}
+            </Link>
+          </H>
+        </div>
       </div>
-      <div className="flex flex-1 flex-col p-5">
-        <H className="text-xl">
-          {/* Stretched link: whole card is clickable, one accessible link per card. */}
-          <Link to={`/safaris/${tour.slug}`} className="after:absolute after:inset-0 focus:outline-none group-hover:text-earth-700">
-            {tour.title}
-          </Link>
-        </H>
-        <p className="mt-2 line-clamp-2 text-ink-700">{tour.summary}</p>
-        <p className="mt-auto pt-4 text-xs text-ink-500">Price per person, USD</p>
+      <div className="flex flex-1 items-end justify-between gap-3 p-5">
+        <p className="leading-tight text-ink-700">
+          <span className="block text-xs">Starts from</span>
+          <span className="block font-serif text-2xl font-semibold text-acacia-900">{formatUsd(tour.fromPriceUsd)}</span>
+          <span className="block text-xs">per person{tour.priceConfirmed ? '' : ' (indicative)'}</span>
+        </p>
+        <span
+          aria-hidden="true"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-acacia-800 px-4 py-2 text-sm font-semibold text-acacia-900 transition-colors group-hover:bg-acacia-800 group-hover:text-sand-50"
+        >
+          View trip <ArrowRight size={15} />
+        </span>
       </div>
     </article>
   );
@@ -53,6 +61,7 @@ export function ParkCard({ park }: { park: ParkSummary }) {
       <div className="relative aspect-[4/3] overflow-hidden">
         <Img src={park.heroImage} alt="" sizes={CARD_SIZES} className={`h-full w-full ${zoom}`} />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-acacia-900/90 via-acacia-900/20 to-transparent" />
+        {park.unescoSite && <UnescoBadge className="absolute top-3 left-3" />}
         <div className="absolute right-5 bottom-4 left-5 text-sand-50">
           <p className="text-xs font-semibold tracking-[0.14em] text-sunset-300 uppercase">
             {parkTypeLabel[park.type]} · {circuitLabel[park.circuit]}
@@ -70,8 +79,24 @@ export function ParkCard({ park }: { park: ParkSummary }) {
     </article>
   );
 }
+/** Shown only for parks whose unescoSite flag is set in our data (client to confirm). */
+export function UnescoBadge({ className = '' }: { className?: string }) {
+  return (
+    <span className={`inline-flex items-center rounded-full bg-sand-50/95 px-3 py-1 text-xs font-semibold text-acacia-900 ${className}`} data-unesco>
+      UNESCO World Heritage
+    </span>
+  );
+}
+
+/** Success-rate text: null when hidden (unconfirmed, samples off); unconfirmed figures say so. */
+export function successRateLabel(route: Pick<RouteSummary, 'successRate' | 'successRateConfirmed'>): string | null {
+  if (route.successRate === null) return null;
+  return `${route.successRate}%${route.successRateConfirmed ? '' : ' (sample)'}`;
+}
+
 export function RouteCard({ route }: { route: RouteSummary }) {
   const days = route.minDays === route.maxDays ? formatDays(route.minDays) : `${route.minDays} to ${route.maxDays} days`;
+  const success = successRateLabel(route);
   return (
     <article className={card}>
       <div className="aspect-[16/9] overflow-hidden">
@@ -84,9 +109,9 @@ export function RouteCard({ route }: { route: RouteSummary }) {
           </Link>
         </h3>
         <p className="mt-2 text-ink-700">{route.summary}</p>
-        <dl className="mt-auto grid grid-cols-3 gap-2 pt-5 text-sm">
+        <dl className={`mt-auto grid ${success ? 'grid-cols-3' : 'grid-cols-2'} gap-2 pt-5 text-sm`}>
           <Stat icon={<Clock aria-hidden="true" size={16} />} label="Length" value={days} />
-          <Stat icon={<TrendingUp aria-hidden="true" size={16} />} label="Success" value={`${route.successRate}%`} />
+          {success && <Stat icon={<TrendingUp aria-hidden="true" size={16} />} label="Success" value={success} />}
           <Stat icon={<Mountain aria-hidden="true" size={16} />} label="Difficulty" value={`${route.difficulty}/5`} />
         </dl>
       </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useForm, useWatch, type FieldPath } from 'react-hook-form';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Seo } from '@/components/Seo';
 import { PageHero } from '@/components/PageHero';
 import { QueryState } from '@/components/QueryState';
@@ -13,6 +13,7 @@ import { ApiError, apiPost, submitErrorMessage } from '@/lib/api';
 import { formatUsd } from '@/lib/format';
 import type { PlanSafariResult } from '@/lib/types';
 import { zodResolver } from '@/lib/zodResolver';
+import { monthLabel, prefillMessage, readPlanPrefill } from '@/lib/planPrefill';
 import { ACCOMMODATION, BUDGETS, INTERESTS, LIMITS, PLAN_STEPS, dateRangeIssue, planSafariSchema, type PlanSafari, type PlanSafariInput } from '@shared/forms';
 import { estimateRange } from '@shared/estimate';
 
@@ -47,6 +48,9 @@ function PlanForm() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
+  // Choices from the home hero planner (initial values only).
+  const [params] = useSearchParams();
+  const [prefill] = useState(() => readPlanPrefill(params));
 
   const {
     register,
@@ -63,13 +67,13 @@ function PlanForm() {
       departureDate: '',
       adults: 2,
       children: 0,
-      interests: [],
+      interests: prefill.interest ? [prefill.interest] : [],
       accommodation: 'MIDRANGE',
       name: '',
       email: '',
       phone: '',
       country: '',
-      message: '',
+      message: prefillMessage(prefill),
       website: '',
     },
   });
@@ -137,7 +141,7 @@ function PlanForm() {
 
   if (result) {
     return (
-      <section className="container-page max-w-3xl py-12 md:py-16" aria-labelledby="thanks">
+      <section className="container-page max-w-3xl py-14 md:py-20" aria-labelledby="thanks">
         <h2 id="thanks" ref={headingRef} tabIndex={-1} className="text-3xl md:text-4xl">
           Thank you. Your request is on its way.
         </h2>
@@ -166,8 +170,17 @@ function PlanForm() {
   const err = (name: keyof PlanSafariInput) => errors[name]?.message as string | undefined;
 
   return (
-    <div className="container-page grid gap-10 py-10 md:py-16 lg:grid-cols-[1fr_20rem]">
-      <form noValidate onSubmit={handleSubmit(onValid, onInvalid)} className="min-w-0" aria-labelledby="step-heading">
+    <div className="container-page grid gap-10 py-14 md:py-20 lg:grid-cols-[1fr_20rem] lg:gap-14">
+      <form noValidate onSubmit={handleSubmit(onValid, onInvalid)} className="min-w-0 rounded-3xl border border-sand-200 bg-white p-6 shadow-[0_24px_60px_-40px_rgb(31_26_20/0.5)] md:p-10" aria-labelledby="step-heading">
+        {(prefill.interest || prefill.month) && (
+          <p className="mb-6 rounded-xl border border-sand-200 bg-sand-100 px-4 py-3 text-sm text-ink-700" data-prefill>
+            We have started your plan with{' '}
+            {[prefill.interest && (prefill.interest === 'KILIMANJARO' ? 'a Kilimanjaro climb' : 'a wildlife safari'), prefill.month && `travel in ${monthLabel(prefill.month)}`]
+              .filter(Boolean)
+              .join(' and ')}
+            . You can change anything below.
+          </p>
+        )}
         <ol className="mb-8 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Progress">
           {PLAN_STEPS.map((s, i) => (
             <li key={s.id} aria-current={i === step ? 'step' : undefined} className={i === step ? 'font-semibold text-acacia-900' : i < step ? 'text-acacia-700' : 'text-ink-500'}>

@@ -1,16 +1,54 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight, Check } from 'lucide-react';
+import { useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Binoculars,
+  CalendarCheck,
+  Camera,
+  CarFront,
+  Compass,
+  HeartPulse,
+  Leaf,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Mountain,
+  Phone,
+  PlayCircle,
+  ReceiptText,
+  ShieldCheck,
+  Star,
+  type LucideIcon,
+} from 'lucide-react';
 import { Seo } from '@/components/Seo';
 import { HeroPreload, Img } from '@/components/ui/Img';
 import { QueryState, CardGridSkeleton } from '@/components/QueryState';
-import { CardGrid, ParkCard, TourCard } from '@/components/cards';
+import { TourCard } from '@/components/cards';
+import { BlogCard } from '@/components/BlogCard';
 import { Testimonials } from '@/components/Testimonials';
 import { ButtonLink } from '@/components/ui/Button';
-import { SectionHeading } from '@/components/ui/SectionHeading';
-import { primaryCta } from '@/config/navigation';
-import { isLive } from '@/config/livePaths';
-import { useParks, usePage, useTestimonials, useTours } from '@/hooks/queries';
-import type { PageContent } from '@/lib/types';
+import { whatsappHref } from '@/components/WhatsAppButton';
+import { SNAP_ITEM, SNAP_ROW } from '@/components/ui/snapRow';
+import { UNDER_HEADER, UNDER_HEADER_PAD, useHeaderOverlay } from '@/components/layout/headerOverlay';
+import { credentials, placeholders, trustFacts } from '@/config/brand';
+import { site } from '@/config/site';
+import { useBlogList, usePage, useSiteInfo, useTestimonials, useTours } from '@/hooks/queries';
+import { monthLabel, plannerHref, upcomingMonths, type PlannerInterest } from '@/lib/planPrefill';
+import type { HomeBlocks, HomeCard, PageContent, TourSummary } from '@/lib/types';
+
+const ICONS: Record<string, LucideIcon> = {
+  local: MapPin,
+  years: CalendarCheck,
+  safaris: Binoculars,
+  rating: Star,
+  vehicle: CarFront,
+  guide: Compass,
+  fees: ReceiptText,
+  medical: HeartPulse,
+  planet: Leaf,
+};
+const iconFor = (key: string) => ICONS[key] ?? ShieldCheck;
 
 export default function HomePage() {
   const page = usePage('home');
@@ -20,163 +58,612 @@ export default function HomePage() {
         <>
           <Seo title={content.metaTitle} description={content.metaDescription} image={content.heroImage} appendSiteName={false} />
           <HomeHero content={content} />
-          <FeaturedTours />
-
-          <section aria-labelledby="destinations-heading" className="bg-acacia-900 text-sand-50">
-            <div className="container-page py-16 md:py-24">
-              <h2 id="destinations-heading" className="text-3xl !text-sand-50 md:text-5xl">
-                Where would you like to go?
-              </h2>
-              <ul className="mt-10 grid gap-5 md:grid-cols-3">
-                {content.sections
-                  .filter((s) => isLive(`/${s.id}`))
-                  .map((s) => (
-                    <li key={s.id}>
-                      <Link
-                        to={`/${s.id}`}
-                        className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl p-6 ring-sunset-400 focus-visible:ring-4 focus-visible:outline-none md:aspect-[3/4] lg:aspect-[4/5]"
-                      >
-                        <Img
-                          src={`/images/pages/${s.id}.svg`}
-                          alt=""
-                          sizes="(min-width: 768px) 33vw, 100vw"
-                          className="absolute inset-0 -z-10 h-full w-full transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-acacia-900/95 via-acacia-900/45 to-acacia-900/5" />
-                        <h3 className="flex items-center justify-between text-3xl !text-sand-50">
-                          {s.heading}
-                          <ArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
-                        </h3>
-                        <p className="mt-2 text-sand-100">{s.body}</p>
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
-            </div>
-          </section>
-          <ParksTeaser />
-          <Reviews />
+          {content.home && <HomeSections blocks={content.home} />}
         </>
       )}
     </QueryState>
   );
 }
 
-function FeaturedTours() {
-  const tours = useTours({ featured: 'true', limit: 6 });
+function HomeSections({ blocks }: { blocks: HomeBlocks }) {
   return (
-    <section aria-labelledby="featured-heading" className="container-page py-16 md:py-24">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <SectionHeading id="featured-heading" eyebrow="Featured trips" title="Popular safaris & climbs" />
-        <Link to="/safaris" className="inline-flex items-center gap-1 font-medium text-earth-700 hover:underline">
-          All safaris <ArrowRight aria-hidden="true" size={18} />
-        </Link>
-      </div>
-      <div className="mt-10">
-        {tours.data ? (
-          <CardGrid>
-            {tours.data.data.map((t) => (
-              <li key={t.slug}>
-                <TourCard tour={t} />
-              </li>
-            ))}
-          </CardGrid>
-        ) : (
-          <CardGridSkeleton count={6} />
-        )}
-      </div>
-    </section>
+    <>
+      <IntroPillars blocks={blocks} />
+      <WhyUs heading={blocks.why.heading} items={blocks.why.items} />
+      <PopularAdventures heading={blocks.adventures.heading} intro={blocks.adventures.intro} />
+      <ExpertBanner heading={blocks.expert.heading} body={blocks.expert.body} />
+      <MatchCards heading={blocks.match.heading} items={blocks.match.items} />
+      <Credentials heading={blocks.credentials.heading} note={blocks.credentials.note} />
+      <Reviews />
+      <Stories heading={blocks.stories.heading} intro={blocks.stories.intro} />
+      <Social heading={blocks.social.heading} intro={blocks.social.intro} />
+      <ClosingCta heading={blocks.closing.heading} />
+    </>
   );
 }
 
-function ParksTeaser() {
-  const parks = useParks();
-  const northern = parks.data?.data.filter((p) => p.circuit === 'NORTHERN').slice(0, 3);
+/** Centred section heading with a short accent rule. */
+function SectionTitle({ id, title, intro, tone = 'dark' }: { id: string; title: string; intro?: string; tone?: 'dark' | 'light' }) {
   return (
-    <section aria-labelledby="parks-heading" className="container-page py-16 md:py-24">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <SectionHeading
-          id="parks-heading"
-          eyebrow="Parks & reserves"
-          title={`${parks.data ? parks.data.meta.count : 'All'} parks to explore`}
-        />
-        <Link to="/parks" className="inline-flex items-center gap-1 font-medium text-earth-700 hover:underline">
-          All parks <ArrowRight aria-hidden="true" size={18} />
-        </Link>
-      </div>
-      <div className="mt-10">
-        {northern ? (
-          <CardGrid>
-            {northern.map((p) => (
-              <li key={p.slug}>
-                <ParkCard park={p} />
-              </li>
-            ))}
-          </CardGrid>
-        ) : (
-          <CardGridSkeleton />
-        )}
-      </div>
-    </section>
+    <div className="mx-auto max-w-2xl text-center">
+      <h2 id={id} className={`text-3xl md:text-5xl ${tone === 'light' ? '!text-sand-50' : ''}`}>
+        {title}
+      </h2>
+      <span aria-hidden="true" className="mx-auto mt-5 block h-0.5 w-12 rounded bg-sunset-400" />
+      {intro && <p className={`mt-5 text-lg ${tone === 'light' ? 'text-sand-200' : 'text-ink-700'}`}>{intro}</p>}
+    </div>
   );
 }
 
-function Reviews() {
-  const reviews = useTestimonials(3);
-  if (!reviews.data || reviews.data.data.length === 0) return null;
-  return (
-    <section aria-labelledby="reviews-heading" className="bg-sand-100">
-      <div className="container-page py-16 md:py-24">
-        <SectionHeading id="reviews-heading" eyebrow="Reviews" title="What travellers say" />
-        <div className="mt-10">
-          <Testimonials items={reviews.data.data} />
-        </div>
-      </div>
-    </section>
-  );
-}
+// ---------------------------------------------------------------- hero
 
-/**
- * Full-bleed photo hero. Two scrims (left-to-right and bottom-up) keep the headline, intro and trust
- * bar at WCAG AA contrast whatever the photo; the photo's subject shows through on the right.
- */
 function HomeHero({ content }: { content: PageContent }) {
+  useHeaderOverlay();
   return (
-    <section aria-labelledby="home-title" className="relative isolate overflow-hidden bg-acacia-900 text-sand-50">
+    <section aria-labelledby="home-title" className={`relative isolate overflow-hidden bg-acacia-900 text-sand-50 ${UNDER_HEADER}`}>
       <HeroPreload src={content.heroImage} />
       <Img src={content.heroImage} alt="" priority className="absolute inset-0 -z-10 h-full w-full object-[70%_50%]" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-acacia-900/90 via-acacia-900/55 to-acacia-900/10" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-acacia-900 via-acacia-900/30 to-transparent" />
-      <div className="container-page flex min-h-[38rem] flex-col justify-center pt-16 pb-10 md:min-h-[44rem] lg:min-h-[calc(100svh-5rem)] lg:max-h-[56rem]">
-        <div className="max-w-2xl">
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-acacia-900/90 via-acacia-900/55 to-acacia-900/15" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-acacia-900 via-acacia-900/25 to-acacia-900/50" />
+      <div
+        className={`container-page grid items-center gap-10 pb-12 ${UNDER_HEADER_PAD} md:min-h-[44rem] lg:min-h-[min(52rem,100svh)] lg:grid-cols-[1fr_24rem] lg:gap-16`}
+      >
+        <div className="max-w-2xl pt-8 lg:pt-0">
           <p className="eyebrow mb-5 !text-sunset-300">{content.eyebrow}</p>
           <h1 id="home-title" className="text-5xl leading-[1.05] !text-sand-50 [text-shadow:0_2px_16px_rgb(0_0_0/0.35)] sm:text-6xl lg:text-7xl">
             {content.title}
           </h1>
           <p className="mt-6 max-w-xl text-lg text-sand-100 md:text-xl">{content.intro}</p>
-          <div className="mt-9 flex flex-wrap gap-3 sm:gap-4">
-            <ButtonLink to={primaryCta.to} size="lg">
-              {primaryCta.label}
-            </ButtonLink>
-            <ButtonLink to="/safaris" size="lg" variant="light">
-              Browse safaris
+        </div>
+        {content.home && <HeroPlanner heading={content.home.planner.heading} note={content.home.planner.note} />}
+      </div>
+      {/* Trust row: confirmed brand facts only. */}
+      <div className="border-t border-sand-50/15 bg-acacia-900/75 backdrop-blur-sm">
+        <ul className="container-page grid grid-cols-2 gap-x-6 gap-y-4 py-5 text-sm lg:grid-cols-4 lg:py-6" aria-label="Why travellers choose us">
+          {trustFacts.map((f) => {
+            const Icon = iconFor(f.id);
+            return (
+              <li key={f.id} className="flex items-center gap-3">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sand-50/10 text-sunset-300">
+                  <Icon aria-hidden="true" size={20} />
+                </span>
+                <span className="leading-tight">
+                  <span className="block font-semibold text-sand-50">{f.label}</span>
+                  <span className="text-sand-200">{f.detail}</span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+const PLANNER_TABS: { id: PlannerInterest; label: string; Icon: LucideIcon }[] = [
+  { id: 'SAFARI', label: 'Safari', Icon: Binoculars },
+  { id: 'KILIMANJARO', label: 'Kilimanjaro', Icon: Mountain },
+];
+
+/** Compact planner: interest switch + month, opening Plan My Safari prefilled. */
+function HeroPlanner({ heading, note }: { heading: string; note: string }) {
+  const navigate = useNavigate();
+  const months = useMemo(() => upcomingMonths(18), []);
+  const [interest, setInterest] = useState<PlannerInterest>('SAFARI');
+  const [month, setMonth] = useState(months[1] ?? months[0] ?? '');
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    navigate(plannerHref(interest, month));
+  };
+
+  return (
+    <form
+      onSubmit={submit}
+      aria-labelledby="planner-heading"
+      data-hero-planner
+      className="w-full rounded-3xl bg-sand-50 p-6 text-ink-900 shadow-[0_30px_70px_-30px_rgb(0_0_0/0.6)] sm:p-7"
+    >
+      <h2 id="planner-heading" className="font-sans text-base font-semibold text-acacia-900">
+        {heading}
+      </h2>
+      <div role="group" aria-label="Trip type" className="mt-3 grid grid-cols-2 gap-1 rounded-full bg-sand-200/70 p-1">
+        {PLANNER_TABS.map(({ id, label, Icon }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={interest === id}
+            data-planner-tab={id}
+            onClick={() => setInterest(id)}
+            className={`inline-flex items-center justify-center gap-2 rounded-full px-3 py-2.5 text-sm font-semibold transition-colors ${
+              interest === id ? 'bg-white text-acacia-900 shadow-sm' : 'text-ink-700 hover:text-acacia-900'
+            }`}
+          >
+            <Icon aria-hidden="true" size={17} /> {label}
+          </button>
+        ))}
+      </div>
+      <label htmlFor="planner-month" className="mt-5 block text-sm font-medium text-ink-700">
+        When would you like to go?
+      </label>
+      <select
+        id="planner-month"
+        value={month}
+        onChange={(e) => setMonth(e.target.value)}
+        className="mt-2 h-12 w-full rounded-xl border border-sand-300 bg-white px-3 text-ink-900"
+      >
+        {months.map((m) => (
+          <option key={m} value={m}>
+            {monthLabel(m)}
+          </option>
+        ))}
+      </select>
+      <button
+        type="submit"
+        className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-sunset-400 font-semibold text-ink-900 transition-colors hover:bg-sunset-300"
+      >
+        Design my trip <ArrowRight aria-hidden="true" size={18} />
+      </button>
+      <p className="mt-3 text-center text-sm text-ink-500">{note}</p>
+    </form>
+  );
+}
+
+// ---------------------------------------------------------------- intro + pillars
+
+function IntroPillars({ blocks }: { blocks: HomeBlocks }) {
+  return (
+    <section aria-labelledby="intro-heading" className="container-page py-14 md:py-28">
+      <SectionTitle id="intro-heading" title={blocks.intro.heading} intro={blocks.intro.body} />
+      <ul aria-label="Ways to travel" className={`mt-8 grid gap-4 md:mt-14 md:grid-cols-2 md:gap-6 ${SNAP_ROW}`}>
+        {blocks.pillars.map((p) => (
+          <li key={p.id} className={SNAP_ITEM}>
+            <Link
+              to={p.to}
+              className="group relative isolate flex aspect-[4/3] flex-col items-center justify-between overflow-hidden rounded-3xl p-6 md:p-8 text-center ring-sunset-400 focus-visible:ring-4 focus-visible:outline-none sm:aspect-square md:p-10"
+            >
+              <Img
+                src={p.image}
+                alt=""
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="absolute inset-0 -z-10 h-full w-full transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
+              />
+              <div className="absolute inset-0 -z-10 bg-gradient-to-b from-acacia-900/75 via-acacia-900/10 to-acacia-900/70" />
+              <span>
+                <span className="block font-serif text-3xl font-semibold text-sand-50 md:text-4xl">{p.title}</span>
+                <span className="mt-2 block text-sand-100">{p.tagline}</span>
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-sand-50/70 px-5 py-2.5 font-semibold text-sand-50 transition-colors group-hover:bg-sand-50 group-hover:text-acacia-900">
+                Discover now <ArrowRight aria-hidden="true" size={17} />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- why us (scroll-snap row)
+
+/** Horizontal scroll-snap row with previous/next buttons. Native scrolling; no autoplay. */
+function Scroller({ label, children, tone = 'dark' }: { label: string; children: ReactNode; tone?: 'dark' | 'light' }) {
+  const ref = useRef<HTMLUListElement>(null);
+  const scroll = (dir: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const step = (el.firstElementChild as HTMLElement | null)?.offsetWidth ?? el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * (step + 24), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  const btn = `inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${
+    tone === 'light' ? 'border-sand-50/40 text-sand-50 hover:bg-sand-50/10' : 'border-acacia-800/30 text-acacia-900 hover:bg-sand-100'
+  }`;
+  return (
+    <div>
+      <ul
+        ref={ref}
+        aria-label={label}
+        tabIndex={0}
+        className="-mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-5 pb-4 [scrollbar-width:thin] focus-visible:outline-2 md:-mx-8 md:px-8 xl:mx-0 xl:px-0"
+      >
+        {children}
+      </ul>
+      <div className="mt-4 flex justify-end gap-2">
+        <button type="button" className={btn} aria-label={`Previous: ${label}`} onClick={() => scroll(-1)}>
+          <ArrowLeft aria-hidden="true" size={18} />
+        </button>
+        <button type="button" className={btn} aria-label={`Next: ${label}`} onClick={() => scroll(1)}>
+          <ArrowRight aria-hidden="true" size={18} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function WhyUs({ heading, items }: { heading: string; items: HomeCard[] }) {
+  return (
+    <section aria-labelledby="why-heading" className="bg-acacia-900 py-20 text-sand-50 md:py-28">
+      <div className="container-page">
+        <SectionTitle id="why-heading" title={heading} tone="light" />
+        <div className="mt-8 md:mt-12">
+          <Scroller label="Reasons to travel with us" tone="light">
+            {items.map((item) => {
+              const Icon = iconFor(item.icon);
+              return (
+                <li key={item.title} className="relative isolate flex aspect-[3/4] w-[78%] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-3xl p-6 sm:w-[46%] lg:w-[calc((100%-4.5rem)/4)]">
+                  {item.image && <Img src={item.image} alt="" sizes="(min-width: 1024px) 300px, 78vw" className="absolute inset-0 -z-10 h-full w-full" />}
+                  <div className="absolute inset-0 -z-10 bg-gradient-to-t from-acacia-900 via-acacia-900/70 to-acacia-900/20" />
+                  <span className="mb-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-sand-50/15 text-sunset-300 backdrop-blur-sm">
+                    <Icon aria-hidden="true" size={24} />
+                  </span>
+                  <h3 className="text-2xl !text-sand-50">{item.title}</h3>
+                  <p className="mt-2 text-sand-100">{item.body}</p>
+                </li>
+              );
+            })}
+          </Scroller>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- popular adventures
+
+const TRIP_TABS = [
+  { id: 'all', label: 'All', categories: null },
+  { id: 'safari', label: 'Safari', categories: ['SAFARI', 'COMBO'] },
+  { id: 'kilimanjaro', label: 'Kilimanjaro', categories: ['KILIMANJARO'] },
+  { id: 'zanzibar', label: 'Zanzibar', categories: ['ZANZIBAR', 'COMBO'] },
+] as const;
+type TripTab = (typeof TRIP_TABS)[number]['id'];
+const VIEW_ALL: Record<TripTab, string> = {
+  all: '/safaris',
+  safari: '/safaris?category=SAFARI',
+  kilimanjaro: '/safaris?category=KILIMANJARO',
+  zanzibar: '/safaris?category=ZANZIBAR',
+};
+
+/** Tabs filter the published trips client-side, without a reload, and sync to ?trips= in the URL. */
+function filterTrips(tours: TourSummary[], tab: TripTab): TourSummary[] {
+  const t = TRIP_TABS.find((x) => x.id === tab);
+  return !t || !t.categories ? tours : tours.filter((tour) => (t.categories as readonly string[]).includes(tour.category));
+}
+
+function PopularAdventures({ heading, intro }: { heading: string; intro: string }) {
+  const [params, setParams] = useSearchParams();
+  const raw = params.get('trips');
+  const tab: TripTab = TRIP_TABS.some((t) => t.id === raw) ? (raw as TripTab) : 'all';
+  const tours = useTours({ limit: 24 });
+  const shown = tours.data ? filterTrips(tours.data.data, tab).slice(0, 8) : null;
+
+  const select = (id: TripTab) => {
+    const next = new URLSearchParams(params);
+    if (id === 'all') next.delete('trips');
+    else next.set('trips', id);
+    setParams(next, { replace: true, preventScrollReset: true });
+  };
+
+  return (
+    <section aria-labelledby="adventures-heading" className="bg-sand-100 py-14 md:py-28">
+      <div className="container-page">
+        <SectionTitle id="adventures-heading" title={heading} intro={intro} />
+        <div role="group" aria-label="Filter trips" className="mt-10 flex flex-wrap justify-center gap-2">
+          {TRIP_TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              aria-pressed={tab === t.id}
+              data-trip-tab={t.id}
+              onClick={() => select(t.id)}
+              className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
+                tab === t.id ? 'bg-acacia-800 text-sand-50' : 'bg-white text-acacia-900 ring-1 ring-sand-300 hover:bg-sand-50'
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <div className="mt-10" aria-live="polite">
+          {shown ? (
+            shown.length > 0 ? (
+              <ul aria-label="Trips" className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-4 ${SNAP_ROW}`} data-trip-results>
+                {shown.map((t, i) => (
+                  // Mobile shows the first 6; the desktop grid shows up to 8.
+                  <li key={t.slug} className={i >= 6 ? 'max-sm:hidden' : SNAP_ITEM}>
+                    <TourCard tour={t} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-center text-ink-700">No trips in this category yet.</p>
+            )
+          ) : (
+            <CardGridSkeleton count={4} />
+          )}
+        </div>
+        <div className="mt-8 text-center md:mt-12">
+          <ButtonLink to={VIEW_ALL[tab]} size="lg">
+            View all
+          </ButtonLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- expert banner
+
+function Placeholder({ children }: { children: ReactNode }) {
+  return (
+    <span className="inline-block rounded bg-sunset-300/40 px-1.5 text-xs font-semibold tracking-wide text-ink-900 uppercase" data-placeholder>
+      {children}
+    </span>
+  );
+}
+
+function ExpertBanner({ heading, body }: { heading: string; body: string }) {
+  const whatsapp = useSiteInfo().data?.data.whatsapp;
+  const { expert } = placeholders;
+  return (
+    <section aria-labelledby="expert-heading" className="container-page py-14 md:py-28">
+      <div className="mx-auto grid max-w-5xl items-center gap-6 rounded-3xl border border-sand-200 bg-white p-6 shadow-[0_24px_60px_-40px_rgb(31_26_20/0.5)] md:grid-cols-[1fr_auto] md:p-12">
+        <div>
+          <h2 id="expert-heading" className="text-3xl md:text-4xl">
+            {heading}
+          </h2>
+          <p className="mt-4 max-w-xl text-lg text-ink-700">{body}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            {whatsapp && (
+              <a
+                href={whatsappHref(whatsapp, `Hello ${site.name}, I would like to talk to a travel expert.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-[#1f7a46] px-6 font-semibold text-white hover:bg-[#186338]"
+              >
+                <MessageCircle aria-hidden="true" size={19} /> WhatsApp us<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+            <ButtonLink to="/contact" size="lg" variant="secondary">
+              <Mail aria-hidden="true" size={18} /> Send a message
             </ButtonLink>
           </div>
         </div>
+        <figure className="flex items-center gap-4 md:flex-col md:text-center">
+          <Img src={expert.image} alt="" sizes="176px" className="aspect-square w-20 shrink-0 rounded-full ring-4 ring-sand-100 md:w-44" />
+          <figcaption className="md:mt-4">
+            <span className="block font-semibold text-acacia-900">{expert.name}</span>
+            <span className="block text-sm text-ink-500">{expert.role}</span>
+            <span className="mt-2 block">
+              <Placeholder>Placeholder photo and name</Placeholder>
+            </span>
+          </figcaption>
+        </figure>
       </div>
-      {/* Trust bar: confirmed brand facts, overlaid on the photo. */}
-      <div className="border-t border-sand-50/15 bg-acacia-900/80 backdrop-blur-sm">
-        <h2 className="sr-only">Why travel with us</h2>
-        <ul className="container-page grid grid-cols-2 gap-x-6 gap-y-3 py-5 text-sm md:py-6 lg:grid-cols-4 lg:text-base">
-          {content.features.map((f) => (
-            <li key={f.title} className="flex items-start gap-2">
-              <Check aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-sunset-300" />
-              <span>
-                <span className="font-semibold text-sand-50">{f.title}</span>
-                <span className="hidden text-sand-200 xl:inline"> · {f.body.split('.')[0]}</span>
-              </span>
-            </li>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- right match
+
+function MatchCards({ heading, items }: { heading: string; items: HomeCard[] }) {
+  return (
+    <section aria-labelledby="match-heading" className="bg-sand-100 py-14 md:py-28">
+      <div className="container-page">
+        <SectionTitle id="match-heading" title={heading} />
+        <ul aria-label="Reasons we may suit you" className={`mt-8 grid gap-6 md:mt-12 md:grid-cols-2 lg:grid-cols-3 ${SNAP_ROW}`}>
+          {items.map((item) => {
+            const Icon = iconFor(item.icon);
+            return (
+              <li key={item.title} className={`flex flex-col rounded-3xl bg-acacia-800 p-7 text-sand-50 ${SNAP_ITEM}`}>
+                <Icon aria-hidden="true" size={30} className="text-sunset-300" />
+                <h3 className="mt-6 text-2xl !text-sand-50">…{item.title}</h3>
+                <p className="mt-3 text-sand-200">{item.body}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- credentials
+
+function Credentials({ heading, note }: { heading: string; note: string }) {
+  return (
+    <section aria-labelledby="credentials-heading" className="container-page py-14 md:py-24">
+      <SectionTitle id="credentials-heading" title={heading} />
+      <ul aria-label="Credentials" className={`mt-8 grid gap-4 md:mt-12 md:grid-cols-3 lg:grid-cols-5 ${SNAP_ROW}`}>
+        {credentials.map((c) => (
+          <li key={c.id} className={`flex flex-col items-center rounded-2xl border border-sand-200 bg-white px-5 py-6 text-center max-md:w-[60%] max-md:shrink-0 max-md:snap-start`} data-credential={c.id}>
+            <ShieldCheck aria-hidden="true" size={28} className="text-earth-600" />
+            <span className="mt-3 font-serif text-lg font-semibold text-acacia-900">{c.name}</span>
+            <span className="mt-1 text-sm text-ink-700">{c.detail}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6 text-center text-sm text-ink-500">{note}</p>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- reviews (existing data, sample label kept)
+
+function Reviews() {
+  const reviews = useTestimonials(3);
+  if (!reviews.data || reviews.data.data.length === 0) return null;
+  return (
+    <section aria-labelledby="reviews-heading" className="bg-sand-100 py-14 md:py-28">
+      <div className="container-page">
+        <SectionTitle id="reviews-heading" title="What travellers say" />
+        <div className="mt-8 md:mt-12">
+          <Testimonials items={reviews.data.data} mobileRow />
+        </div>
+        <div className="mt-10 text-center">
+          <ButtonLink to="/reviews" variant="secondary">
+            Read all reviews
+          </ButtonLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- stories
+
+function Stories({ heading, intro }: { heading: string; intro: string }) {
+  const blog = useBlogList({});
+  const posts = blog.data?.data;
+  const categories = useMemo(() => [...new Set((posts ?? []).map((p) => p.category))], [posts]);
+  const [category, setCategory] = useState<string | null>(null);
+  if (posts && posts.length === 0) return null;
+  const shown = (posts ?? []).filter((p) => !category || p.category === category).slice(0, 3);
+
+  return (
+    <section aria-labelledby="stories-heading" className="container-page py-14 md:py-28">
+      <SectionTitle id="stories-heading" title={heading} intro={intro} />
+      {categories.length > 1 && (
+        <div role="group" aria-label="Filter stories" className="mt-10 flex flex-wrap justify-center gap-2">
+          {[null, ...categories].map((c) => (
+            <button
+              key={c ?? 'all'}
+              type="button"
+              aria-pressed={category === c}
+              onClick={() => setCategory(c)}
+              className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
+                category === c ? 'bg-acacia-800 text-sand-50' : 'bg-white text-acacia-900 ring-1 ring-sand-300 hover:bg-sand-100'
+              }`}
+            >
+              {c ?? 'All'}
+            </button>
           ))}
+        </div>
+      )}
+      <div className="mt-10" aria-live="polite">
+        {posts ? (
+          <ul aria-label="Stories" className={`grid gap-6 md:grid-cols-3 ${SNAP_ROW}`}>
+            {shown.map((p) => (
+              <li key={p.slug} className={SNAP_ITEM}>
+                <BlogCard post={p} headingLevel="h3" />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <CardGridSkeleton count={3} />
+        )}
+      </div>
+      <div className="mt-8 text-center md:mt-12">
+        <ButtonLink to="/blog" variant="secondary">
+          Read all stories
+        </ButtonLink>
+      </div>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- social (link-out only)
+
+function Social({ heading, intro }: { heading: string; intro: string }) {
+  const info = useSiteInfo().data?.data;
+  const channels = [
+    { name: 'Instagram', handle: info?.instagram ?? null, href: (h: string) => `https://www.instagram.com/${h}/`, Icon: Camera, image: '/images/parks/tarangire.svg', at: '@' },
+    { name: 'YouTube', handle: info?.youtube ?? null, href: (h: string) => `https://www.youtube.com/@${h}`, Icon: PlayCircle, image: '/images/parks/ngorongoro.svg', at: '@' },
+  ];
+  return (
+    <section aria-labelledby="social-heading" className="bg-sand-100 py-14 md:py-28">
+      <div className="container-page">
+        <SectionTitle id="social-heading" title={heading} intro={intro} />
+        <ul aria-label="Social channels" className={`mx-auto mt-8 grid max-w-4xl gap-6 md:mt-12 md:grid-cols-2 ${SNAP_ROW}`}>
+          {channels.map(({ name, handle, href, Icon, image, at }) => {
+            const inner = (
+              <>
+                <Img src={image} alt="" sizes="(min-width: 768px) 440px, 100vw" className="absolute inset-0 -z-10 h-full w-full" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-acacia-900/90 to-acacia-900/20" />
+                <Icon aria-hidden="true" size={30} className="text-sunset-300" />
+                <span className="mt-auto block">
+                  <span className="block font-serif text-2xl font-semibold text-sand-50">{name}</span>
+                  {handle ? (
+                    <span className="text-sand-100">
+                      {at}
+                      {handle}
+                    </span>
+                  ) : (
+                    <Placeholder>Handle to be confirmed</Placeholder>
+                  )}
+                </span>
+              </>
+            );
+            const cls = 'relative isolate flex aspect-[16/9] flex-col overflow-hidden rounded-3xl p-7';
+            return (
+              <li key={name} className={SNAP_ITEM}>
+                {handle ? (
+                  <a href={href(handle)} target="_blank" rel="noopener noreferrer" className={`${cls} group ring-sunset-400 focus-visible:ring-4 focus-visible:outline-none`}>
+                    {inner}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <div className={cls} data-placeholder>
+                    {inner}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- closing CTA
+
+function ClosingCta({ heading }: { heading: string }) {
+  const info = useSiteInfo().data?.data;
+  const tile =
+    'flex flex-col items-center justify-center gap-2 rounded-2xl border border-sand-200 bg-white px-4 py-5 text-center text-sm font-semibold text-acacia-900 transition-colors hover:border-acacia-800 hover:bg-sand-50';
+  return (
+    <section aria-labelledby="closing-heading" className="container-page py-14 md:py-28">
+      <div className="grid items-center gap-6 rounded-3xl bg-sand-100 p-6 md:gap-10 md:p-12 lg:grid-cols-[1fr_auto]">
+        <div className="flex items-center gap-6">
+          <Img src={placeholders.expert.image} alt="" sizes="112px" className="hidden aspect-square w-28 shrink-0 rounded-full sm:block" />
+          <div>
+            <h2 id="closing-heading" className="text-3xl md:text-4xl">
+              {heading}
+            </h2>
+            <p className="mt-3 max-w-xl text-ink-700">
+              {placeholders.responsePromise} <Placeholder>Placeholder promise</Placeholder>
+            </p>
+          </div>
+        </div>
+        <ul className="grid grid-cols-3 gap-3 sm:min-w-[24rem]">
+          <li>
+            {info?.whatsapp ? (
+              <a href={whatsappHref(info.whatsapp, `Hello ${site.name}, I would like to plan a trip.`)} target="_blank" rel="noopener noreferrer" className={tile}>
+                <MessageCircle aria-hidden="true" size={24} className="text-[#1f7a46]" /> WhatsApp<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : (
+              <span className={`${tile} cursor-default text-ink-500 hover:border-sand-200 hover:bg-white`}>
+                <MessageCircle aria-hidden="true" size={24} /> WhatsApp <span className="text-xs font-normal italic">number to be confirmed</span>
+              </span>
+            )}
+          </li>
+          <li>
+            <Link to="/contact" className={tile}>
+              <Mail aria-hidden="true" size={24} className="text-earth-600" /> Enquire now
+            </Link>
+          </li>
+          <li>
+            {info?.phone ? (
+              <a href={`tel:${info.phone.replace(/[^\d+]/g, '')}`} className={tile}>
+                <Phone aria-hidden="true" size={24} className="text-earth-600" /> Call us
+              </a>
+            ) : (
+              <span className={`${tile} cursor-default text-ink-500 hover:border-sand-200 hover:bg-white`}>
+                <Phone aria-hidden="true" size={24} /> Call us <span className="text-xs font-normal italic">number to be confirmed</span>
+              </span>
+            )}
+          </li>
         </ul>
       </div>
     </section>

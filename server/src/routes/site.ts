@@ -13,6 +13,12 @@ export function whatsappDigits(raw: string | undefined): string | null {
   return digits.length >= 8 && digits.length <= 15 ? digits : null;
 }
 
+/** Social handle without a leading @ (letters, digits, dot, underscore, hyphen), or null. */
+const handle = (v: string | undefined) => {
+  const h = clean(v)?.replace(/^@/, '');
+  return h && /^[\w.-]{1,60}$/.test(h) ? h : null;
+};
+
 const mapLink = (query: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
 /**
@@ -28,6 +34,9 @@ export function siteInfo(env: Env) {
     email: clean(env.CONTACT_EMAIL),
     phone: clean(env.CONTACT_PHONE),
     whatsapp: whatsappDigits(env.WHATSAPP_NUMBER),
+    emergencyPhone: clean(env.EMERGENCY_PHONE),
+    instagram: handle(env.INSTAGRAM_HANDLE),
+    youtube: handle(env.YOUTUBE_HANDLE),
     offices: [
       office('Arusha', 'Headquarters', env.OFFICE_ARUSHA_ADDRESS),
       office('Dar es Salaam', 'Branch office', env.OFFICE_DAR_ADDRESS),

@@ -17,6 +17,7 @@ const listSelect = {
   bestMonths: true,
   heroImage: true,
   isPlaceholder: true,
+  unescoSite: true,
 } as const;
 
 export const parksRouter = Router();

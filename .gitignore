@@ -16,3 +16,6 @@ coverage/
 client/photos/**/*.jpg
 client/photos/**/*.jpeg
 client/photos/**/*.png
+
+# Reference screenshots of other sites (study only, never commit)
+docs/reference/

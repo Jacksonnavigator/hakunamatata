@@ -26,7 +26,20 @@ const MUST_404 = [
   '/blog/Bad_Slug',
 ];
 // Pages not linked from the navigation (reached from emails or the search box).
-const EXTRA_START = ['/search?q=serengeti', '/newsletter/unsubscribe?token=' + 'A'.repeat(43)];
+// Query-string states (filters, tabs, planner prefill) are not crawled from links, so list them here.
+const EXTRA_START = [
+  '/search?q=serengeti',
+  '/newsletter/unsubscribe?token=' + 'A'.repeat(43),
+  '/safaris?duration=day-trip',
+  '/safaris?category=SAFARI&duration=4-7&budget=over-3000&style=MIDRANGE',
+  '/safaris?park=serengeti',
+  '/safaris?category=ZANZIBAR&duration=day-trip', // no results state
+  '/parks?circuit=southern',
+  '/parks?circuit=western',
+  '/parks?circuit=coastal',
+  '/?trips=kilimanjaro',
+  '/plan-my-safari?interest=KILIMANJARO&month=2027-02',
+];
 const SCREENSHOT_PATHS = ['/', '/safaris', '/safaris/serengeti-6-day-safari', '/parks/serengeti', '/kilimanjaro/routes/lemosho', '/zanzibar', '/rate-guide', '/plan-my-safari', '/book'];
 
 const page = await launchPage();
@@ -61,7 +74,8 @@ async function whatsappOverlap() {
   for (const pos of ['top', 'middle', 'bottom']) {
     const hits = await page.evaluate(`(async () => {
       const h = document.documentElement.scrollHeight;
-      window.scrollTo(0, '${pos}' === 'top' ? 0 : '${pos}' === 'middle' ? h / 2 - innerHeight / 2 : h);
+      // Instant: the site uses smooth scrolling, and sampling mid-animation measures a transient frame, not where the reader stops.
+      window.scrollTo({ top: '${pos}' === 'top' ? 0 : '${pos}' === 'middle' ? h / 2 - innerHeight / 2 : h, behavior: 'instant' });
       await new Promise((r) => setTimeout(r, 250));
       const btn = document.querySelector('[data-whatsapp]');
       if (!btn) return [];
@@ -87,6 +101,7 @@ const linkSources = new Map();
 
 while (queue.length) {
   const path = queue.shift();
+  console.error(`[check] ${results.size + 1}/${seen.size} ${path}`);
   const r = await inspect(path, 1440);
   const problems = [...page.problems];
   const overflow = { 1440: r.overflow };

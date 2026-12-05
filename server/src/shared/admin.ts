@@ -101,6 +101,7 @@ export const parkSchema = z.object({
   heroImage: imagePath,
   sortOrder: int(0, 10000),
   isPlaceholder: z.boolean(),
+  unescoSite: z.boolean().default(false),
 });
 
 export const routeSchema = z
@@ -110,6 +111,7 @@ export const routeSchema = z
     minDays: int(1, 15),
     maxDays: int(1, 15),
     successRate: int(0, 100),
+    successRateConfirmed: z.boolean().default(false),
     difficulty: int(1, 5),
     summary: text(300, 10),
     description: text(10000, 10),

@@ -105,3 +105,34 @@ Unset values show a visible "… to be confirmed" placeholder; the floating What
       with an unsubscribe link. Decide which tool will send the newsletters themselves; every email must
       keep the unsubscribe link.
 - [ ] Hero images for About, Why Us, Reviews, FAQ, Travel Info, Contact and Blog are generated placeholders.
+
+## Redesign: new home sections and site chrome (DRAFT, needs client review)
+
+- [ ] Home section copy is DRAFT, written only from confirmed facts (`server/src/content/home.ts`): intro,
+      "Why travel with us" (8 cards), "Popular adventures" intro, "Talk to a Tanzania expert",
+      "Hakuna Matata is the right match if:" (6 cards), credentials heading, stories and social intros,
+      closing heading, and the hero planner microcopy ("Free itinerary and quote. No commitment.").
+- [ ] Confirmed facts used as claims (`client/src/config/brand.ts`): 100% local; offices in Arusha,
+      Dar es Salaam and Zanzibar; 15+ years; 2,400+ safaris; 4.9 rating; AMREF Flying Doctors cover;
+      TANAPA partner; TATO member; TripAdvisor Certificate of Excellence; B Corp aligned; zero hidden fees;
+      Land Cruiser fleet and guide details. Please re-confirm the exact wording and the source of the 4.9 rating.
+- [ ] PLACEHOLDER response promise in the closing CTA (`placeholders.responsePromise` in `client/src/config/brand.ts`):
+      "a tailor-made itinerary within [response time to be confirmed]". Shown with a visible "Placeholder promise" label.
+      Confirm a response time you can always meet, or remove it.
+- [ ] PLACEHOLDER expert in "Talk to a Tanzania expert" and the closing CTA (`placeholders.expert`): real photo, name
+      and role of a team member who agrees to be shown. Shown with a visible "Placeholder photo and name" label.
+- [ ] Credential logos: the credentials strip and footer show text badges only. Supply official logo files
+      (AMREF, TANAPA, TATO, TripAdvisor, B Corp) with permission to use them, if wanted.
+- [ ] New server env vars (shown as "to be confirmed" until set): `EMERGENCY_PHONE` (footer emergency line,
+      not for bookings), `INSTAGRAM_HANDLE` and `YOUTUBE_HANDLE` (without @; footer and home "Follow our trips").
+      Add them to `server/.env.example` when convenient (env files were out of scope for the redesign).
+- [ ] Mega-menu card blurbs (`client/src/config/navigation.ts`) are short DRAFT descriptions.
+- [ ] Day Trips menu lists published 1-day tours automatically (currently 1: Ngorongoro Crater Safari); it is
+      hidden when none are published.
+### Redesign step 4: inner pages (DRAFT)
+- Kilimanjaro "Compare routes": scenery notes per route (`server/src/content/pages.ts`, kilimanjaro `sections`) are draft copy.
+- **Gated by the sample-content flag (`SHOW_SAMPLE_REVIEWS`, the same single flag as the sample reviews; off by default in production):**
+  - Kilimanjaro summit success rates (compare table on /kilimanjaro, route cards, route pages). Unconfirmed rates are labelled "Sample" while the flag is on. With the flag off the API returns `null` and the column and stats are hidden entirely. To publish a real figure: Admin > Kilimanjaro routes > enter the rate and tick "Success rate is a confirmed, real figure".
+  - No other unconfirmed numeric claim was found. The rating, safari count, years, 22 parks and guide experience are on the confirmed brand-facts list; tour prices already show "(indicative)" until `priceConfirmed` is set.
+- **UNESCO badges:** parks have an `unescoSite` field (default false, editable in Admin > Parks). Seeded true for Serengeti, Ngorongoro, Kilimanjaro National Park and Nyerere (seeded as the park carved from the Selous Game Reserve listing). **Client must confirm these four** before launch.
+- Tour page "Price" section wording and the "Reviews of this trip" fallback (general reviews when none match the trip) are draft.

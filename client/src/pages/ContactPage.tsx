@@ -44,9 +44,9 @@ export default function ContactPage() {
         <>
           <Seo title={content.metaTitle} description={content.metaDescription} image={content.heroImage} appendSiteName={false} />
           <PageHero eyebrow={content.eyebrow} title={content.title} intro={content.intro} image={content.heroImage} />
-          <div className="container-page grid gap-12 py-12 md:py-16 lg:grid-cols-[1fr_22rem]">
-            <section aria-labelledby="form-heading">
-              <h2 id="form-heading" className="text-3xl">
+          <div className="container-page grid gap-10 py-14 md:py-20 lg:grid-cols-[1fr_22rem] lg:gap-14">
+            <section aria-labelledby="form-heading" className="min-w-0 rounded-3xl border border-sand-200 bg-white p-6 shadow-[0_24px_60px_-40px_rgb(31_26_20/0.5)] md:p-10">
+              <h2 id="form-heading" className="text-3xl md:text-4xl">
                 Send us a message
               </h2>
               {sent ? (
