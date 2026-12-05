@@ -11,7 +11,8 @@ import { launchPage, sleep } from './lib/cdp.mjs';
 
 const args = process.argv.slice(2);
 const base = (args.find((a) => !a.startsWith('--')) ?? 'http://localhost:5173').replace(/\/$/, '');
-const outDir = args.find((a) => a.startsWith('--out='))?.split('=')[1] ?? '.';
+// Generated files (rate guide PDF and print screenshot) go to a git-ignored folder by default.
+const outDir = args.find((a) => a.startsWith('--out='))?.split('=')[1] ?? 'tmp/e2e-output';
 mkdirSync(outDir, { recursive: true });
 
 const run = Date.now().toString(36);

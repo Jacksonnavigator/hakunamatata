@@ -19,3 +19,5 @@ client/photos/**/*.png
 
 # Reference screenshots of other sites (study only, never commit)
 docs/reference/
+# Generated end-to-end test output
+tmp/

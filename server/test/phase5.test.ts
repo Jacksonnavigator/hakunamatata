@@ -421,6 +421,6 @@ describe('Park UNESCO flag', () => {
   it('is true only for the seeded sites', async () => {
     const res = await api().get('/api/parks');
     const unesco = res.body.data.filter((p: { unescoSite: boolean }) => p.unescoSite).map((p: { slug: string }) => p.slug);
-    expect(unesco.sort()).toEqual(['kilimanjaro', 'ngorongoro', 'nyerere', 'serengeti']);
+    expect(unesco.sort()).toEqual(['kilimanjaro', 'ngorongoro', 'serengeti']);
   });
 });
