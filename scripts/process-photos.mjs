@@ -67,20 +67,28 @@ if (files.length === 0) {
         const widths = ${JSON.stringify(WIDTHS)}.filter((w) => w <= bmp.width);
         if (widths.length === 0) widths.push(bmp.width);
         const out = [];
-        for (const w of widths) {
+        const encode = async (w) => {
           const h = Math.round((bmp.height * w) / bmp.width);
           const c = new OffscreenCanvas(w, h);
           const ctx = c.getContext('2d');
           ctx.imageSmoothingQuality = 'high';
           ctx.drawImage(bmp, 0, 0, w, h);
+          const res = [];
           for (const type of ['image/webp', 'image/jpeg']) {
             let blob, q;
             for (q of ${JSON.stringify(QUALITIES)}) {
               blob = await c.convertToBlob({ type, quality: q });
               if (blob.size <= ${budget}) break;
             }
-            out.push({ w, h, type, q, size: blob.size, data: await toB64(blob) });
+            res.push({ w, h, type, q, size: blob.size, blob });
           }
+          return res;
+        };
+        for (const target of widths) {
+          // Very detailed photos may not fit the budget at full width: step the width down 10% at a time.
+          let w = target, res = await encode(w);
+          while (res.some((r) => r.size > ${budget}) && w > target * 0.6) res = await encode((w = Math.round(w * 0.9)));
+          for (const r of res) out.push({ w: r.w, h: r.h, type: r.type, q: r.q, size: r.size, target, data: await toB64(r.blob) });
         }
         return { width: bmp.width, height: bmp.height, color: '#' + hex(r) + hex(g) + hex(b), out };
       })()`);
@@ -91,7 +99,7 @@ if (files.length === 0) {
         if (o.size > budget) throw new Error(`${rel}: ${o.w}px ${o.type} is ${Math.round(o.size / KB)} KB even at quality ${o.q} (budget ${budget / KB} KB)`);
         const ext = o.type === 'image/webp' ? 'webp' : 'jpg';
         writeFileSync(join(outDir, `${key}-${o.w}.${ext}`), Buffer.from(o.data, 'base64'));
-        sizes.push(`${o.w}.${ext} ${Math.round(o.size / KB)}KB q${o.q}`);
+        sizes.push(`${o.w}.${ext} ${Math.round(o.size / KB)}KB q${o.q}${o.w !== o.target ? ` (reduced from ${o.target}px to fit budget)` : ''}`);
       }
       const widths = [...new Set(result.out.map((o) => o.w))];
       manifest[`/images/${key}.svg`] = {

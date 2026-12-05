@@ -1,0 +1,107 @@
+{
+  "pages/home": {
+    "source": "commons",
+    "title": "File:Serengeti sunset JF.jpg",
+    "from": "pages/home#4"
+  },
+  "pages/safaris": {
+    "source": "commons",
+    "title": "File:Elephant Parade.jpg",
+    "from": "tours/tarangire-safari#3"
+  },
+  "pages/kilimanjaro": {
+    "source": "commons",
+    "title": "File:Kibo Summit, Mount Kilimanjaro, Tanzania (30819102678).jpg",
+    "from": "pages/kilimanjaro#1"
+  },
+  "pages/zanzibar": {
+    "source": "commons",
+    "title": "File:Zanzibar 2012 06 06 4165 (7592265338).jpg",
+    "from": "pages/zanzibar#4"
+  },
+  "tours/serengeti-6-day-safari": {
+    "source": "commons",
+    "title": "File:Zebra in the Serengeti Wildebeest Migration.jpg",
+    "from": "tours/serengeti-6-day-safari#12"
+  },
+  "tours/zanzibar-6-day-escape": {
+    "source": "commons",
+    "title": "File:Stone Town Sunset (53927166794).jpg",
+    "from": "tours/zanzibar-6-day-escape#3"
+  },
+  "tours/ngorongoro-crater-day-safari": {
+    "source": "commons",
+    "title": "File:Ngorongoro Conservation Area 2021-07 - the crater from the rim.jpg",
+    "from": "tours/ngorongoro-crater-day-safari#2"
+  },
+  "tours/tarangire-safari": {
+    "source": "commons",
+    "title": "File:Elefanten fressen Baobab-Rinde.jpg",
+    "from": "tours/tarangire-safari#1"
+  },
+  "tours/nyerere-selous-safari": {
+    "source": "commons",
+    "title": "File:Hippo in the Rufiji River, Selous Game Reserve (3) (28774209220).jpg",
+    "from": "tours/nyerere-selous-safari#2"
+  },
+  "tours/serengeti-6-day-safari-1": {
+    "source": "commons",
+    "title": "File:002 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent.jpg",
+    "from": "tours/serengeti-6-day-safari-1#1"
+  },
+  "parks/serengeti": {
+    "source": "commons",
+    "title": "File:Serengeti-Landscape-2012.JPG",
+    "from": "parks/serengeti#1"
+  },
+  "parks/ngorongoro": {
+    "source": "commons",
+    "title": "File:Lesser Flamingoes in the Ngorongoro Crater (2405442606).jpg",
+    "from": "parks/ngorongoro#1"
+  },
+  "parks/tarangire": {
+    "source": "commons",
+    "title": "File:ElefantenherdeTarangireFluss.jpg",
+    "from": "parks/tarangire#2"
+  },
+  "parks/lake-manyara": {
+    "source": "commons",
+    "title": "File:Lakeshore and wildlife, Lake Manyara National Park (2015).jpg",
+    "from": "parks/lake-manyara#1"
+  },
+  "parks/kilimanjaro": {
+    "source": "commons",
+    "title": "File:Kilimanjaro seen from Meru Simba Lodge (16432035134).jpg",
+    "from": "parks/kilimanjaro#3"
+  },
+  "parks/arusha": {
+    "source": "commons",
+    "title": "File:Arusha National Park- Flamingos at Momella Lake 2.jpg",
+    "from": "parks/arusha#3"
+  },
+  "parks/nyerere": {
+    "source": "commons",
+    "title": "File:Rufiji River, Selous.jpg",
+    "from": "parks/nyerere#5"
+  },
+  "parks/ruaha": {
+    "source": "commons",
+    "title": "File:Ruaha River, Ruaha National Park (9) (29028717505).jpg",
+    "from": "parks/ruaha#1"
+  },
+  "parks/mahale": {
+    "source": "commons",
+    "title": "File:Adult male chimps in mahale.jpg",
+    "from": "parks/mahale#1"
+  },
+  "parks/gombe": {
+    "source": "commons",
+    "title": "File:Lake Tanganyika at Gombe Stream National Park.jpg",
+    "from": "parks/gombe#3"
+  },
+  "parks/katavi": {
+    "source": "commons",
+    "title": "File:Katavi sunset.jpg",
+    "from": "parks/katavi#1"
+  }
+}
