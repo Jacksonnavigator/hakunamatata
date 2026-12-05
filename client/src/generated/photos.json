@@ -27,18 +27,19 @@
       960,
       1600
     ],
-    "width": 3840,
-    "height": 1817,
-    "color": "#b2915a",
+    "width": 2795,
+    "height": 1665,
+    "color": "#3b4334",
     "credit": {
-      "title": "Kibo Summit, Mount Kilimanjaro, Tanzania (30819102678)",
-      "author": "Ray in Manila",
-      "licence": "CC BY 2.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-      "url": "https://commons.wikimedia.org/wiki/File:Kibo_Summit,_Mount_Kilimanjaro,_Tanzania_(30819102678).jpg",
-      "attribution": "“Kibo Summit, Mount Kilimanjaro, Tanzania (30819102678)” by Ray in Manila, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
+      "title": "Mount Kilimanjaro,Moshi 1",
+      "author": "Erasmus Kamugisha",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Mount_Kilimanjaro,Moshi_1.jpg",
+      "attribution": "“Mount Kilimanjaro,Moshi 1” by Erasmus Kamugisha, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons",
       "requiresAttribution": true,
-      "sourceTitle": "File:Kibo Summit, Mount Kilimanjaro, Tanzania (30819102678).jpg"
+      "sourceTitle": "File:Mount Kilimanjaro,Moshi 1.jpg",
+      "alt": "Kibo, the snow-capped summit cone of Kilimanjaro, seen above the trees from Uru village near Moshi"
     }
   },
   "/images/pages/safaris.svg": {
@@ -305,13 +306,35 @@
     "color": "#8b8a50",
     "credit": {
       "title": "ElefantenherdeTarangireFluss",
-      "author": "Fadez (Diskussion)",
+      "author": "Fadez",
       "licence": "CC BY-SA 3.0",
-      "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "url": "https://commons.wikimedia.org/wiki/File:ElefantenherdeTarangireFluss.jpg",
-      "attribution": "“ElefantenherdeTarangireFluss” by Fadez (Diskussion), CC BY-SA 3.0 (http://creativecommons.org/licenses/by-sa/3.0/), via Wikimedia Commons",
+      "attribution": "“ElefantenherdeTarangireFluss” by Fadez, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), via Wikimedia Commons",
       "requiresAttribution": true,
       "sourceTitle": "File:ElefantenherdeTarangireFluss.jpg"
+    }
+  },
+  "/images/tours/kilimanjaro-lemosho-8-day.svg": {
+    "base": "/images/tours/kilimanjaro-lemosho-8-day",
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "width": 3840,
+    "height": 2560,
+    "color": "#88847f",
+    "credit": {
+      "title": "Shira plateau",
+      "author": "Stig Nygaard",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Shira_plateau.jpg",
+      "attribution": "“Shira plateau” by Stig Nygaard, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
+      "requiresAttribution": true,
+      "sourceTitle": "File:Shira plateau.jpg",
+      "alt": "Hikers on a trail across the moorland of the Shira Plateau on Kilimanjaro"
     }
   },
   "/images/tours/ngorongoro-crater-day-safari.svg": {
@@ -426,18 +449,19 @@
       960,
       1600
     ],
-    "width": 3840,
-    "height": 2560,
-    "color": "#73563c",
+    "width": 3648,
+    "height": 2736,
+    "color": "#7e756a",
     "credit": {
-      "title": "Stone Town Sunset (53927166794)",
-      "author": "Eric Kilby from Somerville, MA, USA",
+      "title": "View from Rooftop Lounge of Hotel Kiponda - Stone Town - Zanzibar - Tanzania (8830468156)",
+      "author": "Adam Jones from Kelowna, BC, Canada",
       "licence": "CC BY-SA 2.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "url": "https://commons.wikimedia.org/wiki/File:Stone_Town_Sunset_(53927166794).jpg",
-      "attribution": "“Stone Town Sunset (53927166794)” by Eric Kilby from Somerville, MA, USA, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_Rooftop_Lounge_of_Hotel_Kiponda_-_Stone_Town_-_Zanzibar_-_Tanzania_(8830468156).jpg",
+      "attribution": "“View from Rooftop Lounge of Hotel Kiponda - Stone Town - Zanzibar - Tanzania (8830468156)” by Adam Jones from Kelowna, BC, Canada, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
       "requiresAttribution": true,
-      "sourceTitle": "File:Stone Town Sunset (53927166794).jpg"
+      "sourceTitle": "File:View from Rooftop Lounge of Hotel Kiponda - Stone Town - Zanzibar - Tanzania (8830468156).jpg",
+      "alt": "Rusted tin roofs and carved wooden balconies of old Stone Town houses"
     }
   }
 }

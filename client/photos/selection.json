@@ -11,8 +11,9 @@
   },
   "pages/kilimanjaro": {
     "source": "commons",
-    "title": "File:Kibo Summit, Mount Kilimanjaro, Tanzania (30819102678).jpg",
-    "from": "pages/kilimanjaro#1"
+    "title": "File:Mount Kilimanjaro,Moshi 1.jpg",
+    "from": "pages/kilimanjaro#2",
+    "alt": "Kibo, the snow-capped summit cone of Kilimanjaro, seen above the trees from Uru village near Moshi"
   },
   "pages/zanzibar": {
     "source": "commons",
@@ -24,10 +25,17 @@
     "title": "File:Zebra in the Serengeti Wildebeest Migration.jpg",
     "from": "tours/serengeti-6-day-safari#12"
   },
+  "tours/kilimanjaro-lemosho-8-day": {
+    "source": "commons",
+    "title": "File:Shira plateau.jpg",
+    "from": "tours/kilimanjaro-lemosho-8-day#2",
+    "alt": "Hikers on a trail across the moorland of the Shira Plateau on Kilimanjaro"
+  },
   "tours/zanzibar-6-day-escape": {
     "source": "commons",
-    "title": "File:Stone Town Sunset (53927166794).jpg",
-    "from": "tours/zanzibar-6-day-escape#3"
+    "title": "File:View from Rooftop Lounge of Hotel Kiponda - Stone Town - Zanzibar - Tanzania (8830468156).jpg",
+    "from": "tours/zanzibar-6-day-escape#2",
+    "alt": "Rusted tin roofs and carved wooden balconies of old Stone Town houses"
   },
   "tours/ngorongoro-crater-day-safari": {
     "source": "commons",

@@ -41,9 +41,9 @@ export default function PhotoCreditsPage() {
       ) : (
         <ul className="mt-10 grid gap-6 sm:grid-cols-2">
           {credited.map(([src, c]) => (
-            <li key={src} className="flex gap-4 rounded-xl border border-sand-200 bg-white p-4">
+            <li key={src} className="flex min-w-0 gap-4 rounded-xl border border-sand-200 bg-white p-4">
               <Img src={src} alt="" sizes="128px" className="aspect-[4/3] w-32 shrink-0 rounded-lg" />
-              <div className="min-w-0 text-sm">
+              <div className="min-w-0 text-sm [overflow-wrap:anywhere]">
                 {c.title && <p className="font-semibold break-words text-ink-900">{c.title}</p>}
                 <p className="text-ink-700">Photo: {c.author}</p>
                 {c.licence && (

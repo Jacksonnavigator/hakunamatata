@@ -22,7 +22,16 @@ const selectionPath = join(photosDir, 'selection.json');
 const creditsPath = join(photosDir, 'credits.json');
 const opt = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=').slice(1).join('=');
 
-const USER_AGENT = 'TanzaniaTravelSitePhotoSourcing/1.0 (one-off sourcing of freely licensed images; Node.js fetch)';
+// Descriptive User-Agent per the Wikimedia User-Agent policy: project name, purpose and a contact
+// address. The address is read from PHOTO_SOURCING_CONTACT (set it to the email in your git config);
+// network commands refuse to run without it, so no request goes out with a generic User-Agent.
+const CONTACT = process.env.PHOTO_SOURCING_CONTACT?.trim() ?? '';
+const USER_AGENT = `HakunaMatataTanzaniaPhotoSourcing/1.0 (photo sourcing for the Hakuna Matata Tanzania website; contact: ${CONTACT}) Node.js-fetch`;
+function requireContact() {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CONTACT)) {
+    throw new Error('Set PHOTO_SOURCING_CONTACT to your contact email (the one in your git config) before fetching from Wikimedia/Openverse.');
+  }
+}
 const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
 const OPENVERSE_API = 'https://api.openverse.org/v1/images/';
 const DELAY_MS = 1200;
@@ -35,11 +44,17 @@ const DELAY_MS = 1200;
 export const SLOTS = [
   { key: 'pages/home', minWidth: 2400, place: ['serengeti'], queries: ['Serengeti plains landscape', 'Serengeti sunset acacia', 'Serengeti National Park landscape'] },
   { key: 'pages/safaris', minWidth: 1600, place: ['tanzania', 'serengeti', 'ngorongoro', 'tarangire', 'manyara', 'ruaha'], queries: ['elephants Tarangire', 'lions Serengeti', 'safari vehicle Serengeti elephants'] },
-  { key: 'pages/kilimanjaro', minWidth: 1600, place: ['kilimanjaro', 'kibo'], queries: ['Kibo Kilimanjaro above clouds', 'Mount Kilimanjaro summit clouds', 'Kilimanjaro from Shira plateau'] },
+  // Tanzanian side only: a Tanzanian place must be named, and Kenyan viewpoints are rejected.
+  {
+    key: 'pages/kilimanjaro', minWidth: 1600,
+    place: ['moshi', 'machame', 'marangu', 'shira', 'barafu', 'barranco', 'mweka', 'umbwe', 'rongai', 'lemosho', 'kibo hut', 'horombo', 'mandara', 'karanga', 'uhuru peak', 'stella point', 'arusha', 'siha', 'kilimanjaro region'],
+    exclude: ['amboseli', 'kenya', 'kimana', 'tsavo', 'loitokitok'],
+    queries: ['Kilimanjaro from Moshi', 'Kibo from Shira plateau', 'Kilimanjaro Barranco camp view Kibo', 'Kilimanjaro Machame route Kibo view', 'Kibo from Horombo hut'],
+  },
   { key: 'pages/zanzibar', minWidth: 1600, place: ['zanzibar', 'unguja', 'nungwi', 'stone town', 'kendwa', 'paje'], queries: ['dhow Zanzibar beach', 'Zanzibar beach dhow sail', 'Nungwi beach dhow'] },
   { key: 'tours/serengeti-6-day-safari', minWidth: 1600, place: ['serengeti'], queries: ['wildebeest migration Serengeti', 'cheetah Serengeti kopje', 'Serengeti wildebeest herd'] },
   { key: 'tours/kilimanjaro-lemosho-8-day', minWidth: 1600, place: ['shira', 'lemosho'], queries: ['Shira Plateau Kibo', 'Shira plateau Kilimanjaro', 'Lemosho route Kilimanjaro'] },
-  { key: 'tours/zanzibar-6-day-escape', minWidth: 1600, place: ['stone town', 'nungwi', 'zanzibar'], queries: ['Stone Town Zanzibar rooftops', 'Nungwi beach sunset', 'Stone Town Zanzibar view'] },
+  { key: 'tours/zanzibar-6-day-escape', minWidth: 1600, place: ['stone town'], queries: ['Stone Town Zanzibar rooftops', 'Stone Town Zanzibar waterfront', 'Stone Town Zanzibar street door', 'Stone Town seafront dhow', 'Stone Town Zanzibar skyline'] },
   { key: 'tours/ngorongoro-crater-day-safari', minWidth: 1600, place: ['ngorongoro'], queries: ['Ngorongoro Crater rim view', 'Ngorongoro crater panorama', 'black rhino Ngorongoro'] },
   { key: 'tours/tarangire-safari', minWidth: 1600, place: ['tarangire'], queries: ['Tarangire elephants baobab', 'Tarangire National Park elephants', 'Tarangire baobab'] },
   { key: 'tours/nyerere-selous-safari', minWidth: 1600, place: ['selous', 'nyerere', 'rufiji'], queries: ['Rufiji River Selous hippos', 'Selous Game Reserve river', 'Selous boat safari'] },
@@ -79,7 +94,8 @@ export function commonsLicence(meta) {
   else if (/^pd($|-)/.test(code) || /^public domain$/i.test(short)) ok = true;
   else if (/^cc-by(-sa)?-\d(\.\d)?(-[a-z]{2})?$/.test(code)) ok = true;
   if (!ok) return { ok: false, reason: `licence not in allowed list: ${short || code || 'missing'}` };
-  const url = v('LicenseUrl') || (/^pd/.test(code) ? 'https://creativecommons.org/publicdomain/mark/1.0/' : '');
+  // Some Commons pages give http:// licence links; always link the https version.
+  const url = (v('LicenseUrl') || (/^pd/.test(code) ? 'https://creativecommons.org/publicdomain/mark/1.0/' : '')).replace(/^http:\/\//, 'https://');
   if (!url && /^cc/.test(code)) return { ok: false, reason: 'licence URL missing' };
   return { ok: true, name: short, url, requiresAttribution: /^cc-by/.test(code) };
 }
@@ -94,6 +110,9 @@ export function openverseLicence(item) {
 
 const ALLOWED_CREDIT = /^(CC0( 1\.0)?|Public domain|Public Domain Mark 1\.0|CC BY(-SA)? \d(\.\d)?( [A-Za-z]+)?)$/;
 
+/** Author names from Commons sometimes carry talk-page links: keep the name only. */
+const cleanAuthor = (a) => String(a).replace(/[\s\u00a0]*\((talk|Diskussion|discussion|contribs|Beiträge)\)/gi, '').trim();
+
 // ---------- HTTP ----------
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -101,6 +120,7 @@ let failures = 0;
 let lastReason = '';
 
 async function get(url, as = 'json') {
+  requireContact();
   for (let attempt = 1; attempt <= 3; attempt++) {
     await sleep(DELAY_MS);
     let reason;
@@ -165,6 +185,8 @@ function describeCommons(page, slot) {
   if (/ai[- ]generated|midjourney|dall-?e|stable diffusion/.test(text)) return { ...base, reject: 'AI-generated' };
   if (/watermark/.test(text)) return { ...base, reject: 'watermark noted' };
   if (!slot.place.some((w) => text.includes(w))) return { ...base, reject: `location not named (${slot.place.join('/')})` };
+  const excluded = (slot.exclude ?? []).find((w) => text.includes(w));
+  if (excluded) return { ...base, reject: `excluded place (${excluded})` };
   return { ...base, licence: licence.name, author: strip(meta.Artist?.value) || strip(meta.Credit?.value) || 'Unknown' };
 }
 
@@ -180,6 +202,7 @@ async function openverseSearch(query, slot) {
     if (!licence.ok) return { ...base, reject: licence.reason };
     if (!it.width || it.width < slot.minWidth) return { ...base, reject: `too small (${it.width}px)` };
     if (!slot.place.some((w) => text.includes(w))) return { ...base, reject: 'location not named' };
+    if ((slot.exclude ?? []).some((w) => text.includes(w))) return { ...base, reject: 'excluded place' };
     return { ...base, licence: licence.name, author: it.creator || 'Unknown' };
   });
 }
@@ -245,7 +268,15 @@ async function download() {
     // Incremental: keep a photo already downloaded for the same Commons file (no request needed).
     const prev = previous[`${slot.key}.jpg`];
     if (prev && prev.sourceTitle === sel.title && existsSync(join(photosDir, `${slot.key}.jpg`))) {
-      credits[`${slot.key}.jpg`] = prev;
+      const author = cleanAuthor(prev.author);
+      credits[`${slot.key}.jpg`] = {
+        ...prev,
+        author,
+        licenceUrl: prev.licenceUrl?.replace(/^http:\/\//, 'https://'),
+        attribution: prev.attribution.replace(prev.author, author).replace(/\(http:\/\//g, '(https://'),
+        ...(sel.alt ? { alt: sel.alt } : {}),
+      };
+      if (!sel.alt) delete credits[`${slot.key}.jpg`].alt;
       continue;
     }
     if (sel.source !== 'commons') throw new Error(`${slot.key}: only Commons downloads are implemented`);
@@ -263,7 +294,7 @@ async function download() {
     const bytes = await get(url, 'buffer');
     if (bytes[0] !== 0xff || bytes[1] !== 0xd8) throw new Error(`${slot.key}: download is not a JPEG`);
     writeFileSync(dest, bytes);
-    const author = (strip(meta.Artist?.value) || 'Unknown').replace(/\s*\((talk|Diskussion|discussion|contribs)\)/gi, '').trim();
+    const author = cleanAuthor(strip(meta.Artist?.value) || 'Unknown');
     // Authors who add their own credit conditions (placement, notification...) need a human decision.
     if (author.length > 100 || /please|credit|contact|permission/i.test(author)) throw new Error(`${slot.key}: author field has extra conditions, choose another image: ${author.slice(0, 120)}`);
     const title = page.title.replace(/^File:/, '').replace(/\.[a-z]+$/i, '');
@@ -276,6 +307,8 @@ async function download() {
       attribution: `“${title}” by ${author}, ${licence.name}${licence.url ? ` (${licence.url})` : ''}, via Wikimedia Commons`,
       requiresAttribution: licence.requiresAttribution,
       sourceTitle: page.title,
+      // Optional photo-specific alt text (what the photo shows), used instead of the page's generic alt.
+      ...(sel.alt ? { alt: sel.alt } : {}),
     };
     save(); // after every file, so an interrupted run keeps credits in step with the photos
     console.log(`${slot.key}.jpg <- ${page.title} (${ii.width}x${ii.height} original, ${Math.round(bytes.length / 1024)} KB downloaded, ${licence.name})`);
