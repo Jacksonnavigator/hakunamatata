@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ImgHTMLAttributes } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ImgHTMLAttributes, type RefObject } from 'react';
 import { Helmet } from 'react-helmet-async';
 import manifest from '@/generated/photos.json';
 import { useMounted } from '@/hooks/useMounted';
@@ -15,6 +15,38 @@ export interface Photo {
 }
 
 const photos = manifest as Record<string, Photo>;
+
+/**
+ * For deferred images: false in the prerendered HTML and the first (hydrating) render, then true once
+ * the placeholder is within 300 px of the screen. Native loading="lazy" starts much earlier (Chrome
+ * fetches anything within 1250-2500 px, including every card of a swipeable row), which made card
+ * photos compete with the hero on phones. Cards scrolled sideways into view load as they appear.
+ */
+function useNearViewport(enabled: boolean): [RefObject<HTMLSpanElement>, boolean] {
+  const ref = useRef<HTMLSpanElement>(null);
+  const mounted = useMounted();
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (!enabled || !mounted || near) return;
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setNear(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '300px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [enabled, mounted, near]);
+  return [ref, !enabled || near];
+}
 
 /** The processed photo for an image path from the database (e.g. /images/tours/x.svg), if one exists. */
 export const photoFor = (src: string): Photo | undefined => photos[src];
@@ -33,7 +65,7 @@ interface ImgProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'al
   sizes?: string;
   /**
    * Below-the-fold image (cards, carousels): left out of the prerendered HTML and requested only after
-   * hydration, so it never competes with the hero (LCP) image for bandwidth. The box keeps its size and
+   * hydration, once it is near the screen (useNearViewport), so it never competes with the hero (LCP). The box keeps its size and
    * shows the photo's colour meanwhile, so nothing shifts.
    */
   deferred?: boolean;
@@ -47,7 +79,7 @@ interface ImgProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'al
  */
 export function Img({ src, alt, priority = false, deferred = false, sizes = '100vw', className = '', style, width, height, ...rest }: ImgProps) {
   const [failed, setFailed] = useState(false);
-  const mounted = useMounted();
+  const [placeholderRef, near] = useNearViewport(deferred);
   // If a processed file is missing on the server, fall back to the SVG instead of a broken image.
   const photo = failed ? undefined : photoFor(src);
   // A photo can carry its own alt text describing what it actually shows (e.g. the Shira Plateau
@@ -62,8 +94,8 @@ export function Img({ src, alt, priority = false, deferred = false, sizes = '100
     ...rest,
   };
 
-  if (deferred && !mounted) {
-    return <span aria-hidden="true" className={`block ${photo ? '' : 'bg-sand-200'} ${className}`} style={{ backgroundColor: photo?.color, ...style }} />;
+  if (deferred && !near) {
+    return <span ref={placeholderRef} aria-hidden="true" className={`block ${photo ? '' : 'bg-sand-200'} ${className}`} style={{ backgroundColor: photo?.color, ...style }} />;
   }
   if (!photo) {
     return <img src={src} width={width ?? 1600} height={height ?? 900} style={style} {...common} />;

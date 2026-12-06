@@ -5,22 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#1f3a2b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Web fonts load without blocking the first paint: text shows at once in the metric-matched
-         fallbacks (styles/index.css) and swaps without reflow when the fonts arrive. -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap"
-      />
-    </noscript>
+    <!-- Self-hosted web fonts (@font-face in styles/index.css, licences in /fonts/LICENSES.txt). Only the
+         heading font is preloaded: it styles the above-the-fold headline. Text shows at once in the
+         metric-matched fallbacks and swaps without reflow. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin-var.woff2" crossorigin />
     <title>Hakuna Matata Tanzania | Safaris, Kilimanjaro &amp; Zanzibar</title>
   </head>
   <body>

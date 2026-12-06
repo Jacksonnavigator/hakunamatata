@@ -303,7 +303,7 @@ function IntroPillars({ blocks }: { blocks: HomeBlocks }) {
               <Img
                 src={p.image}
                 alt=""
-                sizes="(min-width: 768px) 50vw, 100vw"
+                sizes="(min-width: 768px) 50vw, 82vw"
                 deferred
                 className="absolute inset-0 -z-10 h-full w-full transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
               />
@@ -343,7 +343,11 @@ function Scroller({ label, children, tone = 'dark' }: { label: string; children:
         ref={ref}
         aria-label={label}
         tabIndex={0}
-        className="-mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-5 pb-4 [scrollbar-width:thin] focus-visible:outline-2 md:-mx-8 md:px-8 xl:mx-0 xl:px-0"
+        // scroll-padding matches the side padding, so the first card already sits on its snap point
+        // and the browser does not scroll the row at load. No scroll-smooth: Chrome smooth-scrolled
+        // that snap at load, which counts as a scroll and stopped LCP reporting on Home (the buttons
+        // above pass behavior: 'smooth' themselves).
+        className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-6 overflow-x-auto px-5 pb-4 [scrollbar-width:thin] focus-visible:outline-2 md:-mx-8 md:scroll-px-8 md:px-8 xl:mx-0 xl:scroll-px-0 xl:px-0"
       >
         {children}
       </ul>

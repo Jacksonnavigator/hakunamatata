@@ -56,7 +56,19 @@ const PRICE_FIELDS = /"(fromPriceUsd|priceConfirmed|pricePerPersonDayUsd|totalEs
 const siteInfo = await fetch(`${base}/api/site`).then((r) => r.json()).catch(() => null);
 const pricesHidden = siteInfo?.data?.showPrices !== true;
 const apiUrls = new Set();
+// Fonts are self-hosted (client/public/fonts): every font request must stay on our own origin.
+const fontRequests = { own: new Set(), thirdParty: new Set() };
 page.on(({ method, params }) => {
+  if (method === 'Network.requestWillBeSent') {
+    try {
+      const u = new URL(params.request.url);
+      if (/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname) || (params.type === 'Font' && u.origin !== new URL(base).origin)) fontRequests.thirdParty.add(u.href);
+      else if (params.type === 'Font') fontRequests.own.add(u.pathname);
+    } catch {
+      /* non-URL request */
+    }
+    return;
+  }
   if (method !== 'Network.responseReceived') return;
   try {
     const u = new URL(params.response.url);
@@ -250,6 +262,8 @@ console.log(`Hydrated from prerendered HTML: ${hydrated} of ${results.size} page
 for (const h of hydrationWarnings) console.log(`  HYDRATION ${h}`);
 console.log(`Internal links found: ${linkSources.size} unique paths, ${hashLinks.length} hash links`);
 console.log(`404 checks:\n${notFoundChecks.map((c) => `  ${c.path} -> ${c.notFound ? '404 page' : 'NOT 404'}${c.noindex ? ' (noindex)' : ''}`).join('\n')}`);
+for (const u of fontRequests.thirdParty) failures.push(`third-party font request: ${u}`);
+console.log(`Font requests: ${[...fontRequests.own].join(', ') || 'none'} (own origin); third-party font requests: ${fontRequests.thirdParty.size}`);
 if (failures.length) {
   console.log(`\nFAILURES (${failures.length}):`);
   for (const f of failures) console.log(`  - ${f}`);

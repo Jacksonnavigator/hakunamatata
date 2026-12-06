@@ -1,5 +1,24 @@
 @import 'tailwindcss';
 
+/* Self-hosted web fonts (latin subset, variable weight; licences in public/fonts/LICENSES.txt).
+   The Fraunces file is preloaded in index.html because it styles the above-the-fold headline. */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/fraunces-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/inter-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* Design tokens — warm savanna palette.
    Contrast checks (WCAG AA): ink-900 on sand-50 ≈ 15:1, acacia-800 on sand-50 ≈ 10:1,
    sand-50 on acacia-800 ≈ 10:1, ink-900 on sunset-400 ≈ 8:1. */
@@ -21,7 +40,7 @@
   size-adjust: 76.5%;
 }
 /* Metric-matched fallback for Inter: Arial with Inter's width and vertical metrics, so body text keeps its
-   line breaks and height when the web font swaps in (Google Fonts loads with display=swap). */
+   line breaks and height when the web font swaps in (the fonts load with display=swap). */
 @font-face {
   font-family: 'Inter Fallback';
   src: local('Arial'), local('ArialMT');
