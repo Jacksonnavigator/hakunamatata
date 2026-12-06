@@ -91,16 +91,17 @@ function Explore() {
   const { items } = useMainNav();
   const tiles = items.filter((i) => i.to !== '/');
   return (
-    <section aria-labelledby="explore-heading" className="container-page py-16 md:py-24" data-explore>
+    <section aria-labelledby="explore-heading" className="container-page py-10 sm:py-16 md:py-24" data-explore>
       <p className="eyebrow mb-3">Explore</p>
       <h2 id="explore-heading" className="text-3xl md:text-5xl">
         Where would you like to start?
       </h2>
-      <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Below sm: a compact swipeable row (no photos) so the grid stays short on phones. */}
+      <ul className="mt-6 grid gap-6 max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-5 max-sm:gap-3 max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-3 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
         {tiles.map((item) => (
-          <li key={item.label} className="flex flex-col overflow-hidden rounded-3xl border border-sand-200 bg-white">
+          <li key={item.label} className="flex flex-col overflow-hidden rounded-3xl border border-sand-200 bg-white max-sm:w-[46%] max-sm:shrink-0 max-sm:snap-start">
             <Link to={item.to} className="group block">
-              <span className="block overflow-hidden">
+              <span className="block overflow-hidden max-sm:hidden">
                 <Img
                   src={EXPLORE_IMAGES[item.label] ?? '/images/pages/home.svg'}
                   alt=""
@@ -108,13 +109,13 @@ function Explore() {
                   className="aspect-[16/10] w-full transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
                 />
               </span>
-              <span className="flex items-center justify-between gap-2 px-6 pt-5 font-serif text-2xl font-semibold text-acacia-900 group-hover:text-earth-700">
+              <span className="flex items-center justify-between gap-2 px-4 pt-4 font-serif text-xl sm:px-6 sm:pt-5 sm:text-2xl font-semibold text-acacia-900 group-hover:text-earth-700">
                 {item.label}
-                <ArrowRight aria-hidden="true" size={18} className="shrink-0 transition-transform group-hover:translate-x-1" />
+                <ArrowRight aria-hidden="true" size={18} className="shrink-0 transition-transform group-hover:translate-x-1 max-sm:hidden" />
               </span>
             </Link>
             {(item.mega || EXPLORE_EXTRA[item.label]) && (
-              <ul className="space-y-1.5 px-6 pt-3 pb-6 text-sm">
+              <ul className="space-y-1.5 px-4 pt-2 pb-4 text-sm sm:px-6 sm:pt-3 sm:pb-6">
                 {[...(item.mega?.links ?? []), ...(EXPLORE_EXTRA[item.label] ?? [])]
                   .filter((l) => l.to !== item.to)
                   .map((l) => (
@@ -126,7 +127,7 @@ function Explore() {
                   ))}
               </ul>
             )}
-            {!item.mega && !EXPLORE_EXTRA[item.label] && <span className="pb-6" />}
+            {!item.mega && !EXPLORE_EXTRA[item.label] && <span className="pb-4 sm:pb-6" />}
           </li>
         ))}
       </ul>
