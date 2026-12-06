@@ -26,6 +26,9 @@ const schema = z.object({
   SITE_URL: z.url().default('http://localhost:5173'),
   // Form endpoints: max submissions per IP per 15 minutes
   FORM_RATE_LIMIT: z.coerce.number().int().positive().default(10),
+  // Public API: max requests per IP per 15 minutes. Default 300 in production (higher in dev/test);
+  // set higher only for local QA crawls against a production-mode server.
+  API_RATE_LIMIT: z.coerce.number().int().positive().optional(),
   // Deposit bank-transfer details. Unset values show a visible placeholder.
   BANK_ACCOUNT_NAME: z.string().optional(),
   BANK_NAME: z.string().optional(),
@@ -58,6 +61,13 @@ const schema = z.object({
   /** Social handles without @, e.g. hakunamatatatz */
   INSTAGRAM_HANDLE: z.string().optional(),
   YOUTUBE_HANDLE: z.string().optional(),
+  // ---- Sharing a preview from this PC (docs/share-with-client.md) ----
+  /** Serve the built client (client/dist) from this process too: one origin, one port. Unset in dev. */
+  CLIENT_DIST_DIR: z.string().optional(),
+  /** Private preview: noindex on every response, robots.txt "Disallow: /". */
+  PREVIEW_MODE: bool,
+  /** Optional HTTP Basic auth password for the whole site (health endpoint excepted). Off when unset. */
+  PREVIEW_PASSWORD: z.string().optional(),
 });
 
 export type Env = Omit<z.infer<typeof schema>, 'SHOW_SAMPLE_REVIEWS'> & { SHOW_SAMPLE_REVIEWS: boolean };

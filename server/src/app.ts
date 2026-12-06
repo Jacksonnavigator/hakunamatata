@@ -26,6 +26,8 @@ import { adminRouter } from './admin/router.ts';
 import type { LoginLimits } from './admin/authRoutes.ts';
 import { serveUploads } from './admin/uploads.ts';
 import { localDiskStorage, type Storage } from './storage/storage.ts';
+import { previewGuard } from './middleware/preview.ts';
+import { serveClient } from './static/serveClient.ts';
 
 export interface AppDeps {
   mailer?: Mailer;
@@ -44,7 +46,11 @@ export function createApp(env: Env, deps: AppDeps = {}): Express {
   const storage = deps.storage ?? localDiskStorage(env.UPLOAD_DIR);
 
   app.disable('x-powered-by');
+  // One proxy hop (a hosting load balancer, or the ngrok agent when sharing a preview): client IPs for
+  // rate limits come from X-Forwarded-For and req.secure from X-Forwarded-Proto.
   app.set('trust proxy', 1);
+  // PREVIEW_MODE / PREVIEW_PASSWORD: noindex everywhere and an optional password on the whole site.
+  app.use(previewGuard(env));
   app.use(helmet());
   app.use(cors({ origin: env.CLIENT_ORIGIN, credentials: true }));
   app.use(express.json({ limit: '20kb' }));
@@ -54,7 +60,7 @@ export function createApp(env: Env, deps: AppDeps = {}): Express {
     rateLimit({
       windowMs: 15 * 60 * 1000,
       // Production: 300 per IP per 15 minutes. Higher in dev/test so local QA crawls are not throttled.
-      limit: env.NODE_ENV === 'production' ? 300 : env.NODE_ENV === 'test' ? 10_000 : 5_000,
+      limit: env.API_RATE_LIMIT ?? (env.NODE_ENV === 'production' ? 300 : env.NODE_ENV === 'test' ? 10_000 : 5_000),
       standardHeaders: 'draft-7',
       legacyHeaders: false,
       // The admin API has its own login limits and requires a session for everything else.
@@ -92,6 +98,8 @@ export function createApp(env: Env, deps: AppDeps = {}): Express {
   app.use('/api/newsletter', newsletterRouter(env, mailer, formLimiter));
   app.use('/api/admin', adminRouter(env, storage, deps.loginLimits ?? { perIp: 20, perEmail: 5 }));
   app.use('/uploads', serveUploads(env.UPLOAD_DIR));
+  // Single-origin mode (npm run share): the prerendered client from this process too.
+  if (env.CLIENT_DIST_DIR) app.use(serveClient(env.CLIENT_DIST_DIR));
 
   app.use('/api', notFound);
   app.use(errorHandler);
