@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Camping safaris (placeholder image)">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c27d"/><stop offset="1" stop-color="#d98b3a"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#s)"/>
+<circle cx="1080" cy="340" r="110" fill="#d98b3a" opacity=".9"/>
+<path d="M0 540 Q420 420 820 540 T1600 500 V900 H0Z" fill="#7a3f1f" opacity=".85"/>
+<path d="M0 710 Q480 630 980 710 T1600 690 V900 H0Z" fill="#1b2e22"/>
+</svg>

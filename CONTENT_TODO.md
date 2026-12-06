@@ -167,3 +167,18 @@ client review:
   - No other unconfirmed numeric claim was found. The rating, safari count, years, 22 parks and guide experience are on the confirmed brand-facts list; tour prices already show "(indicative)" until `priceConfirmed` is set.
 - **UNESCO badges:** parks have an `unescoSite` field (default false, editable in Admin > Parks). It is seeded true only where the official World Heritage List names the site. The list for Tanzania (https://whc.unesco.org/en/statesparties/tz, checked 2026-12-05) has 7 properties. Natural: Kilimanjaro National Park (1987), Selous Game Reserve (1982), Serengeti National Park (1981). Mixed: Ngorongoro Conservation Area (1979, 2010). Cultural: Kondoa Rock-Art Sites, Ruins of Kilwa Kisiwani and Ruins of Songo Mnara, Stone Town of Zanzibar. So Serengeti, Ngorongoro and Kilimanjaro are true. **Nyerere is false:** UNESCO lists "Selous Game Reserve", not Nyerere National Park, and I could not confirm from UNESCO whether the listed property covers Nyerere (the property and state-of-conservation pages could not be fetched here). Selous has been on the List of World Heritage in Danger since 2014. Gombe is on the Tentative List only. No other park in our data is listed. **Client confirms all of these** before launch.
 - Tour page "Price" section wording and the "Reviews of this trip" fallback (general reviews when none match the trip) are draft.
+
+## Navigation pages (client feedback pass, Part 2) (DRAFT)
+
+New pages from the navigation request. Brief facts only (guides, vehicles, offices, AMREF cover, 22 parks);
+everything else is draft and needs client sign-off. Source: `server/src/content/navPages.ts`.
+
+- [ ] /northern-circuit and /southern-circuit: the "About the circuit" paragraphs and intros are DRAFT.
+- [ ] /tailor-made: "How it works" and "What we can plan" are DRAFT.
+- [ ] /our-guides: guide names, photos and biographies (placeholder). Features are brief facts.
+- [ ] /our-safari-vehicles: fleet photos (placeholder). Features are brief facts.
+- [ ] /our-story, /responsible-tourism, /camping-safaris, /cultural-experiences: placeholder pages; the client's
+      own text (content/client/*.md) is loaded verbatim in Part 3. Their one-line intros are DRAFT.
+- [ ] Home "Explore" grid heading "Where would you like to start?" is DRAFT.
+- [ ] Photos for all new pages: SVG placeholders in client/public/images/pages/ until real photos are supplied.
+      No photos of Hadzabe or Datoga people without the client's own consented images.

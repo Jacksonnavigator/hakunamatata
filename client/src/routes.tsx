@@ -23,6 +23,8 @@ const AboutPage = lazy(() => import('@/pages/InfoPages').then((m) => ({ default:
 const WhyUsPage = lazy(() => import('@/pages/InfoPages').then((m) => ({ default: m.WhyUsPage })));
 const FaqPage = lazy(() => import('@/pages/InfoPages').then((m) => ({ default: m.FaqPage })));
 const TravelInfoPage = lazy(() => import('@/pages/InfoPages').then((m) => ({ default: m.TravelInfoPage })));
+const ContentPage = lazy(() => import('@/pages/InfoPages').then((m) => ({ default: m.ContentPage })));
+const CircuitPage = lazy(() => import('@/pages/InfoPages').then((m) => ({ default: m.CircuitPage })));
 const ReviewsPage = lazy(() => import('@/pages/ReviewsPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage'));
 const LegalPage = lazy(() => import('@/pages/LegalPage'));
@@ -87,6 +89,17 @@ export const routes: RouteObject[] = [
       { path: 'search', element: <SearchPage /> },
       { path: 'newsletter/unsubscribe', element: <UnsubscribePage /> },
       { path: 'photo-credits', element: <PhotoCreditsPage /> },
+      // Client feedback pass, Part 2 (see docs/nav-notes.md).
+      { path: 'northern-circuit', element: <CircuitPage key="northern" slug="northern-circuit" circuit="NORTHERN" /> },
+      { path: 'southern-circuit', element: <CircuitPage key="southern" slug="southern-circuit" circuit="SOUTHERN" /> },
+      { path: 'our-guides', element: <ContentPage key="our-guides" slug="our-guides" /> },
+      { path: 'our-safari-vehicles', element: <ContentPage key="our-safari-vehicles" slug="our-safari-vehicles" /> },
+      { path: 'tailor-made', element: <ContentPage key="tailor-made" slug="tailor-made" cta /> },
+      // Placeholders until the client's own text is loaded (Part 3).
+      { path: 'our-story', element: <ContentPage key="our-story" slug="our-story" /> },
+      { path: 'responsible-tourism', element: <ContentPage key="responsible-tourism" slug="responsible-tourism" /> },
+      { path: 'camping-safaris', element: <ContentPage key="camping-safaris" slug="camping-safaris" cta /> },
+      { path: 'cultural-experiences', element: <ContentPage key="cultural-experiences" slug="cultural-experiences" cta /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

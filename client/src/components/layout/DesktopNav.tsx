@@ -91,7 +91,7 @@ export function DesktopNav({ items, tone, onOpenChange }: { items: NavItem[]; to
   };
 
   const light = tone === 'light';
-  const linkBase = 'rounded-full px-2.5 py-2 text-[0.95rem] font-medium transition-colors 2xl:px-3';
+  const linkBase = 'whitespace-nowrap rounded-full px-2 py-2 text-[0.95rem] font-medium transition-colors 2xl:px-3';
 
   return (
     <nav ref={navRef} aria-label="Main" className="hidden xl:block">
@@ -99,8 +99,14 @@ export function DesktopNav({ items, tone, onOpenChange }: { items: NavItem[]; to
         {items.map((item) => {
           const base = item.to.split('?')[0];
           const onDayTrips = pathname === '/safaris' && search.includes('duration=day-trip');
+          // A group is active on its own path or on any page in its list (e.g. /our-guides for About Us).
+          const inGroup = item.mega?.links.some((l) => l.dynamic === 'day-trips' ? onDayTrips : pathname === l.to.split(/[?#]/)[0] && !onDayTrips) ?? false;
           const active =
-            item.dynamic === 'day-trips' ? onDayTrips : (pathname === base || pathname.startsWith(`${base}/`)) && !(base === '/safaris' && onDayTrips);
+            item.dynamic === 'day-trips'
+              ? onDayTrips
+              : base === '/'
+                ? pathname === '/'
+                : inGroup || ((pathname === base || pathname.startsWith(`${base}/`)) && !(base === '/safaris' && onDayTrips));
           const color = active
             ? light
               ? 'text-sunset-300'
@@ -119,9 +125,12 @@ export function DesktopNav({ items, tone, onOpenChange }: { items: NavItem[]; to
           }
           const isOpen = open === item.label;
           const panelId = `mega-${item.label.toLowerCase().replace(/\W+/g, '-')}`;
+          // A simple dropdown list when the group has no photo cards (the client asked for a simple top bar).
+          const compact = item.mega.cards.length === 0;
           return (
             <li
               key={item.label}
+              className={compact ? 'relative' : undefined}
               onPointerEnter={(e) => e.pointerType === 'mouse' && hoverOpen(item.label)}
               onPointerLeave={(e) => e.pointerType === 'mouse' && hoverClose()}
               onBlur={(e) => {
@@ -141,6 +150,19 @@ export function DesktopNav({ items, tone, onOpenChange }: { items: NavItem[]; to
                 {item.label}
                 <ChevronDown aria-hidden="true" size={16} className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
               </button>
+              {compact ? (
+                <div id={panelId} data-panel={item.label} hidden={!isOpen} onKeyDown={(e) => onPanelKey(e, item.label)} className="absolute top-full left-0 w-64 pt-2">
+                  <ul className="rounded-2xl border border-sand-200 bg-sand-50 p-2 text-ink-900 shadow-[0_24px_48px_-24px_rgb(31_26_20/0.35)]">
+                    {item.mega.links.map((l) => (
+                      <li key={l.to + l.label}>
+                        <Link to={l.to} className="block rounded-xl px-3 py-2 font-medium text-acacia-900 hover:bg-sand-100 hover:text-earth-700 focus-visible:bg-sand-100">
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
               <div
                 id={panelId}
                 data-panel={item.label}
@@ -191,6 +213,7 @@ export function DesktopNav({ items, tone, onOpenChange }: { items: NavItem[]; to
                   </ul>
                 </div>
               </div>
+              )}
             </li>
           );
         })}

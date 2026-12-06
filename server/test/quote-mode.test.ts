@@ -47,6 +47,15 @@ describe('quote mode: public API responses', () => {
     '/api/pages/why-us',
     '/api/pages/faq',
     '/api/pages/about',
+    '/api/pages/northern-circuit',
+    '/api/pages/southern-circuit',
+    '/api/pages/our-guides',
+    '/api/pages/our-safari-vehicles',
+    '/api/pages/tailor-made',
+    '/api/pages/our-story',
+    '/api/pages/responsible-tourism',
+    '/api/pages/camping-safaris',
+    '/api/pages/cultural-experiences',
   ];
 
   it.each(PUBLIC_PATHS)('%s has no prices', async (path) => {

@@ -58,11 +58,13 @@ export function Header() {
       }`}
     >
       <div className="container-page flex h-16 items-center justify-between gap-4 md:h-20">
-        <Logo tone={tone} />
+        <div className="shrink-0">
+          <Logo tone={tone} />
+        </div>
         <DesktopNav items={items} tone={tone} onOpenChange={setMegaOpen} />
-        <div className="flex items-center gap-0.5 sm:gap-1.5">
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
           <p
-            className={`mr-2 hidden flex-col text-right text-xs leading-tight min-[1420px]:flex ${transparent ? 'text-sand-100' : 'text-ink-700'}`}
+            className={`mr-2 hidden flex-col text-right text-xs leading-tight min-[1680px]:flex ${transparent ? 'text-sand-100' : 'text-ink-700'}`}
             data-trust-badge
           >
             <span className={`inline-flex items-center justify-end gap-1 font-semibold ${transparent ? 'text-sand-50' : 'text-acacia-900'}`}>
@@ -86,7 +88,7 @@ export function Header() {
             </a>
           )}
           {/* Wrapper controls visibility: ButtonLink's own inline-flex would override `hidden`. */}
-          <div className="ml-1 hidden sm:block">
+          <div className="ml-1 hidden shrink-0 whitespace-nowrap sm:block">
             <ButtonLink to={primaryCta.to}>{primaryCta.label}</ButtonLink>
           </div>
           <button

@@ -31,6 +31,8 @@ import { ButtonLink } from '@/components/ui/Button';
 import { whatsappHref } from '@/components/WhatsAppButton';
 import { SNAP_ITEM, SNAP_ROW } from '@/components/ui/snapRow';
 import { UNDER_HEADER, UNDER_HEADER_PAD, useHeaderOverlay } from '@/components/layout/headerOverlay';
+import { useMainNav } from '@/components/layout/useMainNav';
+import { primaryCta } from '@/config/navigation';
 import { credentials, placeholders, trustFacts } from '@/config/brand';
 import { site } from '@/config/site';
 import { useBlogList, usePage, useSiteInfo, useTestimonials, useTours } from '@/hooks/queries';
@@ -65,10 +67,78 @@ export default function HomePage() {
   );
 }
 
+const EXPLORE_IMAGES: Record<string, string> = {
+  Safaris: '/images/pages/safaris.svg',
+  Kilimanjaro: '/images/pages/kilimanjaro.svg',
+  Zanzibar: '/images/pages/zanzibar.svg',
+  Parks: '/images/pages/parks.svg',
+  'About Us': '/images/pages/about.svg',
+  'Tailor-made': '/images/pages/tailor-made.svg',
+  Blog: '/images/pages/blog.svg',
+  Contact: '/images/pages/contact.svg',
+};
+
+/** Extra links under a tile: the header's "Plan my trip" button, visible on Home at every width. */
+const EXPLORE_EXTRA: Record<string, { label: string; to: string }[]> = {
+  'Tailor-made': [{ label: primaryCta.label, to: primaryCta.to }],
+};
+
+/**
+ * "Explore" grid: one tile per main navigation item, with that group's pages listed underneath,
+ * so every page in the navigation is one visible click from Home (checked by scripts/e2e-nav.mjs).
+ */
+function Explore() {
+  const { items } = useMainNav();
+  const tiles = items.filter((i) => i.to !== '/');
+  return (
+    <section aria-labelledby="explore-heading" className="container-page py-16 md:py-24" data-explore>
+      <p className="eyebrow mb-3">Explore</p>
+      <h2 id="explore-heading" className="text-3xl md:text-5xl">
+        Where would you like to start?
+      </h2>
+      <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {tiles.map((item) => (
+          <li key={item.label} className="flex flex-col overflow-hidden rounded-3xl border border-sand-200 bg-white">
+            <Link to={item.to} className="group block">
+              <span className="block overflow-hidden">
+                <Img
+                  src={EXPLORE_IMAGES[item.label] ?? '/images/pages/home.svg'}
+                  alt=""
+                  sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+                  className="aspect-[16/10] w-full transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
+                />
+              </span>
+              <span className="flex items-center justify-between gap-2 px-6 pt-5 font-serif text-2xl font-semibold text-acacia-900 group-hover:text-earth-700">
+                {item.label}
+                <ArrowRight aria-hidden="true" size={18} className="shrink-0 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+            {(item.mega || EXPLORE_EXTRA[item.label]) && (
+              <ul className="space-y-1.5 px-6 pt-3 pb-6 text-sm">
+                {[...(item.mega?.links ?? []), ...(EXPLORE_EXTRA[item.label] ?? [])]
+                  .filter((l) => l.to !== item.to)
+                  .map((l) => (
+                    <li key={l.to + l.label}>
+                      <Link to={l.to} className="text-earth-700 underline-offset-2 hover:underline">
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            )}
+            {!item.mega && !EXPLORE_EXTRA[item.label] && <span className="pb-6" />}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function HomeSections({ blocks }: { blocks: HomeBlocks }) {
   return (
     <>
       <IntroPillars blocks={blocks} />
+      <Explore />
       <WhyUs heading={blocks.why.heading} items={blocks.why.items} />
       <PopularAdventures heading={blocks.adventures.heading} intro={blocks.adventures.intro} />
       <ExpertBanner heading={blocks.expert.heading} body={blocks.expert.body} />

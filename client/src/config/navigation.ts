@@ -7,6 +7,8 @@ export interface NavLink {
   description?: string;
   /** Shown only while prices are public (SHOW_PRICES=true), e.g. the rate guide. */
   pricesOnly?: boolean;
+  /** Day Trips: shown only while at least one 1-day tour is published (see useMainNav). */
+  dynamic?: 'day-trips';
 }
 
 export interface NavGroup {
@@ -38,116 +40,70 @@ export interface NavItem {
 /** Safari list filtered to 1-day tours. */
 export const DAY_TRIPS_PATH = '/safaris?duration=day-trip';
 
-export const mainNav: NavItem[] = [
-  {
-    label: 'Safari',
-    to: '/safaris',
-    mega: {
-      links: [
-        { label: 'All safaris', to: '/safaris', description: 'Filter by park, length and travel style' },
-        { label: 'Plan My Safari', to: '/plan-my-safari', description: 'Tell us your plans for a tailored quote' },
-        { label: 'Safari & beach combo', to: '/safaris/safari-and-zanzibar-combo' },
-        { label: 'National parks', to: '/parks', description: 'All 22 parks and Ngorongoro' },
-        { label: 'Rate guide', to: '/rate-guide', pricesOnly: true },
-      ],
-      cards: [
-        { title: 'Serengeti', description: 'Endless plains and the Great Migration', to: '/parks/serengeti', image: '/images/parks/serengeti.svg' },
-        { title: 'Ngorongoro Crater', description: 'A wildlife haven inside a volcanic caldera', to: '/parks/ngorongoro', image: '/images/parks/ngorongoro.svg' },
-        { title: 'Tarangire', description: 'Elephant herds beneath ancient baobabs', to: '/parks/tarangire', image: '/images/parks/tarangire.svg' },
-      ],
-    },
-  },
-  {
-    label: 'Kilimanjaro',
-    to: '/kilimanjaro',
-    mega: {
-      links: [
-        { label: 'Climbing Kilimanjaro', to: '/kilimanjaro', description: 'Uhuru Peak, 5,895m' },
-        { label: 'Lemosho route', to: '/kilimanjaro/routes/lemosho' },
-        { label: 'Machame route', to: '/kilimanjaro/routes/machame' },
-        { label: 'Northern Circuit', to: '/kilimanjaro/routes/northern-circuit' },
-        { label: 'Rongai route', to: '/kilimanjaro/routes/rongai' },
-        { label: 'Marangu route', to: '/kilimanjaro/routes/marangu' },
-        { label: 'Fitness & altitude guide', to: '/kilimanjaro/fitness-and-altitude' },
-      ],
-      cards: [
-        { title: 'Lemosho route', description: 'Quiet western approach with time to acclimatise', to: '/kilimanjaro/routes/lemosho', image: '/images/kilimanjaro/lemosho.svg' },
-        { title: 'Machame route', description: 'Varied scenery on the popular southern trail', to: '/kilimanjaro/routes/machame', image: '/images/kilimanjaro/machame.svg' },
-      ],
-    },
-  },
-  {
-    label: 'Zanzibar',
-    to: '/zanzibar',
-    mega: {
-      links: [
-        { label: 'Zanzibar overview', to: '/zanzibar' },
-        { label: 'Stone Town', to: '/zanzibar#stone-town' },
-        { label: 'Beaches', to: '/zanzibar#beaches' },
-        { label: 'Mnemba Atoll', to: '/zanzibar#mnemba' },
-        { label: 'Jozani Forest', to: '/zanzibar#jozani' },
-      ],
-      cards: [
-        { title: 'Stone Town', description: 'Carved doors, spice markets and rooftop sunsets', to: '/zanzibar#stone-town', image: '/images/pages/zanzibar-stone-town.svg' },
-        { title: 'Beaches', description: 'White sand and warm Indian Ocean water', to: '/zanzibar#beaches', image: '/images/pages/zanzibar-beaches.svg' },
-      ],
-    },
-  },
+// Client feedback pass (Part 2): a simple top bar with short dropdown lists. See docs/nav-notes.md.
+const kiliRoutes: NavLink[] = [
+  { label: 'Lemosho route', to: '/kilimanjaro/routes/lemosho' },
+  { label: 'Machame route', to: '/kilimanjaro/routes/machame' },
+  { label: 'Northern Circuit route', to: '/kilimanjaro/routes/northern-circuit' },
+  { label: 'Rongai route', to: '/kilimanjaro/routes/rongai' },
+  { label: 'Marangu route', to: '/kilimanjaro/routes/marangu' },
+];
+
+const safariLinks: NavLink[] = [
+  { label: 'All safaris', to: '/safaris' },
+  { label: 'Northern Circuit', to: '/northern-circuit' },
+  { label: 'Southern Circuit', to: '/southern-circuit' },
   { label: 'Day Trips', to: DAY_TRIPS_PATH, dynamic: 'day-trips' },
+  { label: 'Camping Safaris', to: '/camping-safaris' },
+  { label: 'Cultural Experiences', to: '/cultural-experiences' },
+];
+
+const aboutLinks: NavLink[] = [
+  { label: 'About us', to: '/about' },
+  { label: 'Our Story', to: '/our-story' },
+  { label: 'Why Us', to: '/why-us' },
+  { label: 'Our Guides', to: '/our-guides' },
+  { label: 'Our Safari Vehicles', to: '/our-safari-vehicles' },
+  { label: 'Responsible Tourism', to: '/responsible-tourism' },
+];
+
+export const mainNav: NavItem[] = [
+  { label: 'Home', to: '/' },
+  { label: 'Safaris', to: '/safaris', mega: { links: safariLinks, cards: [] } },
+  { label: 'Kilimanjaro', to: '/kilimanjaro', mega: { links: [{ label: 'Climbing Kilimanjaro', to: '/kilimanjaro' }, ...kiliRoutes], cards: [] } },
+  { label: 'Zanzibar', to: '/zanzibar' },
+  { label: 'Parks', to: '/parks' },
+  { label: 'About Us', to: '/about', mega: { links: aboutLinks, cards: [] } },
+  { label: 'Tailor-made', to: '/tailor-made' },
   { label: 'Blog', to: '/blog' },
-  {
-    label: 'About',
-    to: '/about',
-    mega: {
-      links: [
-        { label: 'About & team', to: '/about' },
-        { label: 'Why travel with us', to: '/why-us' },
-        { label: 'Reviews', to: '/reviews' },
-        { label: 'Travel info', to: '/travel-info' },
-        { label: 'FAQ', to: '/faq' },
-      ],
-      cards: [
-        { title: 'Why travel with us', description: '100% local, with offices in Arusha, Dar es Salaam and Zanzibar', to: '/why-us', image: '/images/pages/why-us.svg' },
-        { title: 'Reviews', description: 'What our travellers say', to: '/reviews', image: '/images/pages/reviews.svg' },
-      ],
-    },
-  },
   { label: 'Contact', to: '/contact' },
 ];
 
+/** Footer sitemap: every nav destination plus help pages. */
 export const footerNav: NavGroup[] = [
   {
-    heading: 'Safari',
+    heading: 'Safaris',
     links: [
-      { label: 'All safaris', to: '/safaris' },
-      { label: 'Day trips', to: DAY_TRIPS_PATH },
+      ...safariLinks,
       { label: 'National parks', to: '/parks' },
+      { label: 'Tailor-made', to: '/tailor-made' },
       { label: 'Plan My Safari', to: '/plan-my-safari' },
       { label: 'Rate guide', to: '/rate-guide', pricesOnly: true },
     ],
   },
   {
-    heading: 'Climb & beach',
-    links: [
-      { label: 'Climbing Kilimanjaro', to: '/kilimanjaro' },
-      { label: 'Lemosho route', to: '/kilimanjaro/routes/lemosho' },
-      { label: 'Machame route', to: '/kilimanjaro/routes/machame' },
-      { label: 'Zanzibar', to: '/zanzibar' },
-    ],
+    heading: 'Kilimanjaro & Zanzibar',
+    links: [{ label: 'Climbing Kilimanjaro', to: '/kilimanjaro' }, ...kiliRoutes, { label: 'Zanzibar', to: '/zanzibar' }],
   },
   {
-    heading: 'Company',
-    links: [
-      { label: 'About & team', to: '/about' },
-      { label: 'Why us', to: '/why-us' },
-      { label: 'Reviews', to: '/reviews' },
-      { label: 'Blog', to: '/blog' },
-      { label: 'Contact', to: '/contact' },
-    ],
+    heading: 'About Us',
+    links: [...aboutLinks, { label: 'Reviews', to: '/reviews' }],
   },
   {
     heading: 'Help',
     links: [
+      { label: 'Contact', to: '/contact' },
+      { label: 'Blog', to: '/blog' },
       { label: 'Travel info', to: '/travel-info' },
       { label: 'FAQ', to: '/faq' },
       { label: 'Search', to: '/search' },

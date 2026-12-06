@@ -24,6 +24,7 @@
     "e2e:forms": "node scripts/e2e-forms.mjs",
     "e2e:admin": "node scripts/e2e-admin.mjs",
     "e2e:content": "node scripts/e2e-content.mjs",
+    "e2e:nav": "node scripts/e2e-nav.mjs",
     "images:placeholders": "node scripts/placeholder-images.mjs",
     "images:photos": "node scripts/process-photos.mjs"
   },

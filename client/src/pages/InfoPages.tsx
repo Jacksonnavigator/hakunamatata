@@ -2,12 +2,14 @@
 import { ExternalLink } from 'lucide-react';
 import { Seo } from '@/components/Seo';
 import { PageHero } from '@/components/PageHero';
-import { QueryState } from '@/components/QueryState';
+import { CardGridSkeleton, QueryState } from '@/components/QueryState';
 import { Prose } from '@/components/Prose';
 import { Accordion } from '@/components/Accordion';
-import { usePage } from '@/hooks/queries';
+import { CardGrid, ParkCard, TourCard } from '@/components/cards';
+import { ButtonLink } from '@/components/ui/Button';
+import { usePage, useParks, useTours } from '@/hooks/queries';
 import { useHashScroll } from '@/hooks/useHashScroll';
-import type { PageContent } from '@/lib/types';
+import type { Circuit, PageContent } from '@/lib/types';
 
 function Shell({ slug, children }: { slug: string; children: (c: PageContent) => React.ReactNode }) {
   const page = usePage(slug);
@@ -101,6 +103,89 @@ export function WhyUsPage() {
         <>
           <Features items={c.features} />
           <Sections sections={c.sections} />
+        </>
+      )}
+    </Shell>
+  );
+}
+
+/** Closing call to action for planning pages (no prices: it asks for a quote). */
+function QuoteCta() {
+  return (
+    <section aria-labelledby="quote-cta" className="rounded-3xl bg-acacia-900 p-8 text-sand-50 md:p-12">
+      <h2 id="quote-cta" className="text-3xl text-sand-50 md:text-4xl">
+        Plan your trip with us
+      </h2>
+      <p className="mt-3 max-w-2xl text-sand-200">Tell us your dates and interests and our team will send a tailored quote.</p>
+      <div className="mt-6">
+        <ButtonLink to="/plan-my-safari">Plan my trip</ButtonLink>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Pages from the client feedback pass: Our Guides, Our Safari Vehicles, Tailor-made, and the
+ * placeholder pages whose text arrives from the client (Our Story, Responsible Tourism, Camping
+ * Safaris, Cultural Experiences).
+ */
+export function ContentPage({ slug, cta = false }: { slug: string; cta?: boolean }) {
+  return (
+    <Shell slug={slug}>
+      {(c) => (
+        <>
+          <Features items={c.features} />
+          <Sections sections={c.sections} />
+          {cta && <QuoteCta />}
+        </>
+      )}
+    </Shell>
+  );
+}
+
+/** Northern and Southern Circuit hubs: intro, the circuit's parks, and tours that visit them. */
+export function CircuitPage({ slug, circuit }: { slug: string; circuit: Circuit }) {
+  const parks = useParks();
+  const tours = useTours({});
+  const inCircuit = parks.data?.data.filter((p) => p.circuit === circuit) ?? [];
+  const slugs = new Set(inCircuit.map((p) => p.slug));
+  const circuitTours = tours.data?.data.filter((t) => t.parks.some((p) => slugs.has(p.slug))) ?? [];
+  return (
+    <Shell slug={slug}>
+      {(c) => (
+        <>
+          <Sections sections={c.sections} />
+          <section aria-labelledby="circuit-parks">
+            <h2 id="circuit-parks" className="mb-8 text-3xl md:text-4xl">
+              Parks on this circuit
+            </h2>
+            {parks.data ? (
+              <CardGrid>
+                {inCircuit.map((p) => (
+                  <li key={p.slug}>
+                    <ParkCard park={p} />
+                  </li>
+                ))}
+              </CardGrid>
+            ) : (
+              <CardGridSkeleton count={3} />
+            )}
+          </section>
+          {circuitTours.length > 0 && (
+            <section aria-labelledby="circuit-tours">
+              <h2 id="circuit-tours" className="mb-8 text-3xl md:text-4xl">
+                Safaris on this circuit
+              </h2>
+              <CardGrid>
+                {circuitTours.map((t) => (
+                  <li key={t.slug}>
+                    <TourCard tour={t} />
+                  </li>
+                ))}
+              </CardGrid>
+            </section>
+          )}
+          <QuoteCta />
         </>
       )}
     </Shell>

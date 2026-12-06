@@ -29,6 +29,15 @@ export const livePatterns = [
   '/search',
   '/newsletter/unsubscribe',
   '/photo-credits',
+  '/northern-circuit',
+  '/southern-circuit',
+  '/our-guides',
+  '/our-safari-vehicles',
+  '/tailor-made',
+  '/our-story',
+  '/responsible-tourism',
+  '/camping-safaris',
+  '/cultural-experiences',
 ] as const;
 
 export function isLive(to: string): boolean {

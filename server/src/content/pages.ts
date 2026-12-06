@@ -3,6 +3,7 @@
 // database behind the admin. Brand facts come from the client brief; everything else is draft copy.
 import { whyUs } from './brand.ts';
 import { infoPages } from './infoPages.ts';
+import { navPages } from './navPages.ts';
 import { homeBlocks, type HomeBlocks } from './home.ts';
 
 // TODO: confirm with client — all copy below (see CONTENT_TODO.md).
@@ -62,6 +63,7 @@ export interface PageContent {
 
 export const pages: Record<string, PageContent> = {
   ...infoPages,
+  ...navPages,
   home: {
     slug: 'home',
     metaTitle: 'Hakuna Matata Tanzania | Safaris, Kilimanjaro & Zanzibar',
