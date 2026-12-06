@@ -17,17 +17,19 @@ export interface ShareCheckInputs {
   env: Record<string, string | undefined>;
   /** JWT_SECRET of the development setup (server/.env), to make sure sharing does not reuse it. */
   devJwtSecret?: string;
-  /** ADMIN_PASSWORD from server/.env: the password the admin account was seeded with. */
+  /** ADMIN_PASSWORD read directly from server/.env (the development password), whatever .env.share says. */
   seedAdminPassword?: string;
   /** The database file the checks read (printed, so a check of the wrong database is obvious). */
   databaseFile: string;
+  /** The development database file (DATABASE_URL in server/.env); the preview must not use it. */
+  devDatabaseFile?: string;
   /** Where the database file lives (for the disk-space check). */
   databaseDir: string;
   freeBytes: (dir: string) => number;
   database: {
     /** Migration names applied (finished, not rolled back) and the names in prisma/migrations. */
     migrations: () => Promise<{ applied: string[]; expected: string[] }>;
-    counts: () => Promise<{ tours: number; admins: number }>;
+    counts: () => Promise<{ tours: number; admins: number; enquiries: number; bookings: number; subscribers: number }>;
     /** True if any admin account still accepts the given password. */
     adminAcceptsPassword: (password: string) => Promise<boolean>;
   };
@@ -54,6 +56,9 @@ export async function runShareCheck(input: ShareCheckInputs): Promise<ShareCheck
   const { env } = input;
   const info = (msg: string) => lines.push(`  INFO  ${msg}`);
   info(`Database inspected: ${input.databaseFile}`);
+  if (input.devDatabaseFile && input.devDatabaseFile.toLowerCase() === input.databaseFile.toLowerCase()) {
+    fail('The preview would use the development database. Set DATABASE_URL=file:./share.db in server/.env.share and run: npm run share:db');
+  }
 
   // 1. Disk space on the drive holding the database.
   try {
@@ -71,9 +76,10 @@ export async function runShareCheck(input: ShareCheckInputs): Promise<ShareCheck
     const missing = expected.filter((m) => !applied.includes(m));
     if (missing.length) fail(`Database is not fully migrated (${missing.length} migration(s) not applied). Run: npx prisma migrate deploy`);
     else {
-      const { tours, admins } = await input.database.counts();
-      if (tours === 0) fail('Database has no tours: it has not been seeded. Run: npm run seed');
-      else if (admins === 0) fail('Database has no admin account. Set ADMIN_EMAIL and ADMIN_PASSWORD in server/.env and run: npm run seed');
+      const { tours, admins, enquiries, bookings, subscribers } = await input.database.counts();
+      info(`Demo data: ${enquiries} enquiries, ${bookings} bookings, ${subscribers} subscribers`);
+      if (tours === 0) fail('Database has no tours: it has not been created. Run: npm run share:db');
+      else if (admins === 0) fail('Database has no admin account. Set ADMIN_EMAIL and ADMIN_PASSWORD in server/.env.share and run: npm run share:db -- --reset');
       else {
         databaseOk = true;
         pass(`Database migrated (${applied.length} migrations) and seeded (${tours} tours, ${admins} admin account(s))`);
@@ -91,20 +97,19 @@ export async function runShareCheck(input: ShareCheckInputs): Promise<ShareCheck
   } else if (PLACEHOLDER.test(jwt) || new Set(jwt).size < 10) fail('JWT_SECRET looks like a placeholder. Put a new random value in server/.env.share.');
   else pass('JWT_SECRET is set, long enough and not the development value');
 
-  // 4. The admin password must have been changed since seeding.
+  // 4. The admin password must not be the development password (server/.env, read directly).
   if (databaseOk) {
     if (!input.seedAdminPassword) {
-      warn('ADMIN_PASSWORD is not in server/.env, so the seeded password cannot be compared. Make sure you changed it in the admin.');
+      warn('ADMIN_PASSWORD is not in server/.env, so the development password cannot be compared.');
     } else if (await input.database.adminAcceptsPassword(input.seedAdminPassword)) {
-      info(`Stored admin password matches ADMIN_PASSWORD from server/.env: yes (database: ${input.databaseFile})`);
+      info(`Stored admin password matches the development ADMIN_PASSWORD from server/.env: yes (database: ${input.databaseFile})`);
       fail(
-        'The admin account still has the seeded development password (ADMIN_PASSWORD in server/.env). Change it first: ' +
-          'npm run dev, open http://localhost:5173/admin/password (admin menu: "Change password"), sign in and save a new password of 12+ characters. ' +
-          'Do not run npm run seed afterwards: seeding resets the admin password to ADMIN_PASSWORD.',
+        'The admin account accepts the development password (ADMIN_PASSWORD in server/.env). Put a different ADMIN_PASSWORD in server/.env.share ' +
+          'and recreate the sharing database: npm run share:db -- --reset',
       );
     } else {
-      info(`Stored admin password matches ADMIN_PASSWORD from server/.env: no (database: ${input.databaseFile})`);
-      pass('Admin password has been changed from the seeded one');
+      info(`Stored admin password matches the development ADMIN_PASSWORD from server/.env: no (database: ${input.databaseFile})`);
+      pass('Admin password is not the development password');
     }
   }
 

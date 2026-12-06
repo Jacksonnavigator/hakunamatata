@@ -148,6 +148,8 @@ export async function startStack(name) {
       name,
       env: {
         DATABASE_URL: db.url,
+        // Production's 300 API requests per 15 minutes is too low for a full crawl from one IP.
+        API_RATE_LIMIT: process.env.API_RATE_LIMIT || '10000',
         NODE_ENV: 'production',
         PREVIEW_MODE: 'true',
         CLIENT_DIST_DIR: join(root, 'client', 'dist'),

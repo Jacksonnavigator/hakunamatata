@@ -1,10 +1,86 @@
 // Minimal Chrome DevTools Protocol client (Node's built-in WebSocket, no npm dependencies).
-import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ---------- temporary Chrome profiles ----------
+// Every launch gets a fresh profile directory named hmt-cdp-* (only these scripts use that prefix).
+// It is deleted on close() and also when the process ends any other way: normal exit, an uncaught
+// error, a failed check, Ctrl+C or SIGTERM. Leftovers from runs that were killed outright are swept
+// at the next launch.
+const PROFILE_PREFIX = 'hmt-cdp-';
+const STALE_MS = 30 * 60 * 1000;
+const live = new Map(); // profile dir -> chrome process
+
+function killTree(proc) {
+  if (!proc || proc.exitCode !== null || proc.signalCode !== null) return;
+  if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(proc.pid), '/T', '/F'], { stdio: 'ignore' });
+  else proc.kill('SIGKILL');
+}
+
+const pause = new Int32Array(new SharedArrayBuffer(4));
+/** Synchronous (usable in an exit handler): Chrome's child processes can hold files for a moment after taskkill. */
+function removeProfile(dir) {
+  for (let i = 0; i < 25 && existsSync(dir); i++) {
+    try {
+      rmSync(dir, { recursive: true, force: true });
+    } catch {
+      /* still locked */
+    }
+    if (existsSync(dir)) Atomics.wait(pause, 0, 0, 200);
+  }
+}
+
+function cleanupAll() {
+  for (const [dir, proc] of live) {
+    killTree(proc);
+    removeProfile(dir);
+  }
+  live.clear();
+}
+
+let handlersInstalled = false;
+function installExitHandlers() {
+  if (handlersInstalled) return;
+  handlersInstalled = true;
+  process.on('exit', cleanupAll); // also runs after an uncaught exception or process.exit()
+  for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
+    process.on(sig, () => {
+      cleanupAll();
+      process.exit(sig === 'SIGINT' ? 130 : 143);
+    });
+  }
+}
+
+/** Removes hmt-cdp-* profile directories older than 30 minutes (left by crashed or killed runs). */
+export function sweepStaleProfiles(roots = [tmpdir(), 'E:/temp', 'E:/temp/tmp']) {
+  const removed = [];
+  for (const root of new Set(roots)) {
+    if (!existsSync(root)) continue;
+    let entries = [];
+    try {
+      entries = readdirSync(root, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const d of entries) {
+      if (!d.isDirectory() || !d.name.startsWith(PROFILE_PREFIX)) continue;
+      const dir = join(root, d.name);
+      if (live.has(dir)) continue;
+      try {
+        if (Date.now() - statSync(dir).mtimeMs < STALE_MS) continue; // may belong to a run in progress
+      } catch {
+        continue;
+      }
+      removeProfile(dir);
+      if (!existsSync(dir)) removed.push(dir);
+    }
+  }
+  return removed;
+}
 
 export function findChrome() {
   const path =
@@ -25,12 +101,15 @@ export function findChrome() {
  * Console errors/warnings, exceptions, failed requests and HTTP >= 400 are collected in `problems`.
  */
 export async function launchPage() {
-  const profile = mkdtempSync(join(tmpdir(), 'hmt-cdp-'));
+  installExitHandlers();
+  sweepStaleProfiles();
+  const profile = mkdtempSync(join(tmpdir(), PROFILE_PREFIX));
   const port = 9300 + Math.floor(Math.random() * 500);
   const proc = spawn(findChrome(), [
     '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
     '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--hide-scrollbars', 'about:blank',
   ], { stdio: 'ignore' });
+  live.set(profile, proc);
 
   let target;
   for (let i = 0; i < 50 && !target; i++) {
@@ -40,7 +119,12 @@ export async function launchPage() {
       target = list.find((t) => t.type === 'page');
     } catch { /* not up yet */ }
   }
-  if (!target) throw new Error('Could not connect to Chrome');
+  if (!target) {
+    killTree(proc);
+    removeProfile(profile);
+    live.delete(profile);
+    throw new Error('Could not connect to Chrome');
+  }
 
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
@@ -131,9 +215,10 @@ export async function launchPage() {
 
   session.close = async () => {
     ws.close();
-    proc.kill();
-    await sleep(500);
-    try { rmSync(profile, { recursive: true, force: true }); } catch { /* Chrome may still hold files */ }
+    killTree(proc);
+    await sleep(300);
+    removeProfile(profile);
+    live.delete(profile);
   };
 
   return session;

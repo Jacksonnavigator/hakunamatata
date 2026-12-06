@@ -1,3 +1,4 @@
+// npm run share:db     -> create the sharing database server/prisma/share.db (--reset to recreate it)
 // npm run share:check  -> safety checks only (read-only)
 // npm run share        -> checks, then build with SITE_URL = the ngrok URL, then serve the whole site
 //                         (prerendered client + API) on one port. Does not start ngrok.
@@ -5,12 +6,14 @@
 //
 // Settings, highest priority first: the shell environment, server/.env.share, server/.env.
 // The preview-safety settings below are always forced, whatever those files say.
-import { spawn } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, statfsSync } from 'node:fs';
+import { execFileSync, spawn } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync, rmSync, statfsSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseEnv } from 'node:util';
 import { runShareCheck, type Tunnel } from './check.ts';
+import { SHARE_DB_URL, shareDbRefusals } from './shareDb.ts';
 
 const serverDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const rootDir = resolve(serverDir, '..');
@@ -33,6 +36,8 @@ function shareEnvironment() {
   const share = readEnvFile(join(serverDir, '.env.share'));
   const fromShell = Object.fromEntries(Object.entries(process.env).filter(([, v]) => v !== undefined)) as Record<string, string>;
   const env: Record<string, string | undefined> = { ...dev, ...share, ...fromShell };
+  // The preview runs on its own database (npm run share:db), never on the development one from server/.env.
+  env.DATABASE_URL = fromShell.DATABASE_URL || share.DATABASE_URL || SHARE_DB_URL;
   const overridden = Object.entries(FORCED)
     .filter(([k, v]) => env[k] !== undefined && env[k] !== '' && env[k] !== v)
     .map(([k]) => k);
@@ -72,6 +77,7 @@ async function check() {
       devJwtSecret: dev.JWT_SECRET,
       seedAdminPassword: dev.ADMIN_PASSWORD,
       databaseFile: databaseFile(env.DATABASE_URL) ?? `(not a file: DATABASE_URL is not a file: URL)`,
+      devDatabaseFile: databaseFile(dev.DATABASE_URL),
       databaseDir: dirname(databaseFile(env.DATABASE_URL) ?? join(serverDir, 'x')),
       freeBytes: (dir) => {
         const s = statfsSync(dir);
@@ -88,7 +94,13 @@ async function check() {
             .map((d) => d.name);
           return { applied: rows.map((r) => r.migration_name), expected };
         },
-        counts: async () => ({ tours: await prisma.tour.count(), admins: await prisma.adminUser.count() }),
+        counts: async () => ({
+          tours: await prisma.tour.count(),
+          admins: await prisma.adminUser.count(),
+          enquiries: await prisma.enquiry.count(),
+          bookings: await prisma.booking.count(),
+          subscribers: await prisma.subscriber.count(),
+        }),
         adminAcceptsPassword: async (password) => {
           for (const a of await prisma.adminUser.findMany({ select: { passwordHash: true } })) {
             if (await bcrypt.compare(password, a.passwordHash)) return true;
@@ -146,13 +158,43 @@ async function share() {
   process.exitCode = code;
 }
 
+/** npm run share:db [-- --reset]: fresh share.db, migrated and seeded with demo content only. */
+function createShareDb(reset: boolean) {
+  const dev = readEnvFile(join(serverDir, '.env'));
+  const share = readEnvFile(join(serverDir, '.env.share'));
+  const file = databaseFile(SHARE_DB_URL)!;
+  const refusals = shareDbRefusals({ shareEnv: share, devEnv: dev, exists: existsSync(file), reset });
+  if (refusals.length) {
+    for (const r of refusals) console.error(`[share:db] REFUSED  ${r}`);
+    process.exitCode = 1;
+    return;
+  }
+  for (const f of [file, `${file}-journal`]) rmSync(f, { force: true });
+  // Only the sharing database and the admin account from .env.share: nothing from server/.env reaches the seed
+  // except what it needs to run (the seed creates no enquiries, bookings or subscribers).
+  const env = { ...process.env, DATABASE_URL: SHARE_DB_URL, ADMIN_EMAIL: share.ADMIN_EMAIL, ADMIN_PASSWORD: share.ADMIN_PASSWORD };
+  const prismaCli = createRequire(join(serverDir, 'package.json')).resolve('prisma/build/index.js');
+  try {
+    execFileSync(process.execPath, [prismaCli, 'migrate', 'deploy'], { cwd: serverDir, env, stdio: 'pipe' });
+    execFileSync(process.execPath, ['prisma/seed.ts'], { cwd: serverDir, env, stdio: 'pipe' });
+  } catch (e) {
+    rmSync(file, { force: true });
+    console.error(`[share:db] Failed: ${String((e as { stderr?: Buffer }).stderr ?? (e as Error).message).split('\n').slice(0, 5).join(' ')}`);
+    process.exitCode = 1;
+    return;
+  }
+  console.log(`[share:db] Created ${file}` + (reset ? ' (replaced the previous one)' : ''));
+}
+
 const mode = process.argv[2];
-if (mode === 'check') {
+if (mode === 'db') {
+  createShareDb(process.argv.includes('--reset'));
+} else if (mode === 'check') {
   const r = await check();
   if (!r.ok) process.exitCode = 1;
 } else if (mode === 'start') {
   await share();
 } else {
-  console.error('Usage: node server/src/share/cli.ts check|start');
+  console.error('Usage: node server/src/share/cli.ts db [--reset]|check|start');
   process.exitCode = 1;
 }

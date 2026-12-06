@@ -28,6 +28,7 @@
     "images:placeholders": "node scripts/placeholder-images.mjs",
     "images:photos": "node scripts/process-photos.mjs",
     "photos:audit": "node scripts/photos-audit.mjs",
+    "share:db": "node server/src/share/cli.ts db",
     "share:check": "node server/src/share/cli.ts check",
     "share": "node server/src/share/cli.ts start"
   },

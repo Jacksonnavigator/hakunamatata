@@ -9,7 +9,11 @@
 //    /rate-guide redirects to /plan-my-safari and nothing links to it
 //  - 0 hydration warnings (run against the prerendered build: scripts/serve-dist.mjs); unique title and
 //    description on every indexable page
-// Usage: node scripts/check-pages.mjs [baseUrl] [--screenshots=dir]
+// Usage: node scripts/check-pages.mjs [baseUrl] [--screenshots=dir] [--delay-chunks=ms [--delay-only=regex]]
+// --delay-chunks holds JS chunks (every one except the entry script, or only those whose path matches
+// --delay-only) for ms milliseconds, so lazy chunks arrive after hydration has started. Regression run
+// for React #421 (a data refresh reaching a lazy boundary that has not hydrated yet):
+//   --delay-chunks=2500 --delay-only=NewsletterSignup
 // Requires Chrome or Edge installed (set CHROME_PATH to override) and the dev or preview server running.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -18,6 +22,8 @@ import { launchPage, sleep } from './lib/cdp.mjs';
 const args = process.argv.slice(2);
 const base = (args.find((a) => !a.startsWith('--')) ?? 'http://localhost:5173').replace(/\/$/, '');
 const shotDir = args.find((a) => a.startsWith('--screenshots='))?.split('=')[1];
+const chunkDelay = Number(args.find((a) => a.startsWith('--delay-chunks='))?.split('=')[1] ?? 0);
+const delayOnly = args.find((a) => a.startsWith('--delay-only='))?.slice('--delay-only='.length);
 const WIDTHS = [375, 768, 1440];
 const MUST_404 = [
   '/this-page-does-not-exist',
@@ -48,6 +54,44 @@ const EXTRA_START = [
 const SCREENSHOT_PATHS = ['/', '/safaris', '/safaris/serengeti-6-day-safari', '/parks/serengeti', '/kilimanjaro/routes/lemosho', '/zanzibar', '/rate-guide', '/plan-my-safari', '/book'];
 
 const page = await launchPage();
+
+let delayedLoads = 0;
+if (chunkDelay > 0) {
+  const html = await fetch(`${base}/`).then((r) => r.text());
+  const entry = html.match(/<script[^>]*type="module"[^>]*src="([^"]+)"/)?.[1];
+  if (!entry) throw new Error('--delay-chunks: entry script not found in the page HTML');
+  await page.send('Fetch.enable', { patterns: [{ urlPattern: '*/assets/*.js', requestStage: 'Request' }] });
+  page.on(({ method, params }) => {
+    if (method !== 'Fetch.requestPaused') return;
+    const { requestId, request } = params;
+    const path = new URL(request.url).pathname;
+    if (path === entry || (delayOnly && !new RegExp(delayOnly).test(path))) {
+      page.send('Fetch.continueRequest', { requestId }).catch(() => {});
+      return;
+    }
+    // Served by the checker after the delay with Cache-Control: no-store, so the browser requests the
+    // delayed chunk again on every page load while everything else stays cached (keeps the crawl fast).
+    delayedLoads++;
+    setTimeout(async () => {
+      try {
+        const res = await fetch(request.url);
+        const body = Buffer.from(await res.arrayBuffer()).toString('base64');
+        await page.send('Fetch.fulfillRequest', {
+          requestId,
+          responseCode: res.status,
+          responseHeaders: [
+            { name: 'Content-Type', value: res.headers.get('content-type') ?? 'text/javascript' },
+            { name: 'Cache-Control', value: 'no-store' },
+          ],
+          body,
+        });
+      } catch {
+        page.send('Fetch.continueRequest', { requestId }).catch(() => {});
+      }
+    }, chunkDelay);
+  });
+  console.log(`Delaying ${delayOnly ? `JS chunks matching /${delayOnly}/` : `every JS chunk except ${entry}`} by ${chunkDelay} ms`);
+}
 
 // ---------- price scan setup ----------
 /** Currency symbols with amounts, USD, and "from <amount>" prices. */
@@ -170,7 +214,7 @@ const hydrationWarnings = [];
 const seenMeta = new Map();
 // React's hydration mismatch messages (development: "did not match" / "Hydration failed"; production:
 // errors #418, #423, #425), plus the [hydration] report from onRecoverableError in main.tsx.
-const HYDRATION = /hydrat|did not match|Minified React error #(418|423|425)|\[hydration\]/i;
+const HYDRATION = /hydrat|did not match|Minified React error #(418|421|423|425)|\[hydration\]/i;
 for (const [path, r] of results) {
   if (r.notFound) failures.push(`BROKEN LINK ${path} (linked from ${linkSources.get(path)})`);
   for (const p of r.problems) failures.push(`${path}: ${p}`);
@@ -258,6 +302,7 @@ console.log(
     : 'Price scan skipped: SHOW_PRICES is on',
 );
 const hydrated = [...results.values()].filter((r) => r.hydrated).length;
+if (chunkDelay > 0) console.log(`Delayed chunk loads: ${delayedLoads} (${chunkDelay} ms each)`);
 console.log(`Hydrated from prerendered HTML: ${hydrated} of ${results.size} pages; hydration warnings: ${hydrationWarnings.length}`);
 for (const h of hydrationWarnings) console.log(`  HYDRATION ${h}`);
 console.log(`Internal links found: ${linkSources.size} unique paths, ${hashLinks.length} hash links`);
