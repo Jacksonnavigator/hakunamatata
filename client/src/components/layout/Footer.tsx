@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Camera, ChevronDown, Mail, Phone, PlayCircle, Siren } from 'lucide-react';
 import { DAY_TRIPS_PATH, liveFooterNav, livePolicyNav, withPriceLinks } from '@/config/navigation';
@@ -7,10 +7,12 @@ import { Logo } from '@/components/ui/Logo';
 import { useSiteInfo } from '@/hooks/queries';
 import { CompanyDetails } from '@/components/CompanyDetails';
 import { useMounted } from '@/hooks/useMounted';
+import { lazyTracked } from '@/lib/revalidateAfterHydration';
 import { useMainNav } from './useMainNav';
 
-// Lazy: keeps zod and the form schemas out of the bundle every page loads.
-const NewsletterSignup = lazy(() => import('@/components/NewsletterSignup').then((m) => ({ default: m.NewsletterSignup })));
+// Lazy: keeps zod and the form schemas out of the bundle every page loads. Tracked, so the
+// background data refresh waits until this boundary has hydrated (lib/revalidateAfterHydration.ts).
+const NewsletterSignup = lazyTracked(() => import('@/components/NewsletterSignup').then((m) => ({ default: m.NewsletterSignup })));
 
 const TBC = ({ children }: { children: string }) => <span className="italic text-sand-300">{children}</span>;
 
