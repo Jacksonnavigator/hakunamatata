@@ -8,7 +8,7 @@ import { ContactFields } from '@/components/form/ContactFields';
 import { Field, FormAlert, Honeypot, describedBy, inputClass } from '@/components/form/Field';
 import { ESTIMATE_LABEL } from '@/components/EstimatePanel';
 import { Button } from '@/components/ui/Button';
-import { usePage, useTours } from '@/hooks/queries';
+import { usePage, useShowPrices, useTours } from '@/hooks/queries';
 import { ApiError, apiPost, submitErrorMessage } from '@/lib/api';
 import { formatDays, formatUsd } from '@/lib/format';
 import { zodResolver } from '@/lib/zodResolver';
@@ -38,6 +38,8 @@ function BookingForm() {
   const tours = useTours();
   const [submitError, setSubmitError] = useState<string | null>(null);
   const preselected = params.get('tour') ?? '';
+  // Prices hidden (SHOW_PRICES off): the form is a quote request with no totals or deposit.
+  const showPrices = useShowPrices();
 
   const {
     register,
@@ -55,7 +57,7 @@ function BookingForm() {
   const tour = tours.data?.data.find((t) => t.slug === watched.tourSlug);
   const adults = Number(watched.adults);
   const children = Number(watched.children);
-  const totals = tour && Number.isInteger(adults) && adults >= 1 && Number.isInteger(children) && children >= 0
+  const totals = showPrices && tour?.fromPriceUsd !== undefined && Number.isInteger(adults) && adults >= 1 && Number.isInteger(children) && children >= 0
     ? bookingTotals(tour.fromPriceUsd, adults, children)
     : null;
 
@@ -79,7 +81,7 @@ function BookingForm() {
 
   return (
     <div className="container-page grid gap-10 py-10 md:py-16 lg:grid-cols-[1fr_20rem]">
-      <form noValidate onSubmit={handleSubmit(onValid)} className="min-w-0 space-y-10" aria-label="Booking request">
+      <form noValidate onSubmit={handleSubmit(onValid)} className="min-w-0 space-y-10" aria-label={showPrices ? 'Booking request' : 'Quote request'}>
         <fieldset className="space-y-5">
           <legend className="font-serif text-2xl text-acacia-900">1. Your trip</legend>
           <Field id="tourSlug" label="Trip" error={err('tourSlug')}>
@@ -95,7 +97,7 @@ function BookingForm() {
               <option value="">{tours.data ? 'Choose a trip' : 'Loading trips…'}</option>
               {tours.data?.data.map((t) => (
                 <option key={t.slug} value={t.slug}>
-                  {t.title} ({formatDays(t.durationDays)}, from {formatUsd(t.fromPriceUsd)})
+                  {t.title} ({formatDays(t.durationDays)}{showPrices && t.fromPriceUsd !== undefined ? `, from ${formatUsd(t.fromPriceUsd)}` : ''})
                 </option>
               ))}
             </select>
@@ -124,16 +126,36 @@ function BookingForm() {
         <FormAlert message={submitError} />
         <div className="border-t border-sand-200 pt-6">
           <Button type="submit" size="lg" disabled={isSubmitting}>
-            {isSubmitting ? 'Sending…' : 'Request booking'}
+            {isSubmitting ? 'Sending…' : showPrices ? 'Request booking' : 'Request a quote'}
           </Button>
-          <p className="mt-3 text-sm text-ink-500">No payment now. We confirm availability before asking for a deposit.</p>
+          <p className="mt-3 text-sm text-ink-500">
+            {showPrices
+              ? 'No payment now. We confirm availability before asking for a deposit.'
+              : 'No payment now. Our team checks availability and replies with a tailored quote.'}
+          </p>
         </div>
       </form>
 
       <aside className="lg:sticky lg:top-28 lg:self-start" aria-live="polite">
         <div className="rounded-2xl border border-sand-200 bg-white p-6">
           <h2 className="text-xl">Summary</h2>
-          {tour && totals ? (
+          {!showPrices ? (
+            tour ? (
+              <dl className="mt-4 space-y-3 text-sm">
+                <div>
+                  <dt className="text-ink-500">Trip</dt>
+                  <dd className="font-medium text-acacia-900">{tour.title}</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-ink-500">Duration</dt>
+                  <dd className="font-medium text-acacia-900">{formatDays(tour.durationDays)}</dd>
+                </div>
+                <p className="border-t border-sand-200 pt-3 text-ink-500">Our team will reply with a tailored quote.</p>
+              </dl>
+            ) : (
+              <p className="mt-3 text-sm text-ink-500">Choose a trip and travellers, and our team will reply with a tailored quote.</p>
+            )
+          ) : tour && totals ? (
             <dl className="mt-4 space-y-3 text-sm">
               <div>
                 <dt className="text-ink-500">Trip</dt>

@@ -41,11 +41,15 @@ function TourView({ tour }: { tour: TourDetail }) {
   const reviews = useTestimonials(12).data?.data ?? [];
   const forTour = reviews.filter((r) => r.tripName === tour.title);
   const shownReviews = (forTour.length > 0 ? forTour : reviews).slice(0, 3);
-  const present = new Set<string>(['overview', 'inclusions', 'price']);
+  // Prices hidden (SHOW_PRICES off): the API sends no price, so there is no Price section or amount.
+  const price = tour.fromPriceUsd;
+  const present = new Set<string>(['overview', 'inclusions']);
+  if (price !== undefined) present.add('price');
   if (tour.itinerary.length > 0) present.add('itinerary');
   if (tour.faqs.length > 0) present.add('faqs');
   if (shownReviews.length > 0) present.add('reviews');
   const bookHref = `/book?tour=${encodeURIComponent(tour.slug)}`;
+  const bookLabel = price !== undefined ? 'Request to book' : 'Request a quote';
   const priceLabel = tour.priceConfirmed ? 'Starts from' : 'Indicative price from';
 
   return (
@@ -56,9 +60,11 @@ function TourView({ tour }: { tour: TourDetail }) {
           <span className="inline-flex items-center gap-2">
             <Clock aria-hidden="true" size={18} className="text-sunset-300" /> {formatDays(tour.durationDays)}
           </span>
-          <span className="inline-flex items-center gap-2">
-            {tour.priceConfirmed ? 'From' : 'Indicative from'} {formatUsd(tour.fromPriceUsd)} per person
-          </span>
+          {price !== undefined && (
+            <span className="inline-flex items-center gap-2">
+              {tour.priceConfirmed ? 'From' : 'Indicative from'} {formatUsd(price)} per person
+            </span>
+          )}
         </p>
       </PageHero>
 
@@ -147,12 +153,13 @@ function TourView({ tour }: { tour: TourDetail }) {
             </div>
           </section>
 
+          {price !== undefined && (
           <section aria-labelledby="price">
             <h2 id="price" className="text-3xl md:text-4xl">Price</h2>
             <div className="mt-6 rounded-2xl bg-sand-100 p-6 md:p-8">
               <p className="text-sm text-ink-700">{priceLabel}</p>
               <p className="font-serif text-4xl text-acacia-900">
-                {formatUsd(tour.fromPriceUsd)} <span className="font-sans text-base text-ink-700">per person</span>
+                {formatUsd(price)} <span className="font-sans text-base text-ink-700">per person</span>
               </p>
               <p className="mt-3 max-w-2xl text-ink-700">
                 {site.pricingNote} Your final price depends on dates, group size and accommodation; park fees are itemised in your quote.
@@ -165,6 +172,7 @@ function TourView({ tour }: { tour: TourDetail }) {
               </div>
             </div>
           </section>
+          )}
 
           {tour.faqs.length > 0 && (
             <section aria-labelledby="faqs">
@@ -186,22 +194,44 @@ function TourView({ tour }: { tour: TourDetail }) {
         </div>
 
         <aside className="hidden lg:sticky lg:top-40 lg:block lg:self-start" aria-label="Booking summary">
-          <BookingCard tour={tour} priceLabel={priceLabel} bookHref={bookHref} whatsapp={whatsapp} />
+          <BookingCard tour={tour} priceLabel={priceLabel} bookHref={bookHref} bookLabel={bookLabel} whatsapp={whatsapp} />
         </aside>
       </div>
 
       <RelatedTours tour={tour} />
-      <MobileBookingBar tour={tour} priceLabel={priceLabel} bookHref={bookHref} />
+      <MobileBookingBar tour={tour} priceLabel={priceLabel} bookHref={bookHref} bookLabel={bookLabel} />
     </>
   );
 }
 
-function BookingCard({ tour, priceLabel, bookHref, whatsapp }: { tour: TourDetail; priceLabel: string; bookHref: string; whatsapp: string | null }) {
+function BookingCard({
+  tour,
+  priceLabel,
+  bookHref,
+  bookLabel,
+  whatsapp,
+}: {
+  tour: TourDetail;
+  priceLabel: string;
+  bookHref: string;
+  bookLabel: string;
+  whatsapp: string | null;
+}) {
   return (
     <div className="rounded-3xl border border-sand-200 bg-white p-6 shadow-[0_24px_60px_-40px_rgb(31_26_20/0.5)]" data-booking-card>
-      <p className="text-sm text-ink-500">{priceLabel}</p>
-      <p className="font-serif text-4xl text-acacia-900">{formatUsd(tour.fromPriceUsd)}</p>
-      <p className="text-sm text-ink-500">per person, in US dollars (USD)</p>
+      {tour.fromPriceUsd !== undefined ? (
+        <>
+          <p className="text-sm text-ink-500">{priceLabel}</p>
+          <p className="font-serif text-4xl text-acacia-900">{formatUsd(tour.fromPriceUsd)}</p>
+          <p className="text-sm text-ink-500">per person, in US dollars (USD)</p>
+        </>
+      ) : (
+        <>
+          <p className="text-sm text-ink-500">Tailor-made</p>
+          <p className="font-serif text-2xl text-acacia-900">Request a quote</p>
+          <p className="text-sm text-ink-500">Our team replies with a tailored quote for your dates.</p>
+        </>
+      )}
       <dl className="mt-5 space-y-3 border-t border-sand-200 pt-5 text-sm">
         <Fact label="Duration" value={formatDays(tour.durationDays)} />
         <Fact label="Style" value={styleLabel[tour.style]} />
@@ -211,7 +241,7 @@ function BookingCard({ tour, priceLabel, bookHref, whatsapp }: { tour: TourDetai
       </dl>
       <div className="mt-6 grid gap-3">
         <ButtonLink to={bookHref} className="w-full">
-          Request to book
+          {bookLabel}
         </ButtonLink>
         <ButtonLink to="/plan-my-safari" variant="ghost" className="w-full">
           Plan a custom trip
@@ -249,7 +279,7 @@ function BookingCard({ tour, priceLabel, bookHref, whatsapp }: { tour: TourDetai
  * Mobile bottom bar with the price and the main action. It leaves room on the right for the floating
  * WhatsApp button and hides while any form is on screen, so it never covers form fields.
  */
-function MobileBookingBar({ tour, priceLabel, bookHref }: { tour: TourDetail; priceLabel: string; bookHref: string }) {
+function MobileBookingBar({ tour, priceLabel, bookHref, bookLabel }: { tour: TourDetail; priceLabel: string; bookHref: string; bookLabel: string }) {
   const [formVisible, setFormVisible] = useState(false);
   useEffect(() => {
     const visible = new Set<Element>();
@@ -279,13 +309,20 @@ function MobileBookingBar({ tour, priceLabel, bookHref }: { tour: TourDetail; pr
       }`}
     >
       <div className="flex h-[5.25rem] items-center justify-between gap-3">
-        <p className="leading-tight">
-          <span className="block text-xs text-ink-500">{priceLabel}</span>
-          <span className="font-serif text-2xl text-acacia-900">{formatUsd(tour.fromPriceUsd)}</span>
-          <span className="text-xs text-ink-500"> pp</span>
-        </p>
+        {tour.fromPriceUsd !== undefined ? (
+          <p className="leading-tight">
+            <span className="block text-xs text-ink-500">{priceLabel}</span>
+            <span className="font-serif text-2xl text-acacia-900">{formatUsd(tour.fromPriceUsd)}</span>
+            <span className="text-xs text-ink-500"> pp</span>
+          </p>
+        ) : (
+          <p className="leading-tight">
+            <span className="block text-xs text-ink-500">{formatDays(tour.durationDays)}</span>
+            <span className="font-serif text-lg text-acacia-900">Tailor-made</span>
+          </p>
+        )}
         <ButtonLink to={bookHref} tabIndex={formVisible ? -1 : undefined}>
-          Request to book
+          {bookLabel}
         </ButtonLink>
       </div>
     </div>

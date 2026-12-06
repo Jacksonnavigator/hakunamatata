@@ -4,6 +4,9 @@
 //  - one <h1>, a <title>, meta description and canonical on every page
 //  - no horizontal overflow at 375, 768 and 1440px
 //  - unknown or malformed slugs render the 404 page
+//  - while prices are hidden (SHOW_PRICES off): no currency symbol, USD or "from" price in any page's
+//    text, title, meta/Open Graph tags or JSON-LD, nor in any public API response the pages loaded;
+//    /rate-guide redirects to /plan-my-safari and nothing links to it
 // Usage: node scripts/check-pages.mjs [baseUrl] [--screenshots=dir]
 // Requires Chrome or Edge installed (set CHROME_PATH to override) and the dev or preview server running.
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -44,6 +47,23 @@ const SCREENSHOT_PATHS = ['/', '/safaris', '/safaris/serengeti-6-day-safari', '/
 
 const page = await launchPage();
 
+// ---------- price scan setup ----------
+/** Currency symbols with amounts, USD, and "from <amount>" prices. */
+const MONEY = /[$€£]\s?\d|\bUSD\b|US\$|\bUS dollars?\b|\b(?:starts? from|from)\s*(?:US)?\$?\s?\d[\d,]*\s*(?:per person|pp\b)/i;
+const PRICE_FIELDS = /"(fromPriceUsd|priceConfirmed|pricePerPersonDayUsd|totalEstimateUsd|depositUsd|depositPercent|estimate|estimateLowUsd|estimateHighUsd|bankTransfer|cardPayments)"/;
+const siteInfo = await fetch(`${base}/api/site`).then((r) => r.json()).catch(() => null);
+const pricesHidden = siteInfo?.data?.showPrices !== true;
+const apiUrls = new Set();
+page.on(({ method, params }) => {
+  if (method !== 'Network.responseReceived') return;
+  try {
+    const u = new URL(params.response.url);
+    if (u.origin === new URL(base).origin && u.pathname.startsWith('/api/') && !u.pathname.startsWith('/api/admin')) apiUrls.add(u.pathname + u.search);
+  } catch {
+    /* non-URL response (data:, blob:) */
+  }
+});
+
 async function inspect(path, width) {
   await page.load(base + path, { width });
   return page.evaluate(`(() => {
@@ -59,6 +79,13 @@ async function inspect(path, width) {
       links: [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')),
       ids: [...document.querySelectorAll('[id]')].map((e) => e.id),
       duplicateIds: [...document.querySelectorAll('[id]')].map((e) => e.id).filter((id, i, all) => all.indexOf(id) !== i),
+      // Everything a visitor or a crawler reads: text, title, meta and Open Graph tags, JSON-LD.
+      priceText: [
+        document.body.innerText,
+        document.title,
+        ...[...document.querySelectorAll('meta[name="description"], meta[property^="og:"], meta[name^="twitter:"]')].map((m) => m.content),
+        ...[...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent),
+      ].join('\\n'),
     };
   })()`);
 }
@@ -134,6 +161,30 @@ for (const [path, r] of results) {
   for (const w of WIDTHS) if (r.overflow[w] > 0) failures.push(`${path}: horizontal overflow ${r.overflow[w]}px at ${w}px`);
   for (const id of new Set(r.duplicateIds)) failures.push(`${path}: duplicate id "${id}"`);
   for (const o of r.whatsappOverlaps) failures.push(`${path}: WhatsApp button covers ${o} at 375px`);
+  if (pricesHidden) {
+    const m = r.priceText.match(MONEY);
+    if (m) failures.push(`${path}: price shown while prices are hidden: "${r.priceText.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ')}"`);
+    if (r.links.some((h) => h.split(/[?#]/)[0] === '/rate-guide')) failures.push(`${path}: links to /rate-guide while prices are hidden`);
+  }
+}
+
+// ---------- prices hidden: API responses and the rate guide redirect ----------
+const priceScan = { pages: 0, apis: 0 };
+if (pricesHidden) {
+  priceScan.pages = results.size;
+  for (const u of [...apiUrls].sort()) {
+    const res = await fetch(base + u).catch(() => null);
+    if (!res || !res.ok) continue; // 404 states are covered by the crawl
+    const body = await res.text();
+    priceScan.apis++;
+    const field = body.match(PRICE_FIELDS);
+    if (field) failures.push(`API ${u}: price field ${field[1]} while prices are hidden`);
+    const m = body.match(MONEY);
+    if (m) failures.push(`API ${u}: price text "${body.slice(Math.max(0, m.index - 40), m.index + 40)}" while prices are hidden`);
+  }
+  await page.load(`${base}/rate-guide`);
+  const landed = await page.evaluate('location.pathname');
+  if (landed !== '/plan-my-safari') failures.push(`/rate-guide: expected a redirect to /plan-my-safari, landed on ${landed}`);
 }
 for (const h of hashLinks) {
   const target = results.get(h.path);
@@ -172,6 +223,11 @@ for (const p of results.keys()) {
 console.log(`Base: ${base}`);
 console.log(`Pages crawled: ${results.size} at ${WIDTHS.join('/')}px`);
 console.log(`By section: ${JSON.stringify(byPrefix)}`);
+console.log(
+  pricesHidden
+    ? `Price scan (SHOW_PRICES off): ${priceScan.pages} pages and ${priceScan.apis} public API responses scanned; /rate-guide redirect checked`  
+    : 'Price scan skipped: SHOW_PRICES is on',
+);
 console.log(`Internal links found: ${linkSources.size} unique paths, ${hashLinks.length} hash links`);
 console.log(`404 checks:\n${notFoundChecks.map((c) => `  ${c.path} -> ${c.notFound ? '404 page' : 'NOT 404'}${c.noindex ? ' (noindex)' : ''}`).join('\n')}`);
 if (failures.length) {

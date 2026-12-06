@@ -73,10 +73,12 @@ export const usePage = (slug: string) =>
     queryFn: ({ signal }) => apiGet<ItemResponse<PageContent>>(`/pages/${encodeURIComponent(slug)}`, undefined, signal),
   });
 
-export const useRates = () =>
+/** The rates endpoint only exists while prices are shown; pass enabled=false otherwise. */
+export const useRates = (enabled = true) =>
   useQuery({
     queryKey: ['rates'],
     queryFn: ({ signal }) => apiGet<RatesResponse>('/rates', undefined, signal),
+    enabled,
   });
 
 export const useBooking = (reference: string) =>
@@ -112,6 +114,9 @@ export const useSiteInfo = () =>
     queryFn: ({ signal }) => apiGet<ItemResponse<SiteInfo>>('/site', undefined, signal),
     staleTime: Infinity,
   });
+
+/** Prices show only when the server says so; false while loading so no price ever flashes. */
+export const useShowPrices = () => useSiteInfo().data?.data.showPrices === true;
 
 export const useSearch = (q: string) =>
   useQuery({

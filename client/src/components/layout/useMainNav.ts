@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { DAY_TRIPS_PATH, liveMainNav, type NavItem } from '@/config/navigation';
-import { useTours } from '@/hooks/queries';
+import { DAY_TRIPS_PATH, liveMainNav, withPriceLinks, type NavItem } from '@/config/navigation';
+import { useShowPrices, useTours } from '@/hooks/queries';
 
 /**
  * Main navigation with the Day Trips panel filled from published 1-day tours. While loading, Day
@@ -9,10 +9,12 @@ import { useTours } from '@/hooks/queries';
 export function useMainNav(): { items: NavItem[]; hasDayTrips: boolean } {
   const dayTours = useTours({ maxDays: 1 });
   const list = dayTours.data?.data;
+  const showPrices = useShowPrices();
   return useMemo(() => {
     const hasDayTrips = list === undefined || list.length > 0;
     const items = liveMainNav
       .filter((item) => item.dynamic !== 'day-trips' || hasDayTrips)
+      .map((item) => (item.mega ? { ...item, mega: { ...item.mega, links: withPriceLinks(item.mega.links, showPrices) } } : item))
       .map((item) => {
         if (item.dynamic !== 'day-trips' || !list) return item;
         return {
@@ -32,5 +34,5 @@ export function useMainNav(): { items: NavItem[]; hasDayTrips: boolean } {
         };
       });
     return { items, hasDayTrips };
-  }, [list]);
+  }, [list, showPrices]);
 }

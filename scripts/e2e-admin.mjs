@@ -1,7 +1,8 @@
 // End-to-end check of the Phase 4 admin through the real UI in headless Chrome (no npm dependencies):
 //  1. /admin redirects to the login screen; sign in
 //  2. Create a published tour and see it on the public site
-//  3. Edit its price and see the new price on the public site
+//  3. Edit its price and summary: with SHOW_PRICES on the public site shows the new price; with prices
+//     hidden (the default) the admin keeps the price and the public page shows the new summary but no price
 //  4. Unpublish it and see it disappear from the public site
 //  5. Try to delete a tour that has a booking: the UI blocks it and offers "Unpublish instead";
 //     the API also refuses (409)
@@ -34,6 +35,7 @@ function credentials() {
 }
 
 const { email, password } = credentials();
+const showPrices = (await fetch(`${base}/api/site`).then((r) => r.json())).data.showPrices === true;
 const run = Date.now().toString(36);
 const slug = `e2e-admin-tour-${run}`;
 const title = `E2E Admin Tour ${run}`;
@@ -142,11 +144,12 @@ await step('2. Create a tour and see it on the public site', async () => {
   const notice = await page.evaluate(`document.querySelector('[role=status]')?.textContent`);
   const pub = await publicTour();
   assert(pub.h1 === title, `public h1 is "${pub.h1}"`);
-  assert(pub.text.includes('1,234'), 'price 1,234 not shown');
+  if (showPrices) assert(pub.text.includes('1,234'), 'price 1,234 not shown');
+  else assert(!pub.text.includes('1,234') && !/\$\s?\d|USD/.test(pub.text), 'price shown on the public page while prices are hidden');
   await open('/safaris');
   const listed = (await bodyText()).includes(title);
   assert(listed, 'not listed on /safaris');
-  return `admin notice "${notice}"; /safaris/${slug} h1="${pub.h1}", shows US$1,234; listed on /safaris`;
+  return `admin notice "${notice}"; /safaris/${slug} h1="${pub.h1}", ${showPrices ? 'shows US$1,234' : 'no price shown (prices hidden)'}; listed on /safaris`;
 });
 
 let tourId;
@@ -156,11 +159,16 @@ await step('3. Edit the price and see the change on the public site', async () =
   tourId = await page.evaluate(`__row(${JSON.stringify(slug)}).querySelector('a[href^="/admin/tours/"]').getAttribute('href').split('/').pop()`);
   await page.evaluate(`__row(${JSON.stringify(slug)}).querySelector('a[href^="/admin/tours/"]').click(); true`);
   await waitFor(`document.querySelector('#f-fromPriceUsd')?.value === '1234'`, 'edit form loaded');
-  await page.evaluate(`__set('#f-fromPriceUsd', '2345'); __button('Save tour')`);
+  await page.evaluate(`__set('#f-fromPriceUsd', '2345'); __set('#f-summary', 'Edited end-to-end summary for the admin test.'); __button('Save tour')`);
   await waitFor(`location.pathname === '/admin/tours' && __row(${JSON.stringify(slug)})?.textContent.includes('2,345')`, 'updated row', 15000);
   const pub = await publicTour();
-  assert(pub.text.includes('2,345') && !pub.text.includes('1,234'), 'public page does not show the new price');
-  return `admin list shows US$2,345; public page shows US$2,345 (old 1,234 gone)`;
+  assert(pub.text.includes('Edited end-to-end summary'), 'public page does not show the edited summary');
+  if (showPrices) {
+    assert(pub.text.includes('2,345') && !pub.text.includes('1,234'), 'public page does not show the new price');
+    return `admin list shows US$2,345; public page shows US$2,345 (old 1,234 gone)`;
+  }
+  assert(!pub.text.includes('2,345') && !pub.text.includes('1,234'), 'price shown on the public page while prices are hidden');
+  return `admin list shows US$2,345; public page shows the edited summary and no price (prices hidden)`;
 });
 
 await step('4. Unpublish it and see it disappear from the public site', async () => {

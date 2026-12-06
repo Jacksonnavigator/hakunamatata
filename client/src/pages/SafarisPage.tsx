@@ -7,7 +7,7 @@ import { QueryState, CardGridSkeleton, ErrorMessage } from '@/components/QuerySt
 import { CardGrid, TourCard } from '@/components/cards';
 import { Button } from '@/components/ui/Button';
 import { site } from '@/config/site';
-import { useParks, usePage, useTours } from '@/hooks/queries';
+import { useParks, usePage, useShowPrices, useTours } from '@/hooks/queries';
 import {
   activeFilterCount,
   budgetOptions,
@@ -38,7 +38,10 @@ export default function SafarisPage() {
 
 function TourFinder() {
   const [params, setParams] = useSearchParams();
-  const filters = readFilters(params);
+  // Prices hidden (SHOW_PRICES off): no budget filter, and a budget in the URL is ignored.
+  const showPrices = useShowPrices();
+  const { budget, ...rest } = readFilters(params);
+  const filters: ReturnType<typeof readFilters> = showPrices ? { ...rest, budget } : rest;
   const tours = useTours(toApiQuery(filters));
   const parks = useParks();
   const resultsId = useId();
@@ -74,11 +77,11 @@ function TourFinder() {
             </button>
             <span className="text-sm text-ink-700">{countLabel}</span>
           </div>
-          <div id="filter-fields" className={`${filtersOpen ? 'grid' : 'hidden'} gap-3 pt-3 sm:grid-cols-2 lg:grid lg:grid-cols-[repeat(5,minmax(0,1fr))_auto] lg:items-end lg:pt-0`}>
+          <div id="filter-fields" className={`${filtersOpen ? 'grid' : 'hidden'} gap-3 pt-3 sm:grid-cols-2 lg:grid ${showPrices ? 'lg:grid-cols-[repeat(5,minmax(0,1fr))_auto]' : 'lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]'} lg:items-end lg:pt-0`}>
             <FilterSelect name="category" label="Trip type" value={filters.category} options={categoryOptions} onChange={set} />
             <FilterSelect name="duration" label="Duration" value={filters.duration} options={[...durationOptions]} onChange={set} />
             <FilterSelect name="park" label="Park" value={filters.park} options={parkOptions} onChange={set} />
-            <FilterSelect name="budget" label="Budget (per person)" value={filters.budget} options={[...budgetOptions]} onChange={set} />
+            {showPrices && <FilterSelect name="budget" label="Budget (per person)" value={filters.budget} options={[...budgetOptions]} onChange={set} />}
             <FilterSelect name="style" label="Style" value={filters.style} options={styleOptions} onChange={set} />
             <Button variant="ghost" onClick={clear} disabled={active === 0} className="h-11">
               Clear filters
@@ -92,7 +95,7 @@ function TourFinder() {
           <h2 id="results-heading" className="text-2xl md:text-3xl">
             <span aria-live="polite">{countLabel}</span>
           </h2>
-          <p className="text-sm text-ink-500">{site.pricingNote}</p>
+          {showPrices && <p className="text-sm text-ink-500">{site.pricingNote}</p>}
         </div>
       <div id={resultsId} className={`mt-8 transition-opacity ${tours.isFetching ? 'opacity-60' : ''}`}>
         {tours.error ? (
@@ -101,7 +104,7 @@ function TourFinder() {
           <CardGridSkeleton count={6} />
         ) : tours.data.data.length === 0 ? (
           <p className="rounded-2xl bg-sand-100 p-8 text-center text-ink-700">
-            No trips match these filters yet. Try widening the duration or budget, or clear the filters.
+            No trips match these filters yet. Try widening the duration{showPrices ? ' or budget' : ''}, or clear the filters.
           </p>
         ) : (
           <CardGrid>

@@ -42,6 +42,15 @@ export function siteInfo(env: Env) {
       office('Dar es Salaam', 'Branch office', env.OFFICE_DAR_ADDRESS),
       office('Zanzibar', 'Branch office', env.OFFICE_ZANZIBAR_ADDRESS),
     ],
+    showPrices: env.SHOW_PRICES,
+    company: {
+      // Official trading name, confirmed by the client.
+      tradingName: 'HAKUNA MATATA TANZANIA',
+      registrationNumber: clean(env.COMPANY_REGISTRATION_NUMBER),
+      tin: clean(env.COMPANY_TIN),
+      licence: clean(env.TOUR_OPERATOR_LICENCE),
+      registeredAddress: clean(env.REGISTERED_ADDRESS),
+    },
   };
 }
 

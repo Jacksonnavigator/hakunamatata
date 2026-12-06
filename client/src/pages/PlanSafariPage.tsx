@@ -8,13 +8,13 @@ import { EstimatePanel, ESTIMATE_LABEL } from '@/components/EstimatePanel';
 import { ContactFields } from '@/components/form/ContactFields';
 import { Field, FieldError, FormAlert, Honeypot, describedBy, inputClass } from '@/components/form/Field';
 import { Button, ButtonLink } from '@/components/ui/Button';
-import { usePage, useRates } from '@/hooks/queries';
+import { usePage, useRates, useShowPrices } from '@/hooks/queries';
 import { ApiError, apiPost, submitErrorMessage } from '@/lib/api';
 import { formatUsd } from '@/lib/format';
 import type { PlanSafariResult } from '@/lib/types';
 import { zodResolver } from '@/lib/zodResolver';
 import { monthLabel, prefillMessage, readPlanPrefill } from '@/lib/planPrefill';
-import { ACCOMMODATION, BUDGETS, INTERESTS, LIMITS, PLAN_STEPS, dateRangeIssue, planSafariSchema, type PlanSafari, type PlanSafariInput } from '@shared/forms';
+import { ACCOMMODATION, INTERESTS, budgetOptions, LIMITS, PLAN_STEPS, dateRangeIssue, planSafariSchema, type PlanSafari, type PlanSafariInput } from '@shared/forms';
 import { estimateRange } from '@shared/estimate';
 
 type FieldName = FieldPath<PlanSafariInput>;
@@ -42,7 +42,9 @@ function stepOf(field: string): number {
 }
 
 function PlanForm() {
-  const rates = useRates();
+  // Prices hidden (SHOW_PRICES off): no estimate, no rates request, amount-free budget labels.
+  const showPrices = useShowPrices();
+  const rates = useRates(showPrices);
   const [step, setStep] = useState(0);
   const [result, setResult] = useState<PlanSafariResult | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -89,7 +91,7 @@ function PlanForm() {
 
   const values = useWatch({ control });
   const estimate =
-    rates.data && values.accommodation
+    showPrices && rates.data && values.accommodation
       ? estimateRange(
           {
             arrivalDate: values.arrivalDate ?? '',
@@ -148,6 +150,7 @@ function PlanForm() {
         <p className="mt-4 text-lg text-ink-700">
           We have emailed you a copy. Our team will review your plans and send you a tailored quote.
         </p>
+        {showPrices && (
         <div className="mt-8">
           <EstimatePanel
             lowUsd={result.estimate?.lowUsd}
@@ -157,11 +160,14 @@ function PlanForm() {
             emptyText="We will include pricing in your tailored quote."
           />
         </div>
+        )}
         <div className="mt-8 flex flex-wrap gap-4">
           <ButtonLink to="/safaris">Browse safaris</ButtonLink>
-          <ButtonLink to="/rate-guide" variant="ghost">
-            See the rate guide
-          </ButtonLink>
+          {showPrices && (
+            <ButtonLink to="/rate-guide" variant="ghost">
+              See the rate guide
+            </ButtonLink>
+          )}
         </div>
       </section>
     );
@@ -236,7 +242,7 @@ function PlanForm() {
                 <option value="" disabled>
                   Choose a budget
                 </option>
-                {BUDGETS.map((b) => (
+                {budgetOptions(showPrices).map((b) => (
                   <option key={b.value} value={b.value}>
                     {b.label}
                   </option>
@@ -288,11 +294,23 @@ function PlanForm() {
       </form>
 
       <aside className="lg:sticky lg:top-28 lg:self-start">
-        <EstimatePanel lowUsd={estimate?.lowUsd} highUsd={estimate?.highUsd} days={estimate?.days} indicative={indicative} />
-        {estimate && (
-          <p className="mt-3 text-sm text-ink-500">
-            About {formatUsd(Math.round(estimate.perPersonUsd / estimate.days))} per person per day. {ESTIMATE_LABEL}.
-          </p>
+        {showPrices ? (
+          <>
+            <EstimatePanel lowUsd={estimate?.lowUsd} highUsd={estimate?.highUsd} days={estimate?.days} indicative={indicative} />
+            {estimate && (
+              <p className="mt-3 text-sm text-ink-500">
+                About {formatUsd(Math.round(estimate.perPersonUsd / estimate.days))} per person per day. {ESTIMATE_LABEL}.
+              </p>
+            )}
+          </>
+        ) : (
+          // DRAFT wording (client feedback pass, see CONTENT_TODO.md).
+          <div className="rounded-2xl bg-sand-100 p-6" data-quote-panel>
+            <h2 className="text-xl">Your tailored quote</h2>
+            <p className="mt-2 text-sm text-ink-700">
+              Every trip is planned around your dates, interests and comfort level. Our team reviews your request and replies with a tailored, itemised quote.
+            </p>
+          </div>
         )}
       </aside>
     </div>

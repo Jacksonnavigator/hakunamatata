@@ -55,6 +55,11 @@ export async function launchPage() {
       msg.error ? reject(new Error(msg.error.message)) : resolve(msg.result);
     } else if (msg.method) for (const l of listeners) l(msg);
   };
+  // If the browser connection drops, fail loudly instead of leaving awaits hanging forever.
+  ws.onclose = () => {
+    for (const { reject } of pending.values()) reject(new Error('CDP connection closed (browser exited?)'));
+    pending.clear();
+  };
   const send = (method, params = {}) =>
     new Promise((resolve, reject) => {
       const id = nextId++;

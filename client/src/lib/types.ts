@@ -26,8 +26,9 @@ export interface TourSummary {
   style: TourStyle;
   durationDays: number;
   summary: string;
-  fromPriceUsd: number;
-  priceConfirmed: boolean;
+  /** Absent while prices are hidden (SHOW_PRICES off). */
+  fromPriceUsd?: number;
+  priceConfirmed?: boolean;
   highlights: string[];
   heroImage: string;
   featured: boolean;
@@ -218,6 +219,18 @@ export interface SiteInfo {
   instagram: string | null;
   youtube: string | null;
   offices: Office[];
+  /** False (the default) while the site is a quote-request site: no prices anywhere public. */
+  showPrices: boolean;
+  company: CompanyInfo;
+}
+
+/** Registration details are null until confirmed (shown as visible placeholders). */
+export interface CompanyInfo {
+  tradingName: string;
+  registrationNumber: string | null;
+  tin: string | null;
+  licence: string | null;
+  registeredAddress: string | null;
 }
 
 export type SearchKind = 'tour' | 'park' | 'route' | 'post';
@@ -256,16 +269,19 @@ export interface BookingPublic {
   startDate: string;
   adults: number;
   children: number;
-  totalEstimateUsd: number;
-  depositUsd: number;
-  depositPercent: number;
   status: string;
   tour: { slug: string } | null;
-  bankTransfer: { kind: 'bank_transfer'; configured: boolean; details: { label: string; value: string }[] };
-  cardPayments: boolean;
+  /** True for quote requests (prices hidden): no amounts or payment details below. */
+  quoteRequest: boolean;
+  totalEstimateUsd?: number;
+  depositUsd?: number;
+  depositPercent?: number;
+  bankTransfer?: { kind: 'bank_transfer'; configured: boolean; details: { label: string; value: string }[] };
+  cardPayments?: boolean;
 }
 
+/** Without estimate and label while prices are hidden. */
 export interface PlanSafariResult {
-  estimate: { lowUsd: number; highUsd: number; days: number } | null;
-  label: string;
+  estimate?: { lowUsd: number; highUsd: number; days: number } | null;
+  label?: string;
 }

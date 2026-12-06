@@ -42,6 +42,15 @@ const schema = z.object({
   OFFICE_ZANZIBAR_ADDRESS: z.string().optional(),
   // Show placeholder (sample) reviews, always labelled. Defaults to true outside production.
   SHOW_SAMPLE_REVIEWS: z.enum(['true', 'false', '']).optional(),
+  // Show prices, estimates, deposits and the rate guide on the public site. Off unless set to true:
+  // the site then works as a quote-request site (the data stays in the database and the admin).
+  SHOW_PRICES: bool,
+  // Company registration details for the footer and legal pages. Not confirmed yet: unset shows a
+  // visible "to be confirmed" placeholder. The trading name HAKUNA MATATA TANZANIA is confirmed.
+  COMPANY_REGISTRATION_NUMBER: z.string().optional(),
+  COMPANY_TIN: z.string().optional(),
+  TOUR_OPERATOR_LICENCE: z.string().optional(),
+  REGISTERED_ADDRESS: z.string().optional(),
   // bcrypt work factor for admin passwords. Tests set a low value for speed; production must stay at 10 or more.
   BCRYPT_COST: z.coerce.number().int().min(4).max(15).default(12),
   /** Emergency line for travellers on a trip (not for bookings). */

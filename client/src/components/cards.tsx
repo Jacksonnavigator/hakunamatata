@@ -39,11 +39,19 @@ export function TourCard({ tour, headingLevel = 'h3' }: { tour: TourSummary; hea
         </div>
       </div>
       <div className="flex flex-1 items-end justify-between gap-3 p-5">
-        <p className="leading-tight text-ink-700">
-          <span className="block text-xs">Starts from</span>
-          <span className="block font-serif text-2xl font-semibold text-acacia-900">{formatUsd(tour.fromPriceUsd)}</span>
-          <span className="block text-xs">per person{tour.priceConfirmed ? '' : ' (indicative)'}</span>
-        </p>
+        {tour.fromPriceUsd !== undefined ? (
+          <p className="leading-tight text-ink-700">
+            <span className="block text-xs">Starts from</span>
+            <span className="block font-serif text-2xl font-semibold text-acacia-900">{formatUsd(tour.fromPriceUsd)}</span>
+            <span className="block text-xs">per person{tour.priceConfirmed ? '' : ' (indicative)'}</span>
+          </p>
+        ) : (
+          // Prices hidden (SHOW_PRICES off): the API sends no price, so the card invites a quote instead.
+          <p className="leading-tight text-ink-700">
+            <span className="block text-xs">Tailor-made</span>
+            <span className="block font-serif text-lg font-semibold text-acacia-900">Request a quote</span>
+          </p>
+        )}
         <span
           aria-hidden="true"
           className="inline-flex shrink-0 items-center gap-1 rounded-full border border-acacia-800 px-4 py-2 text-sm font-semibold text-acacia-900 transition-colors group-hover:bg-acacia-800 group-hover:text-sand-50"

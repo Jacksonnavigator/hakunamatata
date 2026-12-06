@@ -13,7 +13,7 @@ const ParkPage = lazy(() => import('@/pages/ParkPage'));
 const KilimanjaroPage = lazy(() => import('@/pages/KilimanjaroPage'));
 const RoutePage = lazy(() => import('@/pages/RoutePage'));
 const ZanzibarPage = lazy(() => import('@/pages/ZanzibarPage'));
-const RateGuidePage = lazy(() => import('@/pages/RateGuidePage'));
+const RateGuideRoute = lazy(() => import('@/pages/RateGuideRoute'));
 const PlanSafariPage = lazy(() => import('@/pages/PlanSafariPage'));
 const BookPage = lazy(() => import('@/pages/BookPage'));
 const BookingConfirmationPage = lazy(() => import('@/pages/BookingConfirmationPage'));
@@ -68,7 +68,8 @@ export const routes: RouteObject[] = [
       { path: 'kilimanjaro', element: <KilimanjaroPage /> },
       { path: 'kilimanjaro/routes/:slug', element: <RoutePage /> },
       { path: 'zanzibar', element: <ZanzibarPage /> },
-      { path: 'rate-guide', element: <RateGuidePage /> },
+      // Redirects to /plan-my-safari while prices are hidden (SHOW_PRICES off).
+      { path: 'rate-guide', element: <RateGuideRoute /> },
       { path: 'plan-my-safari', element: <PlanSafariPage /> },
       { path: 'book', element: <BookPage /> },
       { path: 'book/confirmation/:reference', element: <BookingConfirmationPage /> },

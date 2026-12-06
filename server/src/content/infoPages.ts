@@ -47,7 +47,7 @@ export const infoPages: Record<string, PageContent> = {
     slug: 'why-us',
     metaTitle: 'Why Travel With Us | Hakuna Matata Tanzania',
     metaDescription:
-      'Locally owned, 7-seater Land Cruisers with a window seat for everyone, experienced naturalist guides and no hidden fees.',
+      'Locally owned, 7-seater Land Cruisers with a window seat for everyone, experienced naturalist guides and clear, itemised quotes.',
     eyebrow: 'Why us',
     title: 'Why travel with Hakuna Matata Tanzania',
     intro: 'What you can expect on every trip, whichever park, mountain or beach you choose.',
@@ -66,8 +66,9 @@ export const infoPages: Record<string, PageContent> = {
       },
       {
         id: 'pricing',
-        heading: 'Transparent pricing',
-        body: 'Park and concession fees are itemised in your quote and locked when you pay your deposit. AMREF Flying Doctors cover is included. Prices are in US dollars.',
+        // DRAFT wording (client feedback pass, see CONTENT_TODO.md).
+        heading: 'Itemised quotes',
+        body: 'Every tailored quote lists park and concession fees line by line, so you can see exactly what is included. AMREF Flying Doctors cover is included.',
       },
       {
         id: 'coverage',
@@ -118,7 +119,8 @@ export const infoPages: Record<string, PageContent> = {
           },
           {
             question: 'Are park fees included?',
-            answer: 'Park and concession fees are itemised in your quote and locked at deposit, so there are no hidden fees.',
+            // DRAFT wording (client feedback pass, see CONTENT_TODO.md).
+            answer: 'Park and concession fees are itemised in your quote, so you can see exactly what is included.',
           },
         ],
       },

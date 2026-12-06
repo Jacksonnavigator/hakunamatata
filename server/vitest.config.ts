@@ -16,6 +16,9 @@ export default defineConfig({
       SITE_URL: 'http://localhost:5173',
       MAIL_TRANSPORT: 'log',
       PAYMENTS_ENABLED: 'false',
+      // The suites cover the full priced site (SHOW_PRICES=true restores it). Quote mode, the
+      // production default, is covered by test/quote-mode.test.ts with SHOW_PRICES=false.
+      SHOW_PRICES: 'true',
       // Low bcrypt work factor so admin login/password tests are fast (production enforces 10 or more).
       BCRYPT_COST: '4',
     },

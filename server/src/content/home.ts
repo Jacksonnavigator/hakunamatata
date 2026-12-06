@@ -54,7 +54,8 @@ export const homeBlocks: HomeBlocks = {
       { icon: 'rating', title: '4.9 rating', body: 'An average 4.9 rating from the travellers we have guided.', image: '/images/pages/reviews.svg' },
       { icon: 'vehicle', title: 'A window seat for everyone', body: 'Extended 7-seater Land Cruisers with pop-up roofs, charging, Wi-Fi and a chilled fridge.', image: '/images/tours/serengeti-6-day-safari-2.svg' },
       { icon: 'guide', title: 'Naturalist guides', body: 'Full-time Tanzanian guides with 8 to 15+ years in the field, trained in wilderness first aid.', image: '/images/parks/tarangire.svg' },
-      { icon: 'fees', title: 'Zero hidden fees', body: 'Park and concession fees are itemised in your quote and locked at deposit.', image: '/images/pages/rate-guide.svg' },
+      // DRAFT wording (client feedback pass, see CONTENT_TODO.md).
+      { icon: 'fees', title: 'Itemised quotes', body: 'Every quote lists park and concession fees line by line, so you know what is included.', image: '/images/pages/rate-guide.svg' },
       { icon: 'medical', title: 'AMREF Flying Doctors', body: 'Emergency air evacuation cover is included on every trip.', image: '/images/parks/ngorongoro.svg' },
     ],
   },
@@ -72,7 +73,8 @@ export const homeBlocks: HomeBlocks = {
       { icon: 'local', title: 'you want a Tanzanian team', body: 'You would rather plan with people who live here than with a booking agent overseas.' },
       { icon: 'guide', title: 'you want to understand what you see', body: 'Our naturalist guides have 8 to 15+ years in the field and love to share it.' },
       { icon: 'vehicle', title: 'you want a window seat', body: 'Everyone gets one in our extended Land Cruisers with pop-up roofs.' },
-      { icon: 'fees', title: 'you want the price you were quoted', body: 'Fees are itemised and locked at deposit, with zero hidden extras.' },
+      // DRAFT wording (client feedback pass, see CONTENT_TODO.md).
+      { icon: 'fees', title: 'you want a clear quote', body: 'Your tailored quote itemises park and concession fees, so you can see what is included.' },
       { icon: 'medical', title: 'safety matters to you', body: 'AMREF Flying Doctors cover and first-aid-trained guides on every trip.' },
       { icon: 'planet', title: 'you care about your impact', body: 'We are a TANAPA partner and TATO member, working in a B Corp aligned way.' },
     ],

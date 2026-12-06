@@ -5,6 +5,8 @@ export interface NavLink {
   label: string;
   to: string;
   description?: string;
+  /** Shown only while prices are public (SHOW_PRICES=true), e.g. the rate guide. */
+  pricesOnly?: boolean;
 }
 
 export interface NavGroup {
@@ -42,11 +44,11 @@ export const mainNav: NavItem[] = [
     to: '/safaris',
     mega: {
       links: [
-        { label: 'All safaris', to: '/safaris', description: 'Filter by park, length, style and budget' },
-        { label: 'Plan My Safari', to: '/plan-my-safari', description: 'A tailor-made trip with an instant estimate' },
+        { label: 'All safaris', to: '/safaris', description: 'Filter by park, length and travel style' },
+        { label: 'Plan My Safari', to: '/plan-my-safari', description: 'Tell us your plans for a tailored quote' },
         { label: 'Safari & beach combo', to: '/safaris/safari-and-zanzibar-combo' },
         { label: 'National parks', to: '/parks', description: 'All 22 parks and Ngorongoro' },
-        { label: 'Rate guide', to: '/rate-guide' },
+        { label: 'Rate guide', to: '/rate-guide', pricesOnly: true },
       ],
       cards: [
         { title: 'Serengeti', description: 'Endless plains and the Great Migration', to: '/parks/serengeti', image: '/images/parks/serengeti.svg' },
@@ -121,7 +123,7 @@ export const footerNav: NavGroup[] = [
       { label: 'Day trips', to: DAY_TRIPS_PATH },
       { label: 'National parks', to: '/parks' },
       { label: 'Plan My Safari', to: '/plan-my-safari' },
-      { label: 'Rate guide', to: '/rate-guide' },
+      { label: 'Rate guide', to: '/rate-guide', pricesOnly: true },
     ],
   },
   {
@@ -183,3 +185,6 @@ export const livePolicyNav: NavLink[] = policyNav.filter((l) => live(l.to));
 export const primaryCta: NavLink = isLive('/plan-my-safari')
   ? { label: 'Plan my trip', to: '/plan-my-safari' }
   : { label: 'Browse safaris', to: '/safaris' };
+
+/** Drops price-only links (the rate guide) unless prices are public. */
+export const withPriceLinks = <T extends NavLink>(links: T[], showPrices: boolean): T[] => (showPrices ? links : links.filter((l) => !l.pricesOnly));

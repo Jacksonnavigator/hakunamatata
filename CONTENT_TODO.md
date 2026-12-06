@@ -89,6 +89,37 @@ Unset values show a visible "… to be confirmed" placeholder; the floating What
       plain Google Maps link).
 - [ ] `OWNER_EMAIL` (team inbox for enquiries) and `MAIL_FROM` (sending address).
 
+## Company name and registration (footer and legal pages)
+
+- [x] Official trading/business name: **HAKUNA MATATA TANZANIA** (confirmed by the client). Shown in the footer
+      copyright line and the company details on the footer and every legal page.
+- [ ] `COMPANY_REGISTRATION_NUMBER`: company registration number. NOT confirmed: shows "to be confirmed".
+- [ ] `COMPANY_TIN`: Tax Identification Number. NOT confirmed: shows "to be confirmed".
+- [ ] `TOUR_OPERATOR_LICENCE`: tour operator licence number(s). NOT confirmed: shows "to be confirmed".
+- [ ] `REGISTERED_ADDRESS`: registered office address. NOT confirmed: shows "to be confirmed".
+
+## Prices hidden: quote-request wording (client feedback pass, DRAFT)
+
+Prices are hidden on the public site while `SHOW_PRICES` is unset or false (the default). All amounts stay in
+the database and the admin; `SHOW_PRICES=true` restores the priced site. The wording below is new and needs
+client review:
+- [ ] Fee claims reworded around itemised quotes (the old "zero hidden fees" / "itemised and locked at deposit"
+      claims are gone in both modes): Why-us feature "Clear, itemised quotes" (`server/src/content/brand.ts`),
+      home "Itemised quotes" and "you want a clear quote" (`home.ts`), Why Us "Itemised quotes" section and
+      meta description, FAQ "Are park fees included?" (`infoPages.ts`), tour inclusion "All TANAPA, Ngorongoro
+      and concession fees, itemised in your quote" and the matching tour FAQ (`seed-data/tours.ts`), Terms
+      "Quotes" and "Booking and payment" bullets (`seed-data/misc.ts`). Existing databases were updated with
+      `server/scripts/reword-fee-claims.ts`.
+- [ ] Quote-mode page copy (`server/src/content/quoteMode.ts`): meta descriptions for home, safaris and Plan My
+      Safari; Kilimanjaro meta title without "Prices"; the Request a quote page (title, intro, meta); FAQ "How do
+      I book a trip?" and "How do I confirm my trip?" (replaces the deposit question; the currency question is
+      removed).
+- [ ] Budget options without amounts (`BUDGETS_NO_AMOUNTS` in `server/src/shared/forms.ts`): Value-focused,
+      Mid-range, Premium, Top-end, Not sure yet. The stored values are unchanged.
+- [ ] Booking flow as "Request a quote": card "Tailor-made · Request a quote"; tour sidebar "Our team replies
+      with a tailored quote for your dates."; form note "No payment now. Our team checks availability and replies
+      with a tailored quote."; confirmation "Thank you. We will be in touch soon." and quote request emails.
+- [ ] Plan My Safari side panel "Your tailored quote" text.
 ## Reviews
 
 - [ ] The 3 testimonials are labelled placeholders. They show on the Reviews page with a visible

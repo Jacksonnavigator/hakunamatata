@@ -102,13 +102,12 @@ This website does not use advertising or analytics cookies. The admin area uses 
     metaDescription: 'Booking terms and conditions for trips with Hakuna Matata Tanzania.',
     body: `These terms apply to trips booked with Hakuna Matata Tanzania.
 
-## Quotes and prices
-- Prices are in US dollars (USD), per person, unless stated otherwise.
-- Prices shown on the website and estimates from Plan My Safari are indicative. Your final price is confirmed by our team in writing.
-- Park and concession fees are itemised in your quote and locked when your deposit is received.
+## Quotes
+- Every trip is quoted individually. Your quote is confirmed by our team in writing.
+- Park and concession fees are itemised in your quote.
 
 ## Booking and payment
-- Your booking is confirmed when we receive your deposit. The deposit amount is shown on your booking confirmation.
+- Your booking is confirmed when you accept your quote and we receive the deposit stated in it.
 - The balance is due [period to be confirmed] before your trip starts.
 
 ## Changes and cancellations

@@ -29,8 +29,9 @@ export interface BookingRow {
   startDate: string;
   adults: number;
   children: number;
-  totalEstimateUsd: number;
-  depositUsd: number;
+  /** Null for quote requests made while prices are hidden. */
+  totalEstimateUsd: number | null;
+  depositUsd: number | null;
   createdAt: string;
 }
 

@@ -44,7 +44,7 @@ function draftItinerary(titles: string[]): ItineraryDay[] {
 }
 
 export const defaultInclusions = [
-  'All TANAPA, Ngorongoro and concession fees, itemised and locked at deposit',
+  'All TANAPA, Ngorongoro and concession fees, itemised in your quote',
   'Extended 7-seater Land Cruiser with guaranteed window seat and pop-up roof',
   'Full-time Tanzanian naturalist guide',
   'AMREF Flying Doctors evacuation cover',
@@ -62,7 +62,7 @@ export const defaultExclusions = [
 
 export const defaultFaqs = [
   { question: 'Are park fees included in the price?',
-    answer: 'Yes. All TANAPA, Ngorongoro and concession fees, plus any bush flights, are itemised in your quote and locked at deposit. There are no hidden fees.' },
+    answer: 'Yes. All TANAPA, Ngorongoro and concession fees, plus any bush flights, are itemised in your quote, so you can see exactly what is included.' },
   { question: 'What vehicle will we travel in?',
     answer: 'An extended 7-seater Land Cruiser with a guaranteed window seat for every traveller, pop-up roof, 220V/USB charging, onboard Wi-Fi and a chilled fridge.' },
   { question: 'Who will guide us?',

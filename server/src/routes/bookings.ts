@@ -21,30 +21,41 @@ const blankToNull = (s: string | undefined) => (s && s.trim() ? s.trim() : null)
 interface Created {
   reference: string;
   tourTitle: string;
-  totalUsd: number;
-  depositUsd: number;
+  /** Null in quote mode (prices hidden). */
+  totalUsd: number | null;
+  depositUsd: number | null;
 }
 
 function bookingEmails(env: Env, b: Booking, c: Created): EmailMessage[] {
+  // Quote mode: no amounts, deposits or payment wording anywhere in the emails.
+  const quote = c.totalUsd === null || c.depositUsd === null;
   const depositUrl = `${env.SITE_URL.replace(/\/$/, '')}/book/confirmation/${c.reference}`;
   const rows: Row[] = [
     { label: 'Reference', value: c.reference },
     { label: 'Trip', value: c.tourTitle },
     { label: 'Start date', value: b.startDate },
     { label: 'Travellers', value: `${b.adults} adult(s), ${b.children} child(ren)` },
-    { label: 'Estimated total', value: `${formatUsd(c.totalUsd)} (estimate, final quote confirmed by our team)` },
-    { label: `Deposit (${PRICING.depositPercent}%)`, value: formatUsd(c.depositUsd) },
   ];
+  if (!quote) {
+    rows.push(
+      { label: 'Estimated total', value: `${formatUsd(c.totalUsd as number)} (estimate, final quote confirmed by our team)` },
+      { label: `Deposit (${PRICING.depositPercent}%)`, value: formatUsd(c.depositUsd as number) },
+    );
+  }
   const messages: EmailMessage[] = [];
   if (env.OWNER_EMAIL) {
     messages.push({
       to: env.OWNER_EMAIL,
       replyTo: b.email,
-      subject: `New booking request ${c.reference}: ${c.tourTitle}`,
+      subject: `New ${quote ? 'quote' : 'booking'} request ${c.reference}: ${c.tourTitle}`,
       ...renderEmail({
         preheader: `${b.name} · ${c.tourTitle} · ${b.startDate}`,
-        heading: 'New booking request',
-        intro: ['A booking request was submitted on the website. Confirm availability with the traveller before taking a deposit.'],
+        heading: quote ? 'New quote request' : 'New booking request',
+        intro: [
+          quote
+            ? 'A quote request was submitted on the website. Check availability and reply with a tailored quote.'
+            : 'A booking request was submitted on the website. Confirm availability with the traveller before taking a deposit.',
+        ],
         rows: [
           ...rows,
           { label: 'Name', value: b.name },
@@ -60,16 +71,18 @@ function bookingEmails(env: Env, b: Booking, c: Created): EmailMessage[] {
   }
   messages.push({
     to: b.email,
-    subject: `Your booking request ${c.reference}`,
+    subject: `Your ${quote ? 'quote' : 'booking'} request ${c.reference}`,
     ...renderEmail({
       preheader: `We have received your request for ${c.tourTitle}.`,
       heading: `Thank you, ${b.name}`,
-      intro: [
-        `We have received your booking request for ${c.tourTitle}. Our team will confirm availability and your final price.`,
-        'Please do not pay a deposit until we have confirmed your booking by email.',
-      ],
+      intro: quote
+        ? [`We have received your quote request for ${c.tourTitle}. Our team will check availability and reply with a tailored quote.`]
+        : [
+            `We have received your booking request for ${c.tourTitle}. Our team will confirm availability and your final price.`,
+            'Please do not pay a deposit until we have confirmed your booking by email.',
+          ],
       rows,
-      link: { href: depositUrl, label: 'View your booking and deposit instructions' },
+      link: { href: depositUrl, label: quote ? 'View your quote request' : 'View your booking and deposit instructions' },
     }),
   });
   return messages;
@@ -88,7 +101,10 @@ export function bookingsRouter(env: Env, mailer: Mailer, payments: Payments, for
         select: { id: true, title: true, fromPriceUsd: true },
       });
       if (!tour) throw new HttpError(400, 'Please choose a trip from the list');
-      const { totalUsd, depositUsd } = bookingTotals(tour.fromPriceUsd, input.adults, input.children);
+      // Quote mode stores no totals: the team replies with a tailored quote.
+      const { totalUsd, depositUsd } = env.SHOW_PRICES
+        ? bookingTotals(tour.fromPriceUsd, input.adults, input.children)
+        : { totalUsd: null, depositUsd: null };
       const reference = newReference();
 
       // Honeypot: respond like a success with a reference that does not exist; store and send nothing.
@@ -140,6 +156,13 @@ export function bookingsRouter(env: Env, mailer: Mailer, payments: Payments, for
         },
       });
       if (!booking) throw new HttpError(404, 'Booking not found');
+      res.set('Cache-Control', 'no-store');
+      if (!env.SHOW_PRICES || booking.depositUsd === null) {
+        // Quote request: no totals, deposit or bank details.
+        const { reference: ref, tourTitle, adults, children, status, tour } = booking;
+        res.json({ data: { reference: ref, tourTitle, adults, children, status, tour, startDate: booking.startDate.toISOString().slice(0, 10), quoteRequest: true } });
+        return;
+      }
       const bank = await payments.bank.depositMethod({
         reference,
         tourTitle: booking.tourTitle,
@@ -147,10 +170,10 @@ export function bookingsRouter(env: Env, mailer: Mailer, payments: Payments, for
         customerEmail: '',
         returnUrl: '',
       });
-      res.set('Cache-Control', 'no-store');
       res.json({
         data: {
           ...booking,
+          quoteRequest: false,
           startDate: booking.startDate.toISOString().slice(0, 10),
           depositPercent: PRICING.depositPercent,
           bankTransfer: bank,
@@ -166,9 +189,10 @@ export function bookingsRouter(env: Env, mailer: Mailer, payments: Payments, for
     formLimiter,
     asyncHandler(async (req, res) => {
       const { reference } = referenceParams.parse(req.params);
-      if (!payments.card) throw new HttpError(404, 'Card payments are not available');
+      if (!payments.card || !env.SHOW_PRICES) throw new HttpError(404, 'Card payments are not available');
       const booking = await prisma.booking.findUnique({ where: { reference } });
       if (!booking) throw new HttpError(404, 'Booking not found');
+      if (booking.depositUsd === null) throw new HttpError(404, 'Card payments are not available');
       const method = await payments.card.depositMethod({
         reference,
         tourTitle: booking.tourTitle,

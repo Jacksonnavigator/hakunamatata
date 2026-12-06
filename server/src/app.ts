@@ -18,6 +18,7 @@ import { legalRouter, siteRouter } from './routes/site.ts';
 import { searchRouter } from './routes/search.ts';
 import { newsletterRouter } from './routes/newsletter.ts';
 import { errorHandler, notFound } from './middleware/errors.ts';
+import { hidePrices } from './middleware/hidePrices.ts';
 import { createMailer, type Mailer } from './mail/mailer.ts';
 import { createPayments, type Payments } from './payments/providers.ts';
 import { adminRouter } from './admin/router.ts';
@@ -69,13 +70,17 @@ export function createApp(env: Env, deps: AppDeps = {}): Express {
     message: { error: 'Too many submissions. Please wait a few minutes and try again.' },
   });
 
+  // While SHOW_PRICES is off, strip price fields from every public JSON response (admin excluded).
+  app.use('/api', hidePrices(env));
+
   app.use('/api/health', healthRouter);
   app.use('/api/tours', toursRouter);
   app.use('/api/parks', parksRouter);
   app.use('/api/kilimanjaro', kilimanjaroRouter(env));
   app.use('/api/testimonials', testimonialsRouter(env));
-  app.use('/api/pages', pagesRouter);
-  app.use('/api/rates', ratesRouter);
+  app.use('/api/pages', pagesRouter(env));
+  // The rate guide is not public while prices are hidden; the data and code stay for SHOW_PRICES=true.
+  if (env.SHOW_PRICES) app.use('/api/rates', ratesRouter);
   app.use('/api/enquiries', enquiriesRouter(env, mailer, formLimiter));
   app.use('/api/bookings', bookingsRouter(env, mailer, payments, formLimiter));
   app.use('/api/blog', blogRouter);

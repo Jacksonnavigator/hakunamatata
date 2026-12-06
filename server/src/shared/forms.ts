@@ -19,6 +19,21 @@ export const BUDGETS = [
   { value: 'UNSURE', label: 'Not sure yet' },
 ] as const;
 
+/**
+ * Amount-free labels for the same budget values, used while prices are hidden (SHOW_PRICES off).
+ * DRAFT wording (client feedback pass, see CONTENT_TODO.md).
+ */
+export const BUDGETS_NO_AMOUNTS: readonly { value: (typeof BUDGETS)[number]['value']; label: string }[] = [
+  { value: 'UNDER_2000', label: 'Value-focused' },
+  { value: '2000_4000', label: 'Mid-range' },
+  { value: '4000_7000', label: 'Premium' },
+  { value: 'OVER_7000', label: 'Top-end' },
+  { value: 'UNSURE', label: 'Not sure yet' },
+];
+
+/** Budget options for the current price mode. */
+export const budgetOptions = (showPrices: boolean) => (showPrices ? BUDGETS : BUDGETS_NO_AMOUNTS);
+
 export const ACCOMMODATION = [
   { value: 'BUDGET', label: 'Budget', description: 'Comfortable camps and lodges' },
   { value: 'MIDRANGE', label: 'Mid-range', description: 'Quality lodges and tented camps' },

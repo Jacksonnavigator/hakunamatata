@@ -1,12 +1,15 @@
 // End-to-end check of the Phase 3 flows through the real UI in headless Chrome (no npm dependencies):
 //  1. Plan My Safari: fill all five steps and submit
 //  2. Plan My Safari as a bot: same, with the hidden honeypot field filled
-//  3. Booking: choose a tour, date and travellers, submit, land on the deposit-instructions page
+//  3. Booking: choose a tour, date and travellers, submit, land on the confirmation page
 //  4. Rate Guide: print to PDF and count pages
+// While prices are hidden (SHOW_PRICES off, the default) the booking is a quote request: the suite checks
+// that no price appears on any step, that the request is saved, that both emails are logged without
+// prices, and that /rate-guide redirects to /plan-my-safari (no PDF).
 // Usage: node scripts/e2e-forms.mjs [baseUrl] [--out=dir]
 // Without baseUrl it starts its own API + client (lib/e2e-stack.mjs), so a dev-server restart cannot interfere.
 // Prints the emails used so records can be checked in the database afterwards.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { launchPage, sleep } from './lib/cdp.mjs';
 import { startStack } from './lib/e2e-stack.mjs';
@@ -19,6 +22,10 @@ const base = (explicitBase ?? stack.base).replace(/\/$/, '');
 const outDir = args.find((a) => a.startsWith('--out='))?.split('=')[1] ?? 'tmp/e2e-output';
 mkdirSync(outDir, { recursive: true });
 
+const showPrices = (await fetch(`${base}/api/site`).then((r) => r.json())).data.showPrices === true;
+/** Currency symbols with amounts, USD, and "from <amount>" prices (same rule as check-pages). */
+const MONEY = /[$€£]\s?\d|\bUSD\b|US\$|\bUS dollars?\b|\b(?:starts? from|from)\s*(?:US)?\$?\s?\d[\d,]*\s*(?:per person|pp\b)/i;
+const moneyIn = (text) => text.match(MONEY)?.[0] ?? null;
 const run = Date.now().toString(36);
 const emails = { plan: `e2e-plan-${run}@example.test`, bot: `e2e-bot-${run}@example.test`, booking: `e2e-booking-${run}@example.test` };
 const page = await launchPage();
@@ -68,25 +75,32 @@ async function planSafari(email, { bot = false } = {}) {
   await step('Budget & comfort');
   await page.evaluate(`__set('#budget', '2000_4000'); __click('input[name="accommodation"][value="MIDRANGE"]'); __clickButton('Continue')`);
   await step('Your details');
-  const liveEstimate = await page.evaluate(`document.querySelector('[aria-labelledby="estimate-heading"]').innerText`);
+  const estimateText = `document.querySelector('[aria-labelledby="estimate-heading"]')?.innerText ?? null`;
+  const liveEstimate = await page.evaluate(estimateText);
+  const quotePanel = await page.evaluate(`!!document.querySelector('[data-quote-panel]')`);
+  const budgetLabel = await page.evaluate(`document.querySelector('#budget option[value="2000_4000"]').textContent`);
+  const moneyBeforeSubmit = moneyIn(await page.evaluate('document.body.innerText'));
   await page.evaluate(`
     __set('#name', 'E2E Planner'); __set('#email', ${JSON.stringify(email)}); __set('#phone', '+255 700 000 000');
     __set('#country', 'Tanzania'); __set('#message', 'End-to-end test submission.');
     ${bot ? `__set('#hp-website', 'https://spam.example');` : ''}
     __clickButton('Send my request')`);
   await waitFor(`(window.__heading() || '').startsWith('Thank you')`, 'thank-you screen');
-  const finalEstimate = await page.evaluate(`document.querySelector('[aria-labelledby="estimate-heading"]').innerText`);
-  return { liveEstimate: liveEstimate.replace(/\s+/g, ' '), finalEstimate: finalEstimate.replace(/\s+/g, ' '), consoleProblems: [...page.problems] };
+  const finalEstimate = await page.evaluate(estimateText);
+  const moneyAfterSubmit = moneyIn(await page.evaluate('document.body.innerText'));
+  const flat = (t) => (t === null ? null : t.replace(/\s+/g, ' '));
+  return { liveEstimate: flat(liveEstimate), finalEstimate: flat(finalEstimate), quotePanel, budgetLabel, moneyBeforeSubmit, moneyAfterSubmit, consoleProblems: [...page.problems] };
 }
 
 async function booking(email) {
   await page.load(`${base}/book?tour=serengeti-6-day-safari`);
   await page.evaluate(HELPERS);
   await waitFor(`document.querySelector('#tourSlug').value === 'serengeti-6-day-safari'`, 'preselected tour');
+  const moneyOnForm = moneyIn(await page.evaluate('document.body.innerText'));
   await page.evaluate(`
     __set('#startDate', '2027-09-10'); __set('#adults', '2'); __set('#children', '1');
     __set('#name', 'E2E Booker'); __set('#email', ${JSON.stringify(email)});
-    __clickButton('Request booking')`);
+    __clickButton(${JSON.stringify(showPrices ? 'Request booking' : 'Request a quote')})`);
   await waitFor(`/^\\/book\\/confirmation\\/HMT-/.test(location.pathname)`, 'confirmation URL');
   await page.waitReady();
   const info = await page.evaluate(`({
@@ -95,8 +109,14 @@ async function booking(email) {
     deposit: [...document.querySelectorAll('dt')].find((d) => d.textContent.startsWith('Deposit'))?.nextElementSibling?.textContent,
     placeholderNotice: document.querySelector('[role="note"]')?.textContent ?? null,
     firstBankRow: document.querySelector('#deposit ~ dl dd')?.textContent ?? null,
+    depositSection: !!document.querySelector('#deposit'),
+    money: null,
   })`);
-  return { ...info, reference: info.path.split('/').pop(), consoleProblems: [...page.problems] };
+  info.money = moneyIn(await page.evaluate('document.body.innerText + document.title'));
+  const reference = info.path.split('/').pop();
+  // Saved: the public confirmation endpoint finds the request.
+  const saved = await fetch(`${base}/api/bookings/${reference}`).then(async (r) => ({ status: r.status, body: await r.json() }));
+  return { ...info, moneyOnForm, reference, saved: { status: saved.status, quoteRequest: saved.body.data?.quoteRequest }, consoleProblems: [...page.problems] };
 }
 
 try {
@@ -104,6 +124,34 @@ try {
   report.bot = await planSafari(emails.bot, { bot: true });
   report.booking = await booking(emails.booking);
 
+  if (!showPrices) {
+    const p = report.plan;
+    if (p.liveEstimate !== null || p.finalEstimate !== null) failures.push('plan: estimate panel shown while prices are hidden');
+    if (!p.quotePanel) failures.push('plan: tailored-quote panel missing');
+    if (/\$/.test(p.budgetLabel)) failures.push(`plan: budget option shows an amount: ${p.budgetLabel}`);
+    for (const k of ['moneyBeforeSubmit', 'moneyAfterSubmit']) if (p[k]) failures.push(`plan: price on page (${k}): ${p[k]}`);
+    const b = report.booking;
+    if (b.moneyOnForm) failures.push(`booking form: price on page: ${b.moneyOnForm}`);
+    if (b.money) failures.push(`booking confirmation: price on page: ${b.money}`);
+    if (b.depositSection || b.deposit) failures.push('booking confirmation: deposit details shown for a quote request');
+    if (b.h1 !== 'Thank you. We will be in touch soon.') failures.push(`booking confirmation: unexpected heading ${b.h1}`);
+    if (b.saved.status !== 200 || b.saved.quoteRequest !== true) failures.push(`booking: request not saved as a quote request (${JSON.stringify(b.saved)})`);
+    // Both emails (owner and traveller) are in the API log, without prices, estimates or deposits.
+    if (stack) {
+      const blocks = readFileSync(stack.apiLog, 'utf8').split('[mail] -----').filter((blk) => blk.includes(b.reference));
+      report.bookingEmails = { subjects: blocks.map((blk) => blk.match(/Subject: (.*)/)?.[1]) };
+      if (blocks.length !== 2) failures.push(`booking: expected 2 emails for ${b.reference}, found ${blocks.length}`);
+      for (const blk of blocks) {
+        const m = moneyIn(blk) ?? blk.match(/deposit|estimate/i)?.[0];
+        if (m) failures.push(`booking email "${blk.match(/Subject: (.*)/)?.[1]}" mentions "${m}"`);
+      }
+    }
+    // The rate guide is not public: /rate-guide redirects to Plan My Safari.
+    await page.load(`${base}/rate-guide`);
+    report.rateGuideRedirect = await page.evaluate('location.pathname');
+    if (report.rateGuideRedirect !== '/plan-my-safari') failures.push(`/rate-guide did not redirect (landed on ${report.rateGuideRedirect})`);
+    report.rateGuideConsole = [...page.problems];
+  } else {
   // Rate Guide PDF
   await page.load(`${base}/rate-guide`);
   report.rateGuideConsole = [...page.problems];
@@ -120,6 +168,7 @@ try {
   const shot = await page.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
   writeFileSync(join(outDir, 'rate-guide-print.png'), Buffer.from(shot.data, 'base64'));
   await page.send('Emulation.setEmulatedMedia', { media: '' });
+  }
 } catch (err) {
   failures.push(String(err));
 } finally {

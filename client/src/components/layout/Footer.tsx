@@ -1,11 +1,12 @@
 import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Camera, ChevronDown, Mail, Phone, PlayCircle, ShieldCheck, Siren } from 'lucide-react';
-import { DAY_TRIPS_PATH, liveFooterNav, livePolicyNav } from '@/config/navigation';
+import { DAY_TRIPS_PATH, liveFooterNav, livePolicyNav, withPriceLinks } from '@/config/navigation';
 import { credentials } from '@/config/brand';
 import { site } from '@/config/site';
 import { Logo } from '@/components/ui/Logo';
 import { useSiteInfo } from '@/hooks/queries';
+import { CompanyDetails } from '@/components/CompanyDetails';
 import { useMainNav } from './useMainNav';
 
 // Lazy: keeps zod and the form schemas out of the bundle every page loads.
@@ -16,7 +17,11 @@ const TBC = ({ children }: { children: string }) => <span className="italic text
 export function Footer() {
   const info = useSiteInfo().data?.data;
   const { hasDayTrips } = useMainNav();
-  const columns = liveFooterNav.map((g) => ({ ...g, links: g.links.filter((l) => hasDayTrips || l.to !== DAY_TRIPS_PATH) }));
+  const showPrices = info?.showPrices === true;
+  const columns = liveFooterNav.map((g) => ({
+    ...g,
+    links: withPriceLinks(g.links, showPrices).filter((l) => hasDayTrips || l.to !== DAY_TRIPS_PATH),
+  }));
 
   return (
     <footer className="no-print bg-acacia-900 text-sand-100">
@@ -150,7 +155,7 @@ export function Footer() {
       <div className="border-t border-sand-50/10">
         <div className="container-page flex flex-col gap-3 py-6 text-sm text-sand-200 lg:flex-row lg:items-center lg:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.name}. 100% locally owned and operated.
+            © {new Date().getFullYear()} {info?.company.tradingName ?? site.name}. 100% locally owned and operated.
           </p>
           <nav aria-label="Policies">
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
@@ -163,7 +168,10 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <p>{site.pricingNote}</p>
+          {showPrices && <p>{site.pricingNote}</p>}
+        </div>
+        <div className="container-page pb-6 text-xs text-sand-200">
+          <CompanyDetails company={info?.company} tone="dark" />
         </div>
       </div>
     </footer>

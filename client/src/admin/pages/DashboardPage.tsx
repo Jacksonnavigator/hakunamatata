@@ -81,7 +81,7 @@ export default function DashboardPage() {
                           {b.reference} · {b.name}
                         </span>
                         <span className="block truncate text-xs text-ink-500">
-                          {b.tourTitle} · deposit {usd(b.depositUsd)}
+                          {b.tourTitle} · {b.depositUsd === null ? 'quote request' : <>deposit {usd(b.depositUsd)}</>}
                         </span>
                       </span>
                       <StatusBadge status={b.status} />

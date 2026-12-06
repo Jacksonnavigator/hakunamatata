@@ -213,8 +213,9 @@ model Booking {
   phone            String?
   country          String?
   message          String?
-  totalEstimateUsd Int
-  depositUsd       Int
+  /// Null for quote requests made while prices are hidden (SHOW_PRICES=false).
+  totalEstimateUsd Int?
+  depositUsd       Int?
   paymentProvider  String?
   paymentRef       String?
   internalNotes    String?

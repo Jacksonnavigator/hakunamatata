@@ -4,7 +4,7 @@ import { asyncHandler } from '../lib/http.ts';
 import type { Env } from '../config/env.ts';
 import { sendAll, type EmailMessage, type Mailer } from '../mail/mailer.ts';
 import { formatUsd, renderEmail, type Row } from '../mail/templates.ts';
-import { ACCOMMODATION, BUDGETS, INTERESTS, contactSchema, parseIsoDate, planSafariSchema, type Contact, type PlanSafari } from '../shared/forms.ts';
+import { ACCOMMODATION, INTERESTS, budgetOptions, contactSchema, parseIsoDate, planSafariSchema, type Contact, type PlanSafari } from '../shared/forms.ts';
 import { estimateRange, type Estimate, type RateRow } from '../shared/estimate.ts';
 
 const labelOf = (list: readonly { value: string; label: string }[], v: string) => list.find((i) => i.value === v)?.label ?? v;
@@ -17,21 +17,25 @@ export async function loadRates(): Promise<RateRow[]> {
   return rows.map((r) => ({ ...r, months: r.months as number[] }));
 }
 
-function summaryRows(e: PlanSafari, estimate: Estimate | null): Row[] {
-  return [
+/** estimate is undefined in quote mode (prices hidden): no budget amounts and no estimate row. */
+function summaryRows(e: PlanSafari, estimate: Estimate | null | undefined): Row[] {
+  const quote = estimate === undefined;
+  const rows: Row[] = [
     { label: 'Dates', value: `${e.arrivalDate} to ${e.departureDate}` },
     { label: 'Travellers', value: `${e.adults} adult(s), ${e.children} child(ren)` },
     { label: 'Interests', value: e.interests.map((i) => labelOf(INTERESTS, i)).join(', ') },
-    { label: 'Budget', value: labelOf(BUDGETS, e.budget) },
+    { label: 'Budget', value: labelOf(budgetOptions(!quote), e.budget) },
     { label: 'Accommodation', value: labelOf(ACCOMMODATION, e.accommodation) },
-    {
+  ];
+  if (quote) return rows;
+  rows.push({
       label: 'Estimated range',
       value: estimate ? `${formatUsd(estimate.lowUsd)} to ${formatUsd(estimate.highUsd)} total (${ESTIMATE_LABEL.toLowerCase()})` : 'Not available',
-    },
-  ];
+  });
+  return rows;
 }
 
-export function planSafariEmails(env: Env, e: PlanSafari, estimate: Estimate | null): EmailMessage[] {
+export function planSafariEmails(env: Env, e: PlanSafari, estimate: Estimate | null | undefined): EmailMessage[] {
   const messages: EmailMessage[] = [];
   if (env.OWNER_EMAIL) {
     messages.push({
@@ -63,7 +67,9 @@ export function planSafariEmails(env: Env, e: PlanSafari, estimate: Estimate | n
       heading: `Thank you, ${e.name}`,
       intro: [
         'We have received your request to plan a trip in Tanzania. Our team will review it and send you a tailored quote.',
-        `The range below is an estimate based on our seasonal rates. Your final quote will be confirmed by our team.`,
+        ...(estimate === undefined
+          ? []
+          : ['The range below is an estimate based on our seasonal rates. Your final quote will be confirmed by our team.']),
       ],
       rows: summaryRows(e, estimate),
       outro: ['If anything changes, simply reply to this email.'],
@@ -121,10 +127,11 @@ export function enquiriesRouter(env: Env, mailer: Mailer, formLimiter: RequestHa
     formLimiter,
     asyncHandler(async (req, res) => {
       const input = planSafariSchema.parse(req.body);
-      const estimate = estimateRange(input, await loadRates());
-      const body = {
-        data: { estimate: estimate && { lowUsd: estimate.lowUsd, highUsd: estimate.highUsd, days: estimate.days }, label: ESTIMATE_LABEL },
-      };
+      // Quote mode: no estimate is computed, stored, returned or emailed.
+      const estimate = env.SHOW_PRICES ? estimateRange(input, await loadRates()) : undefined;
+      const body = env.SHOW_PRICES
+        ? { data: { estimate: estimate && { lowUsd: estimate.lowUsd, highUsd: estimate.highUsd, days: estimate.days }, label: ESTIMATE_LABEL } }
+        : { data: { received: true } };
 
       // Honeypot: real users never see this field. Answer exactly like a success, store and send nothing.
       if (input.website) {
