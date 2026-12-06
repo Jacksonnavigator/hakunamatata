@@ -234,8 +234,8 @@ await step('7. FAQ accordion (keyboard) and Reviews labelling', async () => {
 
   await open('/reviews');
   await waitFor(`!!document.querySelector('main figure')`, 'reviews');
-  const reviews = await page.evaluate(`({ label: __text('[data-sample-reviews]'), count: document.querySelectorAll('main figure').length, ld: document.querySelectorAll('script[type="application/ld+json"]').length })`);
-  assert(reviews.label && reviews.ld === 0, 'sample label missing or JSON-LD present');
+  const reviews = await page.evaluate(`({ label: __text('[data-sample-reviews]'), count: document.querySelectorAll('main figure').length, ld: [...document.querySelectorAll('script[type="application/ld+json"]')].filter((s) => /"@type":"(Review|AggregateRating)"|"review"|"aggregateRating"/.test(s.textContent)).length })`);
+  assert(reviews.label && reviews.ld === 0, 'sample label missing or Review JSON-LD present');
   return `FAQ topics [${groups.join(', ')}]; Enter → expanded "${afterEnter.text}…", Space → collapsed; Reviews: ${reviews.count} reviews, label "${reviews.label}", Review JSON-LD scripts: ${reviews.ld}`;
 });
 

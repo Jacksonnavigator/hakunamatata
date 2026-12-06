@@ -204,3 +204,8 @@ Loaded word for word from `content/client/*.md` into the Page table (editable in
       or third-party photos of Hadzabe or Datoga people.
 - [ ] Photos for /about, /our-story, /responsible-tourism and /camping-safaris (SVG placeholders for now).
 - [ ] /about: the "Our team" cards remain placeholders until names, roles and photos are supplied.
+## Noindex until confirmed
+
+Pages listed here (a backticked path per list item) are still built, but carry `noindex` and are left out
+of sitemap.xml until the client confirms their content. Add or remove lines as content is confirmed; the
+next build picks them up (`server/src/seo/publicRoutes.ts`). Empty means every public page is indexable.

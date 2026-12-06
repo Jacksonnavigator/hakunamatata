@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -37,6 +37,7 @@ import { credentials, placeholders, trustFacts } from '@/config/brand';
 import { site } from '@/config/site';
 import { useBlogList, usePage, useSiteInfo, useTestimonials, useTours } from '@/hooks/queries';
 import { monthLabel, plannerHref, upcomingMonths, type PlannerInterest } from '@/lib/planPrefill';
+import { useMounted } from '@/hooks/useMounted';
 import type { HomeBlocks, HomeCard, PageContent, TourSummary } from '@/lib/types';
 
 const ICONS: Record<string, LucideIcon> = {
@@ -219,9 +220,15 @@ const PLANNER_TABS: { id: PlannerInterest; label: string; Icon: LucideIcon }[] =
 /** Compact planner: interest switch + month, opening Plan My Safari prefilled. */
 function HeroPlanner({ heading, note }: { heading: string; note: string }) {
   const navigate = useNavigate();
-  const months = useMemo(() => upcomingMonths(18), []);
+  // Months start from the build date in the prerendered HTML and the hydration render, then from the
+  // visitor's date after mount (keeping the chosen month if it is still offered).
+  const mounted = useMounted();
+  const months = useMemo(() => upcomingMonths(18, mounted ? new Date() : new Date(__BUILD_TIME__)), [mounted]);
   const [interest, setInterest] = useState<PlannerInterest>('SAFARI');
   const [month, setMonth] = useState(months[1] ?? months[0] ?? '');
+  useEffect(() => {
+    if (!months.includes(month)) setMonth(months[1] ?? months[0] ?? '');
+  }, [months, month]);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -297,6 +304,7 @@ function IntroPillars({ blocks }: { blocks: HomeBlocks }) {
                 src={p.image}
                 alt=""
                 sizes="(min-width: 768px) 50vw, 100vw"
+                deferred
                 className="absolute inset-0 -z-10 h-full w-full transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
               />
               <div className="absolute inset-0 -z-10 bg-gradient-to-b from-acacia-900/75 via-acacia-900/10 to-acacia-900/70" />
@@ -362,7 +370,7 @@ function WhyUs({ heading, items }: { heading: string; items: HomeCard[] }) {
               const Icon = iconFor(item.icon);
               return (
                 <li key={item.title} className="relative isolate flex aspect-[3/4] w-[78%] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-3xl p-6 sm:w-[46%] lg:w-[calc((100%-4.5rem)/4)]">
-                  {item.image && <Img src={item.image} alt="" sizes="(min-width: 1024px) 300px, 78vw" className="absolute inset-0 -z-10 h-full w-full" />}
+                  {item.image && <Img src={item.image} alt="" sizes="(min-width: 1024px) 300px, 78vw" deferred className="absolute inset-0 -z-10 h-full w-full" />}
                   <div className="absolute inset-0 -z-10 bg-gradient-to-t from-acacia-900 via-acacia-900/70 to-acacia-900/20" />
                   <span className="mb-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-sand-50/15 text-sunset-300 backdrop-blur-sm">
                     <Icon aria-hidden="true" size={24} />
@@ -649,7 +657,7 @@ function Social({ heading, intro }: { heading: string; intro: string }) {
           {channels.map(({ name, handle, href, Icon, image, at }) => {
             const inner = (
               <>
-                <Img src={image} alt="" sizes="(min-width: 768px) 440px, 100vw" className="absolute inset-0 -z-10 h-full w-full" />
+                <Img src={image} alt="" sizes="(min-width: 768px) 440px, 100vw" deferred className="absolute inset-0 -z-10 h-full w-full" />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-acacia-900/90 to-acacia-900/20" />
                 <Icon aria-hidden="true" size={30} className="text-sunset-300" />
                 <span className="mt-auto block">
