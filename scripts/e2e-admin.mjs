@@ -37,6 +37,22 @@ function credentials() {
 const { email, password } = credentials();
 const showPrices = (await fetch(`${base}/api/site`).then((r) => r.json())).data.showPrices === true;
 const run = Date.now().toString(36);
+
+// The stack runs on a fresh database, so create what steps 5 and 6 need through the public API:
+// a booking on the tour that must not be deletable, and an enquiry whose status is changed.
+async function postJson(path, body) {
+  const res = await fetch(`${base}${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  if (res.status !== 201) throw new Error(`fixture ${path}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
+}
+await postJson('/api/bookings', {
+  tourSlug: 'serengeti-6-day-safari', startDate: '2027-09-10', adults: 2, children: 0,
+  name: 'E2E Admin Booking', email: `e2e-admin-book-${run}@example.test`, phone: '', country: 'Kenya', message: '', website: '',
+});
+await postJson('/api/enquiries/plan-safari', {
+  arrivalDate: '2027-08-01', departureDate: '2027-08-06', adults: 2, children: 0, interests: ['SAFARI'], budget: '2000_4000',
+  accommodation: 'MIDRANGE', name: 'E2E Admin Enquiry', email: `e2e-admin-plan-${run}@example.test`, phone: '', country: 'Kenya',
+  message: 'Fixture for the admin e2e suite.', website: '',
+});
 const slug = `e2e-admin-tour-${run}`;
 const title = `E2E Admin Tour ${run}`;
 const page = await launchPage();

@@ -160,6 +160,7 @@ describe('share:check', () => {
       env: { JWT_SECRET: STRONG_SECRET, PREVIEW_PASSWORD, PORT: '4000', ...over.env },
       devJwtSecret: DEV_SECRET,
       seedAdminPassword: SEED_PASSWORD,
+      databaseFile: '/data/dev.db',
       databaseDir: '/data',
       freeBytes: () => over.free ?? 10 * 1024 ** 3,
       database: {
@@ -187,6 +188,15 @@ describe('share:check', () => {
     expect(text).toMatch(/FAIL.*seeded development password/);
     expect(text).toContain('/admin/password');
     expect(secretsIn(text)).toEqual([]);
+  });
+
+  it('names the database file it read and whether the stored password matches ADMIN_PASSWORD', async () => {
+    const seeded = (await runShareCheck(inputs({ seededStillWorks: true }))).lines.join('\n');
+    expect(seeded).toContain('INFO  Database inspected: /data/dev.db');
+    expect(seeded).toMatch(/matches ADMIN_PASSWORD from server\/\.env: yes \(database: \/data\/dev\.db\)/);
+    const changed = (await runShareCheck(inputs())).lines.join('\n');
+    expect(changed).toMatch(/matches ADMIN_PASSWORD from server\/\.env: no \(database: \/data\/dev\.db\)/);
+    expect(secretsIn(seeded + changed)).toEqual([]);
   });
 
   it('fails for a short JWT secret, the development secret or a placeholder', async () => {

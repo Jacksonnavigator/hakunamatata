@@ -42,13 +42,11 @@ function shareEnvironment() {
   return { env, dev, overridden };
 }
 
-/** Directory of the SQLite file (relative file: URLs are relative to server/prisma). */
-function databaseDir(url: string | undefined): string {
-  if (url?.startsWith('file:')) {
-    const file = url.slice('file:'.length).split('?')[0] ?? '';
-    return dirname(isAbsolute(file) ? file : resolve(serverDir, 'prisma', file));
-  }
-  return serverDir;
+/** The SQLite file DATABASE_URL points to (relative file: URLs are relative to server/prisma). */
+function databaseFile(url: string | undefined): string | undefined {
+  if (!url?.startsWith('file:')) return undefined;
+  const file = url.slice('file:'.length).split('?')[0] ?? '';
+  return isAbsolute(file) ? file : resolve(serverDir, 'prisma', file);
 }
 
 async function fetchTunnels(): Promise<Tunnel[]> {
@@ -73,7 +71,8 @@ async function check() {
       env,
       devJwtSecret: dev.JWT_SECRET,
       seedAdminPassword: dev.ADMIN_PASSWORD,
-      databaseDir: databaseDir(env.DATABASE_URL),
+      databaseFile: databaseFile(env.DATABASE_URL) ?? `(not a file: DATABASE_URL is not a file: URL)`,
+      databaseDir: dirname(databaseFile(env.DATABASE_URL) ?? join(serverDir, 'x')),
       freeBytes: (dir) => {
         const s = statfsSync(dir);
         return s.bavail * s.bsize;

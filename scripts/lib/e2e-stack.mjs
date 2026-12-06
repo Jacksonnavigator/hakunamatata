@@ -2,12 +2,74 @@
 // never hit a running suite or build. The API runs without --watch on its own port; for e2e, a Vite
 // instance on another port proxies /api to it. API output (including the log mailer's emails) goes
 // to a file the caller can read.
-import { spawn, spawnSync } from 'node:child_process';
-import { mkdirSync, openSync, closeSync } from 'node:fs';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
+import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { parseEnv } from 'node:util';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
+const serverDir = join(root, 'server');
+
+// ---------- e2e database ----------
+// Every e2e stack runs on its own freshly migrated and seeded SQLite database in a temporary
+// directory (hmt-e2e-db-*), never on the development database from server/.env. The directory is
+// deleted when the stack stops or the process exits; leftovers of killed runs are swept after 30 min.
+const DB_PREFIX = 'hmt-e2e-db-';
+const pause = new Int32Array(new SharedArrayBuffer(4));
+function removeDir(dir) {
+  for (let i = 0; i < 25 && existsSync(dir); i++) {
+    try {
+      rmSync(dir, { recursive: true, force: true });
+    } catch {
+      /* the API process may still hold the file for a moment */
+    }
+    if (existsSync(dir)) Atomics.wait(pause, 0, 0, 200);
+  }
+}
+
+function sweepStaleDatabases() {
+  for (const d of readdirSync(tmpdir(), { withFileTypes: true })) {
+    if (!d.isDirectory() || !d.name.startsWith(DB_PREFIX)) continue;
+    const dir = join(tmpdir(), d.name);
+    try {
+      if (Date.now() - statSync(dir).mtimeMs > 30 * 60 * 1000) removeDir(dir);
+    } catch {
+      /* gone already */
+    }
+  }
+}
+
+/**
+ * Creates, migrates and seeds a temporary database. The admin account is seeded from ADMIN_EMAIL /
+ * ADMIN_PASSWORD (shell, else server/.env), the credentials e2e-admin signs in with; they are never printed.
+ * Returns { url, dir, remove }.
+ */
+export function createE2eDatabase() {
+  sweepStaleDatabases();
+  const dir = mkdtempSync(join(tmpdir(), DB_PREFIX));
+  const remove = () => removeDir(dir);
+  process.on('exit', remove);
+  const url = `file:${join(dir, 'e2e.db').replace(/\\/g, '/')}`;
+  const dotenv = existsSync(join(serverDir, '.env')) ? parseEnv(readFileSync(join(serverDir, '.env'), 'utf8')) : {};
+  const env = {
+    ...process.env,
+    DATABASE_URL: url,
+    ADMIN_EMAIL: process.env.ADMIN_EMAIL || dotenv.ADMIN_EMAIL || 'admin@example.test',
+    ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || dotenv.ADMIN_PASSWORD || 'e2e-admin-password-123',
+  };
+  const prismaCli = createRequire(join(serverDir, 'package.json')).resolve('prisma/build/index.js');
+  try {
+    execFileSync(process.execPath, [prismaCli, 'migrate', 'deploy'], { cwd: serverDir, env, stdio: 'pipe' });
+    execFileSync(process.execPath, ['prisma/seed.ts'], { cwd: serverDir, env, stdio: 'pipe' });
+  } catch (err) {
+    remove();
+    throw new Error(`[e2e-stack] could not create the e2e database: ${String(err.stderr ?? err.message).slice(0, 500)}`);
+  }
+  return { url, dir, remove };
+}
 const API_PORT = Number(process.env.E2E_API_PORT ?? 4100);
 const CLIENT_PORT = Number(process.env.E2E_CLIENT_PORT ?? 5273);
 
@@ -76,6 +138,8 @@ export async function startApi({ port, name, env = {} }) {
  */
 export async function startStack(name) {
   const base = `http://localhost:${CLIENT_PORT}`;
+  const db = createE2eDatabase();
+  console.log(`[e2e-stack] fresh seeded database ${db.dir} (deleted when the stack stops)`);
   // E2E_SHARE=1: the single-origin preview server of npm run share (one process serves client/dist
   // and /api, production mode, PREVIEW_MODE on), without a tunnel.
   if (process.env.E2E_SHARE === '1') {
@@ -83,6 +147,7 @@ export async function startStack(name) {
       port: CLIENT_PORT,
       name,
       env: {
+        DATABASE_URL: db.url,
         NODE_ENV: 'production',
         PREVIEW_MODE: 'true',
         CLIENT_DIST_DIR: join(root, 'client', 'dist'),
@@ -96,13 +161,18 @@ export async function startStack(name) {
       },
     });
     console.log(`[e2e-stack] single-origin share server on :${CLIENT_PORT} (client/dist + /api, production, PREVIEW_MODE), log ${single.log}`);
-    return { base, apiLog: single.log, stop: single.stop };
+    const stopSingle = () => {
+      single.stop();
+      db.remove();
+    };
+    return { base, apiLog: single.log, stop: stopSingle };
   }
   // WHATSAPP_NUMBER falls back to the documented example number so the WhatsApp button renders.
   const api = await startApi({
     port: API_PORT,
     name,
     env: {
+      DATABASE_URL: db.url,
       MAIL_TRANSPORT: 'log',
       CLIENT_ORIGIN: base,
       SITE_URL: base,
@@ -122,6 +192,7 @@ export async function startStack(name) {
   const stop = () => {
     kill(client);
     api.stop();
+    db.remove();
   };
   process.on('exit', stop);
   try {

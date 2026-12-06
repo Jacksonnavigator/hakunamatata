@@ -19,6 +19,8 @@ export interface ShareCheckInputs {
   devJwtSecret?: string;
   /** ADMIN_PASSWORD from server/.env: the password the admin account was seeded with. */
   seedAdminPassword?: string;
+  /** The database file the checks read (printed, so a check of the wrong database is obvious). */
+  databaseFile: string;
   /** Where the database file lives (for the disk-space check). */
   databaseDir: string;
   freeBytes: (dir: string) => number;
@@ -50,6 +52,8 @@ export async function runShareCheck(input: ShareCheckInputs): Promise<ShareCheck
     lines.push(`  FAIL  ${msg}`);
   };
   const { env } = input;
+  const info = (msg: string) => lines.push(`  INFO  ${msg}`);
+  info(`Database inspected: ${input.databaseFile}`);
 
   // 1. Disk space on the drive holding the database.
   try {
@@ -92,12 +96,16 @@ export async function runShareCheck(input: ShareCheckInputs): Promise<ShareCheck
     if (!input.seedAdminPassword) {
       warn('ADMIN_PASSWORD is not in server/.env, so the seeded password cannot be compared. Make sure you changed it in the admin.');
     } else if (await input.database.adminAcceptsPassword(input.seedAdminPassword)) {
+      info(`Stored admin password matches ADMIN_PASSWORD from server/.env: yes (database: ${input.databaseFile})`);
       fail(
         'The admin account still has the seeded development password (ADMIN_PASSWORD in server/.env). Change it first: ' +
           'npm run dev, open http://localhost:5173/admin/password (admin menu: "Change password"), sign in and save a new password of 12+ characters. ' +
           'Do not run npm run seed afterwards: seeding resets the admin password to ADMIN_PASSWORD.',
       );
-    } else pass('Admin password has been changed from the seeded one');
+    } else {
+      info(`Stored admin password matches ADMIN_PASSWORD from server/.env: no (database: ${input.databaseFile})`);
+      pass('Admin password has been changed from the seeded one');
+    }
   }
 
   // 5. Optional password gate for the whole preview.

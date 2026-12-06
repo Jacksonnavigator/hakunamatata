@@ -1,4 +1,13 @@
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { defineConfig } from 'vitest/config';
+
+// Every run gets its own freshly seeded database in a temporary directory (never server/prisma/dev.db);
+// test/global-setup.ts builds it and deletes the directory when the run ends.
+const testDbDir = process.env.HMT_TEST_DB_DIR ?? mkdtempSync(join(tmpdir(), 'hmt-test-db-'));
+process.env.HMT_TEST_DB_DIR = testDbDir;
+const testDatabaseUrl = `file:${join(testDbDir, 'test.db').replace(/\\/g, '/')}`;
 
 export default defineConfig({
   test: {
@@ -11,7 +20,7 @@ export default defineConfig({
       NODE_ENV: 'test',
       CLIENT_ORIGIN: 'http://localhost:5173',
       JWT_SECRET: 'test-only-secret-not-used-in-any-environment-000',
-      DATABASE_URL: 'file:./test.db',
+      DATABASE_URL: testDatabaseUrl,
       OWNER_EMAIL: 'owner@example.test',
       SITE_URL: 'http://localhost:5173',
       MAIL_TRANSPORT: 'log',
