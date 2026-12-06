@@ -1,6 +1,7 @@
-// Starts a private API + client pair for an e2e suite, so a dev-server restart can never hit a running suite.
-// The API runs without --watch on its own port; a Vite instance on another port proxies /api to it.
-// API output (including the log mailer's emails) goes to a file the suite can read.
+// Starts private API (and client) processes for e2e suites and the prerenderer, so a dev-server restart can
+// never hit a running suite or build. The API runs without --watch on its own port; for e2e, a Vite
+// instance on another port proxies /api to it. API output (including the log mailer's emails) goes
+// to a file the caller can read.
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, openSync, closeSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +14,7 @@ const CLIENT_PORT = Number(process.env.E2E_CLIENT_PORT ?? 5273);
 async function waitFor(url, what, proc, timeoutMs = 60_000) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
-    if (proc.exitCode !== null) throw new Error(`[e2e-stack] ${what} exited early with code ${proc.exitCode}`);
+    if (proc.exitCode !== null) throw new Error(`[stack] ${what} exited early with code ${proc.exitCode}`);
     try {
       const res = await fetch(url);
       if (res.status < 500) return;
@@ -22,7 +23,7 @@ async function waitFor(url, what, proc, timeoutMs = 60_000) {
     }
     await new Promise((r) => setTimeout(r, 300));
   }
-  throw new Error(`[e2e-stack] ${what} did not start within ${timeoutMs / 1000}s (${url})`);
+  throw new Error(`[stack] ${what} did not start within ${timeoutMs / 1000}s (${url})`);
 }
 
 function kill(proc) {
@@ -32,38 +33,24 @@ function kill(proc) {
 }
 
 /**
- * Start the stack. Returns { base, apiLog, stop }.
- * @param {string} name used for the log file name under tmp/e2e-output
+ * Start the API alone (no --watch) on `port`. Returns { url, log, stop }.
+ * @param {{ port: number, name: string, env?: Record<string, string> }} opts
  */
-export async function startStack(name) {
+export async function startApi({ port, name, env = {} }) {
   const logDir = join(root, 'tmp', 'e2e-output');
   mkdirSync(logDir, { recursive: true });
-  const apiLog = join(logDir, `${name}-api.log`);
-  const out = openSync(apiLog, 'w');
-  const base = `http://localhost:${CLIENT_PORT}`;
-
+  const log = join(logDir, `${name}-api.log`);
+  const out = openSync(log, 'w');
   const api = spawn(process.execPath, ['--env-file-if-exists=.env', 'src/index.ts'], {
     cwd: join(root, 'server'),
     // --env-file does not override variables already set, so these win over server/.env.
-    // WHATSAPP_NUMBER falls back to the documented example number so the WhatsApp button renders.
-    env: {
-      ...process.env,
-      PORT: String(API_PORT),
-      MAIL_TRANSPORT: 'log',
-      CLIENT_ORIGIN: base,
-      SITE_URL: base,
-      WHATSAPP_NUMBER: process.env.WHATSAPP_NUMBER || '+255 700 000 000',
-    },
+    env: { ...process.env, PORT: String(port), ...env },
     stdio: ['ignore', out, out],
   });
-  const client = spawn(process.execPath, [join(root, 'node_modules/vite/bin/vite.js'), '--port', String(CLIENT_PORT), '--strictPort'], {
-    cwd: join(root, 'client'),
-    env: { ...process.env, API_PROXY_TARGET: `http://localhost:${API_PORT}` },
-    stdio: 'ignore',
-  });
-
+  let stopped = false;
   const stop = () => {
-    kill(client);
+    if (stopped) return;
+    stopped = true;
     kill(api);
     try {
       closeSync(out);
@@ -72,13 +59,55 @@ export async function startStack(name) {
     }
   };
   process.on('exit', stop);
+  const url = `http://localhost:${port}`;
   try {
-    await waitFor(`http://localhost:${API_PORT}/api/health`, 'API', api);
+    await waitFor(`${url}/api/health`, `API (log: ${log})`, api);
+  } catch (err) {
+    stop();
+    throw err;
+  }
+  return { url, log, stop };
+}
+
+/**
+ * Start the API + a client (Vite dev server, or the production build with E2E_DIST=1) for an e2e suite.
+ * Returns { base, apiLog, stop }.
+ * @param {string} name used for the log file name under tmp/e2e-output
+ */
+export async function startStack(name) {
+  const base = `http://localhost:${CLIENT_PORT}`;
+  // WHATSAPP_NUMBER falls back to the documented example number so the WhatsApp button renders.
+  const api = await startApi({
+    port: API_PORT,
+    name,
+    env: {
+      MAIL_TRANSPORT: 'log',
+      CLIENT_ORIGIN: base,
+      SITE_URL: base,
+      WHATSAPP_NUMBER: process.env.WHATSAPP_NUMBER || '+255 700 000 000',
+    },
+  });
+  // E2E_DIST=1: serve the production build (prerendered client/dist) instead of the Vite dev server.
+  const fromDist = process.env.E2E_DIST === '1';
+  const clientArgs = fromDist
+    ? [join(root, 'scripts/serve-dist.mjs'), `--port=${CLIENT_PORT}`, `--api=${api.url}`]
+    : [join(root, 'node_modules/vite/bin/vite.js'), '--port', String(CLIENT_PORT), '--strictPort'];
+  const client = spawn(process.execPath, clientArgs, {
+    cwd: join(root, 'client'),
+    env: { ...process.env, API_PROXY_TARGET: api.url },
+    stdio: 'ignore',
+  });
+  const stop = () => {
+    kill(client);
+    api.stop();
+  };
+  process.on('exit', stop);
+  try {
     await waitFor(`${base}/`, 'client', client);
   } catch (err) {
     stop();
     throw err;
   }
-  console.log(`[e2e-stack] API on :${API_PORT} (no watch), client on :${CLIENT_PORT}, API log ${apiLog}`);
-  return { base, apiLog, stop };
+  console.log(`[e2e-stack] API on :${API_PORT} (no watch), client on :${CLIENT_PORT} (${fromDist ? 'production build, serve-dist' : 'Vite dev server'}), API log ${api.log}`);
+  return { base, apiLog: api.log, stop };
 }

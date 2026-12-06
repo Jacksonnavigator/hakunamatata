@@ -97,7 +97,7 @@ function TourFinder() {
           </h2>
           {showPrices && <p className="text-sm text-ink-500">{site.pricingNote}</p>}
         </div>
-      <div id={resultsId} className={`mt-8 transition-opacity ${tours.isFetching ? 'opacity-60' : ''}`}>
+      <div id={resultsId} className={`mt-8 transition-opacity ${tours.isPlaceholderData ? 'opacity-60' : ''}`}>
         {tours.error ? (
           <ErrorMessage />
         ) : !tours.data ? (

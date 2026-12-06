@@ -5,7 +5,7 @@ import { QueryState } from '@/components/QueryState';
 import { RichText } from '@/components/RichText';
 import { BlogCard, formatPostDate } from '@/components/BlogCard';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
-import { Img } from '@/components/ui/Img';
+import { HeroPreload, Img } from '@/components/ui/Img';
 import { useBlogPost } from '@/hooks/queries';
 import { site } from '@/config/site';
 
@@ -33,7 +33,7 @@ export default function BlogPostPage() {
         const url = `${site.url}/blog/${p.slug}`;
         return (
           <>
-            <Seo title={p.title} description={p.excerpt} image={p.coverImage} />
+            <Seo title={p.title} description={p.excerpt} image={p.coverImage} type="article" />
             <article className="container-page max-w-3xl py-10 md:py-14" data-post={p.slug}>
               <nav aria-label="Breadcrumb" className="mb-6 text-sm">
                 <Link to="/blog" className="text-earth-700 underline">
@@ -56,7 +56,8 @@ export default function BlogPostPage() {
                   </p>
                 )}
               </header>
-              <Img src={p.coverImage} alt="" priority className="mt-8 aspect-[16/9] w-full rounded-2xl" />
+              <HeroPreload src={p.coverImage} />
+            <Img src={p.coverImage} alt="" priority className="mt-8 aspect-[16/9] w-full rounded-2xl" />
               <p className="mt-8 text-xl text-ink-900">{p.excerpt}</p>
               <RichText body={p.body} className="mt-6" />
 

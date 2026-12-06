@@ -17,6 +17,7 @@ import { blogRouter } from './routes/blog.ts';
 import { legalRouter, siteRouter } from './routes/site.ts';
 import { searchRouter } from './routes/search.ts';
 import { newsletterRouter } from './routes/newsletter.ts';
+import { seoRouter } from './routes/seo.ts';
 import { errorHandler, notFound } from './middleware/errors.ts';
 import { hidePrices } from './middleware/hidePrices.ts';
 import { createMailer, type Mailer } from './mail/mailer.ts';
@@ -87,6 +88,7 @@ export function createApp(env: Env, deps: AppDeps = {}): Express {
   app.use('/api/legal', legalRouter);
   app.use('/api/site', siteRouter(env));
   app.use('/api/search', searchRouter);
+  app.use('/api/seo', seoRouter(env));
   app.use('/api/newsletter', newsletterRouter(env, mailer, formLimiter));
   app.use('/api/admin', adminRouter(env, storage, deps.loginLimits ?? { perIp: 20, perEmail: 5 }));
   app.use('/uploads', serveUploads(env.UPLOAD_DIR));

@@ -5,6 +5,7 @@ import { QueryState, ErrorMessage } from '@/components/QueryState';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { site } from '@/config/site';
 import { usePage, useRates } from '@/hooks/queries';
+import { useMounted } from '@/hooks/useMounted';
 import { MONTHS, categoryLabel, formatUsd, styleLabel } from '@/lib/format';
 import type { RateSeason, SeasonLevel, TourCategory, TourStyle } from '@/lib/types';
 
@@ -16,6 +17,8 @@ const monthList = (months: number[]) => months.map((m) => MONTHS[m - 1]).join(',
 export default function RateGuidePage() {
   const page = usePage('rate-guide');
   const rates = useRates();
+  // The print date is the visitor's date, so it is filled in after hydration.
+  const mounted = useMounted();
 
   return (
     <QueryState {...page} data={page.data?.data}>
@@ -31,7 +34,7 @@ export default function RateGuidePage() {
             <p className="text-sm">{site.name} · {site.url.replace(/^https?:\/\//, '')}</p>
             <p className="mt-1 font-serif text-3xl">{content.title}</p>
             <p className="mt-2 text-sm">{content.intro}</p>
-            <p className="mt-1 text-xs">Printed {new Date().toLocaleDateString('en-GB', { dateStyle: 'long' })}</p>
+            <p className="mt-1 text-xs">Printed {mounted ? new Date().toLocaleDateString('en-GB', { dateStyle: 'long' }) : ''}</p>
           </header>
 
           <div className="container-page space-y-14 py-14 md:space-y-16 md:py-20 print:space-y-6 print:p-0">

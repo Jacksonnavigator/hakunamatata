@@ -11,15 +11,16 @@ import { ButtonLink } from '@/components/ui/Button';
 import { usePage, useParks, useTours } from '@/hooks/queries';
 import { useHashScroll } from '@/hooks/useHashScroll';
 import type { Circuit, PageContent } from '@/lib/types';
+import { faqPageJsonLd, type JsonLdObject } from '@/lib/jsonLd';
 
-function Shell({ slug, children }: { slug: string; children: (c: PageContent) => React.ReactNode }) {
+function Shell({ slug, children, jsonLd }: { slug: string; children: (c: PageContent) => React.ReactNode; jsonLd?: (c: PageContent) => JsonLdObject | null }) {
   const page = usePage(slug);
   useHashScroll(Boolean(page.data));
   return (
     <QueryState {...page} data={page.data?.data}>
       {(content) => (
         <>
-          <Seo title={content.metaTitle} description={content.metaDescription} image={content.heroImage} appendSiteName={false} />
+          <Seo title={content.metaTitle} description={content.metaDescription} image={content.heroImage} appendSiteName={false} breadcrumb={content.title} jsonLd={[jsonLd?.(content) ?? null]} />
           <PageHero eyebrow={content.eyebrow} title={content.title} intro={content.intro} image={content.heroImage} />
           <div className="container-page space-y-16 py-14 md:space-y-20 md:py-20">{children(content)}</div>
         </>
@@ -228,7 +229,7 @@ export function CircuitPage({ slug, circuit }: { slug: string; circuit: Circuit 
 
 export function FaqPage() {
   return (
-    <Shell slug="faq">
+    <Shell slug="faq" jsonLd={(c) => faqPageJsonLd((c.faqGroups ?? []).flatMap((g) => g.items))}>
       {(c) => (
         <div className="grid gap-10 lg:grid-cols-[14rem_1fr]">
           <nav aria-label="FAQ topics" className="lg:sticky lg:top-28 lg:self-start">
