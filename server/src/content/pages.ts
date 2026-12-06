@@ -56,6 +56,10 @@ export interface PageContent {
   faqGroups?: FaqGroup[];
   /** Official sources, e.g. visa and health authorities */
   links?: ExternalLink[];
+  /** The client's own text in the structured text format (pages loaded from content/client/). */
+  body?: string;
+  /** Labelled "needs client photo" placeholders (only the client's own, consented photos go here). */
+  photoSlots?: string[];
   /** Home page sections (home only) */
   home?: HomeBlocks;
 }

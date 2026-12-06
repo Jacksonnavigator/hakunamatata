@@ -146,6 +146,10 @@ export interface PageContent {
   team?: { name: string; role: string; bio: string; isPlaceholder: boolean }[];
   faqGroups?: { id: string; topic: string; items: { question: string; answer: string }[] }[];
   links?: { label: string; url: string; note?: string }[];
+  /** The client's own text (structured text format), for pages loaded from content/client/. */
+  body?: string;
+  /** Labelled "needs client photo" placeholders (only the client's own, consented photos go here). */
+  photoSlots?: string[];
   home?: HomeBlocks;
 }
 

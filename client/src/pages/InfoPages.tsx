@@ -5,6 +5,7 @@ import { PageHero } from '@/components/PageHero';
 import { CardGridSkeleton, QueryState } from '@/components/QueryState';
 import { Prose } from '@/components/Prose';
 import { Accordion } from '@/components/Accordion';
+import { RichText } from '@/components/RichText';
 import { CardGrid, ParkCard, TourCard } from '@/components/cards';
 import { ButtonLink } from '@/components/ui/Button';
 import { usePage, useParks, useTours } from '@/hooks/queries';
@@ -61,13 +62,19 @@ export function AboutPage() {
     <Shell slug="about">
       {(c) => (
         <>
-          <Sections sections={c.sections} />
-          <section aria-labelledby="why-heading">
-            <h2 id="why-heading" className="mb-8 text-3xl md:text-4xl">
-              What makes us different
-            </h2>
-            <Features items={c.features} />
-          </section>
+          {c.body ? (
+            <ClientText body={c.body} />
+          ) : (
+            <>
+              <Sections sections={c.sections} />
+              <section aria-labelledby="why-heading">
+                <h2 id="why-heading" className="mb-8 text-3xl md:text-4xl">
+                  What makes us different
+                </h2>
+                <Features items={c.features} />
+              </section>
+            </>
+          )}
           {c.team && c.team.length > 0 && (
             <section id="team" aria-labelledby="team-heading" className="scroll-mt-24">
               <h2 id="team-heading" className="text-3xl md:text-4xl">
@@ -109,6 +116,32 @@ export function WhyUsPage() {
   );
 }
 
+/** The client's own text, rendered exactly as stored (headings, paragraphs and lists only). */
+function ClientText({ body }: { body: string }) {
+  return <RichText body={body} className="max-w-3xl" />;
+}
+
+/**
+ * Labelled photo placeholders where only the client's own (consented) photos may go, e.g. the
+ * Hadzabe and Datoga communities. Never filled with stock or other people's photos.
+ */
+function PhotoSlots({ slots }: { slots: string[] }) {
+  return (
+    <ul className="grid gap-6 sm:grid-cols-2" data-photo-slots>
+      {slots.map((s) => (
+        <li key={s}>
+          <figure className="overflow-hidden rounded-3xl border border-dashed border-sand-300 bg-white">
+            <img src="/images/pages/needs-client-photo.svg" alt="" width={1600} height={900} className="aspect-[16/9] w-full" />
+            <figcaption className="p-4 text-sm text-ink-700" data-placeholder>
+              <strong>Needs client photo:</strong> {s}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Closing call to action for planning pages (no prices: it asks for a quote). */
 function QuoteCta() {
   return (
@@ -135,7 +168,8 @@ export function ContentPage({ slug, cta = false }: { slug: string; cta?: boolean
       {(c) => (
         <>
           <Features items={c.features} />
-          <Sections sections={c.sections} />
+          {c.body ? <ClientText body={c.body} /> : <Sections sections={c.sections} />}
+          {c.photoSlots && c.photoSlots.length > 0 && <PhotoSlots slots={c.photoSlots} />}
           {cta && <QuoteCta />}
         </>
       )}

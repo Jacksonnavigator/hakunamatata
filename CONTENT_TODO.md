@@ -177,8 +177,30 @@ everything else is draft and needs client sign-off. Source: `server/src/content/
 - [ ] /tailor-made: "How it works" and "What we can plan" are DRAFT.
 - [ ] /our-guides: guide names, photos and biographies (placeholder). Features are brief facts.
 - [ ] /our-safari-vehicles: fleet photos (placeholder). Features are brief facts.
-- [ ] /our-story, /responsible-tourism, /camping-safaris, /cultural-experiences: placeholder pages; the client's
-      own text (content/client/*.md) is loaded verbatim in Part 3. Their one-line intros are DRAFT.
+- [x] /our-story, /responsible-tourism, /camping-safaris, /cultural-experiences: now the client's own text (Part 3, below).
 - [ ] Home "Explore" grid heading "Where would you like to start?" is DRAFT.
 - [ ] Photos for all new pages: SVG placeholders in client/public/images/pages/ until real photos are supplied.
       No photos of Hadzabe or Datoga people without the client's own consented images.
+## Client texts, verbatim (client feedback pass, Part 3)
+
+Loaded word for word from `content/client/*.md` into the Page table (editable in Admin > Pages).
+`server/test/client-text.test.ts` fails if the site's text differs from the source files.
+
+| Source file | Page |
+| --- | --- |
+| about-us.md | /about |
+| our-story.md | /our-story |
+| purpose-mission-vision.md | /responsible-tourism |
+| hadzabe-datoga.md | /cultural-experiences |
+| camping-safaris.md | /camping-safaris |
+
+- [ ] SEO (DRAFT): each meta description is the opening sentence(s) of the page's first full paragraph,
+      unchanged. Page titles for search results are the existing drafts in `server/src/content/navPages.ts`
+      and `infoPages.ts` (About). Confirm or supply your own.
+- [ ] Original quirks kept on purpose, as supplied: "heritage ." (space before the full stop) and
+      "local  knowledge" (double space) in our-story.md. Tell us if you want them corrected.
+- [ ] **Needs client photo**: /cultural-experiences has two labelled placeholders (Hadzabe visit, Datoga
+      blacksmith or homestead). Only the client's own photos taken with the community's consent; no stock
+      or third-party photos of Hadzabe or Datoga people.
+- [ ] Photos for /about, /our-story, /responsible-tourism and /camping-safaris (SVG placeholders for now).
+- [ ] /about: the "Our team" cards remain placeholders until names, roles and photos are supplied.

@@ -5,6 +5,7 @@ import bcrypt from 'bcrypt';
 import { parks } from './seed-data/parks.ts';
 import { defaultExclusions, defaultFaqs, defaultInclusions, defaultPackingList, routes, tours } from './seed-data/tours.ts';
 import { blogPosts, legalPages, rates, testimonials } from './seed-data/misc.ts';
+import { loadClientPages } from '../src/content/clientText.ts';
 
 const prisma = new PrismaClient();
 const PLACEHOLDER_COPY = 'Full description to be supplied by Hakuna Matata Tanzania.'; // TODO: confirm with client
@@ -86,6 +87,11 @@ async function seedContent() {
 async function seedPages() {
   for (const p of legalPages) {
     await prisma.page.upsert({ where: { slug: p.slug }, update: {}, create: { ...p, published: true, isPlaceholder: true } });
+  }
+  // The client's own texts (content/client/*.md), word for word. Created once: edits made in the
+  // admin are never overwritten by re-seeding.
+  for (const p of loadClientPages()) {
+    await prisma.page.upsert({ where: { slug: p.slug }, update: {}, create: { ...p, published: true, isPlaceholder: false } });
   }
 }
 

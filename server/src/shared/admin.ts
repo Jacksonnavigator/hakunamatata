@@ -146,6 +146,17 @@ export const blogPostSchema = z.object({
   publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD'),
 });
 
+/**
+ * Text pages stored in the Page table (the client's own texts and the legal pages). The slug is
+ * fixed: pages are edited, never created or deleted from the admin.
+ */
+export const pageSchema = z.object({
+  title: text(200, 2),
+  metaDescription: text(320, 10),
+  body: text(50_000, 10),
+  published: z.boolean(),
+});
+
 export const testimonialSchema = z.object({
   name: text(100, 2),
   country: optionalText(80),

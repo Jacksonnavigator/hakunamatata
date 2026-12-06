@@ -11,6 +11,7 @@ import {
   parkSchema,
   rateSchema,
   routeSchema,
+  pageSchema,
   testimonialSchema,
   tourSchema,
 } from '@shared/admin';
@@ -39,6 +40,8 @@ export interface ResourceConfig {
   title: (row: Row) => string;
   /** Has a published flag shown in the list. */
   publishable?: boolean;
+  /** Rows are edited only: no New or Delete buttons (e.g. text pages tied to fixed URLs). */
+  fixed?: boolean;
   /** Public page for a row, opened from the list. */
   publicUrl?: (row: Row) => string | null;
 }
@@ -265,7 +268,35 @@ export const RESOURCES: ResourceConfig[] = [
       { name: 'quote', label: 'Quote', kind: 'textarea', wide: true, rows: 6 },
     ],
   },
-];
+  {
+    path: 'pages',
+    label: 'Pages',
+    singular: 'page',
+    schema: pageSchema as unknown as ResourceConfig['schema'],
+    fixed: true,
+    publishable: true,
+    publicUrl: (r) => `/${String(r.slug)}`,
+    title: (r) => String(r.title),
+    columns: [
+      { header: 'Address', cell: (r) => `/${String(r.slug)}` },
+      { header: 'Title', cell: (r) => String(r.title) },
+      { header: 'Updated', cell: (r) => String(r.updatedAt ?? '').slice(0, 10) },
+    ],
+    defaults: () => ({ title: '', metaDescription: '', body: '', published: true }),
+    fields: [
+      { name: 'title', label: 'Page title', kind: 'text', wide: true },
+      { name: 'metaDescription', label: 'Search engine description', kind: 'textarea', wide: true, rows: 3, hint: 'Shown in search results. About 150 characters.' },
+      { name: 'published', label: 'Published (visible on the website)', kind: 'checkbox' },
+      {
+        name: 'body',
+        label: 'Page text',
+        kind: 'textarea',
+        wide: true,
+        rows: 24,
+        hint: 'Separate paragraphs with a blank line. "## " starts a heading, "* " or "- " starts a list item.',
+      },
+    ],
+  },];
 
 /** API row -> form values: arrays to newline/comma text, dates to YYYY-MM-DD, nulls to ''. */
 export function toForm(fields: FieldDef[], row: Record<string, unknown>): Record<string, unknown> {

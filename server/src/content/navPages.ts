@@ -164,6 +164,11 @@ export const navPages: Record<string, PageContent> = {
     heroImage: '/images/pages/cultural-experiences.svg',
     features: [],
     sections: awaiting('The Hadzabe and Datoga experience'),
+    // No photos of Hadzabe or Datoga people except the client's own consented images.
+    photoSlots: [
+      "Hadzabe community visit at Lake Eyasi (the client's own consented photo)",
+      "Datoga blacksmith or homestead visit (the client's own consented photo)",
+    ],
     isPlaceholder: true,
   },
 };

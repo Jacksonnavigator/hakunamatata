@@ -61,9 +61,11 @@ function ResourceList({ config }: { config: ResourceConfig }) {
     <div>
       <AdminHead title={config.label} />
       <PageHeader title={config.label}>
-        <Link to={`/admin/${config.path}/new`} className="inline-flex items-center rounded-full bg-acacia-800 px-5 py-2.5 text-sm font-medium text-sand-50 hover:bg-acacia-700">
-          New {config.singular}
-        </Link>
+        {!config.fixed && (
+          <Link to={`/admin/${config.path}/new`} className="inline-flex items-center rounded-full bg-acacia-800 px-5 py-2.5 text-sm font-medium text-sand-50 hover:bg-acacia-700">
+            New {config.singular}
+          </Link>
+        )}
       </PageHeader>
       {notice && (
         <div className="mb-4">
@@ -126,9 +128,11 @@ function ResourceList({ config }: { config: ResourceConfig }) {
                             {row.published ? 'Unpublish' : 'Publish'}
                           </button>
                         )}
-                        <button type="button" className="text-earth-700 underline" onClick={() => openDelete(row)} aria-label={`Delete ${config.title(row)}`}>
-                          Delete
-                        </button>
+                        {!config.fixed && (
+                          <button type="button" className="text-earth-700 underline" onClick={() => openDelete(row)} aria-label={`Delete ${config.title(row)}`}>
+                            Delete
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>

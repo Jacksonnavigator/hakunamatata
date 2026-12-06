@@ -76,9 +76,9 @@ describe('admin route protection', () => {
       'PATCH /api/admin/tours/:id/published', 'PUT /api/admin/parks/:id', 'POST /api/admin/routes', 'PUT /api/admin/rates/:id',
       'DELETE /api/admin/posts/:id', 'POST /api/admin/testimonials', 'POST /api/admin/uploads',
     ]) expect(keys).toContain(expected);
-    // 3 auth (me, logout, password) + 8 inbox/dashboard/export + 30 CRUD (6 resources x 5) + 1 publish toggle + 1 upload.
+    // 3 auth (me, logout, password) + 8 inbox/dashboard/export + 35 CRUD (7 resources x 5, incl. pages) + 1 publish toggle + 1 upload.
     // Update this number deliberately when adding an admin route; the 401 test below covers it automatically.
-    expect(protectedRoutes).toHaveLength(43);
+    expect(protectedRoutes).toHaveLength(48);
   });
 
   it('every admin route except login returns 401 without a session (with and without a same-origin header)', async () => {
@@ -492,5 +492,34 @@ describe('image uploads', () => {
     const { app } = makeApp();
     const agent = await signedIn(app);
     expect((await agent.post('/api/admin/uploads').set('Origin', ORIGIN).field('note', 'x')).status).toBe(400);
+  });
+});
+
+// ---------- text pages (client texts) ----------
+describe('admin pages resource', () => {
+  it('edits a client text page and the public page shows it; pages cannot be created or deleted', async () => {
+    const { app } = makeApp();
+    const agent = await signedIn(app);
+    const list = await agent.get('/api/admin/pages');
+    expect(list.status).toBe(200);
+    const row = (list.body.data as { id: string; slug: string }[]).find((p) => p.slug === 'our-story');
+    expect(row, 'our-story page row').toBeDefined();
+    const original = (await agent.get(`/api/admin/pages/${row!.id}`)).body.data as { title: string; metaDescription: string; body: string; published: boolean };
+    try {
+      const edited = { ...original, body: `${original.body}\n\n## Admin edit check\n\nEdited from the admin.` };
+      expect((await agent.put(`/api/admin/pages/${row!.id}`).set('Origin', ORIGIN).send(edited)).status).toBe(200);
+      const pub = await request(app).get('/api/pages/our-story');
+      expect(pub.body.data.body).toContain('## Admin edit check');
+
+      expect((await agent.put(`/api/admin/pages/${row!.id}`).set('Origin', ORIGIN).send({ ...original, published: false })).status).toBe(200);
+      expect((await request(app).get('/api/pages/our-story')).status).toBe(404);
+    } finally {
+      // Restore the verbatim text (test/client-text.test.ts checks it).
+      expect((await agent.put(`/api/admin/pages/${row!.id}`).set('Origin', ORIGIN).send(original)).status).toBe(200);
+    }
+    expect((await request(app).get('/api/pages/our-story')).body.data.body).toBe(original.body);
+
+    expect((await agent.post('/api/admin/pages').set('Origin', ORIGIN).send(original)).status).toBe(405);
+    expect((await agent.delete(`/api/admin/pages/${row!.id}`).set('Origin', ORIGIN)).status).toBe(405);
   });
 });

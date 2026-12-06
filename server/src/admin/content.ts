@@ -1,4 +1,4 @@
-// Admin CRUD for tours, parks, Kilimanjaro routes, rates, blog posts and testimonials.
+// Admin CRUD for tours, parks, Kilimanjaro routes, rates, blog posts and testimonials, and editing of text pages.
 // Each resource is validated with the shared schema (server/src/shared/admin.ts).
 // Public endpoints read straight from the database, so changes show on the site immediately.
 import { Router } from 'express';
@@ -9,6 +9,7 @@ import { asyncHandler } from '../lib/http.ts';
 import { HttpError } from '../middleware/errors.ts';
 import {
   blogPostSchema,
+  pageSchema,
   parkSchema,
   rateSchema,
   routeSchema,
@@ -181,7 +182,23 @@ const testimonials: Resource<typeof testimonialSchema> = {
   },
 };
 
-export const resources = { tours, parks, routes, rates, posts, testimonials } as const;
+// ---------- text pages (client texts and legal pages) ----------
+// Edit only: each page belongs to a fixed URL, so the admin cannot create or delete one.
+const pagesResource: Resource<typeof pageSchema> = {
+  schema: pageSchema,
+  list: () =>
+    prisma.page.findMany({ select: { id: true, slug: true, title: true, published: true, isPlaceholder: true, updatedAt: true }, orderBy: { slug: 'asc' } }),
+  get: (id) => prisma.page.findUnique({ where: { id } }),
+  async create() {
+    throw new HttpError(405, 'Pages belong to fixed addresses on the website and cannot be added here.');
+  },
+  update: (id, p) => prisma.page.update({ where: { id }, data: p, select: { id: true } }),
+  async remove() {
+    throw new HttpError(405, 'Pages cannot be deleted. Untick Published to hide one from the website.');
+  },
+};
+
+export const resources = { tours, parks, routes, rates, posts, testimonials, pages: pagesResource } as const;
 
 function mount<S extends z.ZodType>(router: Router, path: string, r: Resource<S>, label: string): void {
   router.get(`/${path}`, asyncHandler(async (_req, res) => res.json({ data: await r.list() })));
@@ -227,6 +244,7 @@ export function contentRouter(): Router {
   mount(router, 'rates', rates, 'Rate');
   mount(router, 'posts', posts, 'Blog post');
   mount(router, 'testimonials', testimonials, 'Testimonial');
+  mount(router, 'pages', pagesResource, 'Page');
 
   // Quick publish toggle for tours ("unpublish instead of delete").
   router.patch(
