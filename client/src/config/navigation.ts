@@ -79,34 +79,37 @@ export const mainNav: NavItem[] = [
   { label: 'Contact', to: '/contact' },
 ];
 
-/** Footer sitemap: every nav destination plus help pages. */
+/**
+ * Footer: three short columns. The header menus already list every safari type, route and About page,
+ * so the footer only links the main sections and the help pages (no repeats of the sub-menus).
+ */
 export const footerNav: NavGroup[] = [
   {
-    heading: 'Safaris',
+    heading: 'Explore',
     links: [
-      ...safariLinks,
+      { label: 'Safaris', to: '/safaris' },
+      { label: 'Kilimanjaro', to: '/kilimanjaro' },
+      { label: 'Zanzibar', to: '/zanzibar' },
       { label: 'National parks', to: '/parks' },
-      { label: 'Tailor-made', to: '/tailor-made' },
       { label: 'Plan My Safari', to: '/plan-my-safari' },
       { label: 'Rate guide', to: '/rate-guide', pricesOnly: true },
     ],
   },
   {
-    heading: 'Kilimanjaro & Zanzibar',
-    links: [{ label: 'Climbing Kilimanjaro', to: '/kilimanjaro' }, ...kiliRoutes, { label: 'Zanzibar', to: '/zanzibar' }],
-  },
-  {
-    heading: 'About Us',
-    links: [...aboutLinks, { label: 'Reviews', to: '/reviews' }],
+    heading: 'Company',
+    links: [
+      { label: 'About us', to: '/about' },
+      { label: 'Why us', to: '/why-us' },
+      { label: 'Reviews', to: '/reviews' },
+      { label: 'Blog', to: '/blog' },
+    ],
   },
   {
     heading: 'Help',
     links: [
       { label: 'Contact', to: '/contact' },
-      { label: 'Blog', to: '/blog' },
       { label: 'Travel info', to: '/travel-info' },
       { label: 'FAQ', to: '/faq' },
-      { label: 'Search', to: '/search' },
       { label: 'Photo credits', to: '/photo-credits' },
     ],
   },

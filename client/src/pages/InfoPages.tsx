@@ -1,5 +1,6 @@
 // About, Why Us, FAQ and Travel Info: copy from GET /api/pages/:slug.
-import { ExternalLink } from 'lucide-react';
+import { ChevronDown, ExternalLink } from 'lucide-react';
+import { parseRichText } from '@shared/richText';
 import { Seo } from '@/components/Seo';
 import { PageHero } from '@/components/PageHero';
 import { CardGridSkeleton, QueryState } from '@/components/QueryState';
@@ -117,9 +118,89 @@ export function WhyUsPage() {
   );
 }
 
-/** The client's own text, rendered exactly as stored (headings, paragraphs and lists only). */
+/**
+ * The client's own text, word for word. Long texts read as a short page: the intro stays open, each
+ * "## " section is a collapsible block (closed by default, text still in the HTML), and an "On this
+ * page" box beside it jumps to a section and opens it. Texts without sections render as before.
+ */
 function ClientText({ body }: { body: string }) {
-  return <RichText body={body} className="max-w-3xl" />;
+  const blocks = parseRichText(body);
+  const first = blocks.findIndex((b) => b.type === 'h2');
+  if (first === -1) return <RichText body={body} className="max-w-3xl" />;
+  const intro = blocks.slice(0, first);
+  const sections: { id: string; title: string; blocks: RichBlock[] }[] = [];
+  for (const b of blocks.slice(first)) {
+    if (b.type === 'h2') sections.push({ id: b.id ?? '', title: b.text, blocks: [] });
+    else sections[sections.length - 1]!.blocks.push(b);
+  }
+  const openSection = (id: string) => {
+    const el = document.getElementById(`section-${id}`);
+    if (el instanceof HTMLDetailsElement) el.open = true;
+  };
+  return (
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+      <div className="min-w-0 space-y-6">
+        {intro.length > 0 && <Blocks blocks={intro} />}
+        <div className="divide-y divide-sand-200 rounded-3xl border border-sand-200 bg-white">
+          {sections.map((s) => (
+            <details key={s.id} id={`section-${s.id}`} className="group px-5 md:px-7">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+                <h2 id={s.id} className="scroll-mt-28 text-xl text-ink-900 md:text-2xl">
+                  {s.title}
+                </h2>
+                <ChevronDown aria-hidden="true" size={22} className="shrink-0 text-earth-700 transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="pb-6">
+                <Blocks blocks={s.blocks} />
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+      <aside aria-labelledby="on-this-page" className="rounded-3xl bg-sand-100 p-6 lg:sticky lg:top-28">
+        <p id="on-this-page" className="text-xs font-semibold tracking-[0.16em] text-earth-700 uppercase">
+          On this page
+        </p>
+        <ul className="mt-3 space-y-2 text-sm">
+          {sections.map((s) => (
+            <li key={s.id}>
+              <a href={`#section-${s.id}`} onClick={() => openSection(s.id)} className="text-ink-800 hover:text-earth-700 hover:underline">
+                {s.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6">
+          <ButtonLink to="/plan-my-safari">Plan my trip</ButtonLink>
+        </div>
+      </aside>
+    </div>
+  );
+}
+
+type RichBlock = ReturnType<typeof parseRichText>[number];
+
+/** Paragraphs, lists and sub-headings of the client's text (same styles as RichText). */
+function Blocks({ blocks }: { blocks: RichBlock[] }) {
+  return (
+    <div className="space-y-4 text-lg text-ink-700">
+      {blocks.map((b, i) =>
+        b.type === 'h3' ? (
+          <h3 key={i} id={b.id} className="pt-2 text-xl text-ink-900">
+            {b.text}
+          </h3>
+        ) : b.type === 'ul' ? (
+          <ul key={i} className="list-disc space-y-2 pl-6">
+            {b.items.map((item, j) => (
+              <li key={j}>{item}</li>
+            ))}
+          </ul>
+        ) : b.type === 'h2' ? null : (
+          <p key={i}>{b.text}</p>
+        ),
+      )}
+    </div>
+  );
 }
 
 /**

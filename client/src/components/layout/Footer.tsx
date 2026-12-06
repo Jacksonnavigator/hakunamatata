@@ -1,8 +1,7 @@
 import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Camera, ChevronDown, Mail, Phone, PlayCircle, ShieldCheck, Siren } from 'lucide-react';
+import { Camera, ChevronDown, Mail, Phone, PlayCircle, Siren } from 'lucide-react';
 import { DAY_TRIPS_PATH, liveFooterNav, livePolicyNav, withPriceLinks } from '@/config/navigation';
-import { credentials } from '@/config/brand';
 import { site } from '@/config/site';
 import { Logo } from '@/components/ui/Logo';
 import { useSiteInfo } from '@/hooks/queries';
@@ -46,8 +45,8 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Four link columns; accordions below md (links stay in the DOM, so they remain crawlable) */}
-      <div className="container-page py-4 md:grid md:grid-cols-2 md:gap-10 md:py-14 lg:grid-cols-4">
+      {/* Three link columns; accordions below md (links stay in the DOM, so they remain crawlable) */}
+      <div className="container-page py-4 md:grid md:grid-cols-3 md:gap-10 md:py-12">
         {columns.map((group, i) => (
           <FooterColumn key={group.heading} heading={group.heading} id={`footer-col-${i}`}>
             <ul className="space-y-2.5">
@@ -64,8 +63,8 @@ export function Footer() {
       </div>
 
       {/* Contact, emergency line and social links (all from server env vars) */}
-      <div className="container-page grid gap-8 border-t border-sand-50/10 py-8 text-sm md:py-10 md:grid-cols-[1fr_auto]">
-        <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="container-page flex flex-col gap-4 border-t border-sand-50/10 py-6 text-sm md:flex-row md:items-start md:justify-between md:py-8">
+        <ul className="flex flex-wrap gap-x-8 gap-y-3">
           <li className="flex items-start gap-2.5">
             <Mail aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-sunset-300" />
             {info?.email ? (
@@ -89,7 +88,7 @@ export function Footer() {
           <li className="flex items-start gap-2.5">
             <Siren aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-sunset-300" />
             <span>
-              <span className="block text-sand-200">Emergency line for travellers on a trip (not for bookings)</span>
+              <span className="text-sand-200">Emergency (travellers on a trip): </span>
               {info?.emergencyPhone ? (
                 <a href={`tel:${info.emergencyPhone.replace(/[^\d+]/g, '')}`} className="text-sand-50 underline">
                   {info.emergencyPhone}
@@ -99,23 +98,24 @@ export function Footer() {
               )}
             </span>
           </li>
-          {info?.offices.map((o) => (
-            <li key={o.city} className="text-sand-200">
-              <span className="font-medium text-sand-50">{o.city}</span> · {o.role}
+          {info && info.offices.length > 0 && (
+            <li className="text-sand-200">
+              <span className="font-medium text-sand-50">Offices:</span> {info.offices.map((o) => o.city).join(' · ')}
             </li>
-          ))}
+          )}
         </ul>
-        <div>
-          <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-sunset-300 uppercase">Follow us</p>
-          <ul className="flex gap-2">
+        {/* Social icons appear once the handles are set (no "to be confirmed" pills in the footer). */}
+        {(info?.instagram || info?.youtube) && (
+          <ul className="flex gap-2" aria-label="Follow us">
             {[
               { name: 'Instagram', handle: info?.instagram, href: (h: string) => `https://www.instagram.com/${h}/`, Icon: Camera },
               { name: 'YouTube', handle: info?.youtube, href: (h: string) => `https://www.youtube.com/@${h}`, Icon: PlayCircle },
-            ].map(({ name, handle, href, Icon }) => (
-              <li key={name}>
-                {handle ? (
+            ]
+              .filter((s) => s.handle)
+              .map(({ name, handle, href, Icon }) => (
+                <li key={name}>
                   <a
-                    href={href(handle)}
+                    href={href(handle!)}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${name} (opens in a new tab)`}
@@ -123,42 +123,16 @@ export function Footer() {
                   >
                     <Icon aria-hidden="true" size={20} />
                   </a>
-                ) : (
-                  <span
-                    title={`${name} handle to be confirmed`}
-                    className="inline-flex h-11 items-center gap-2 rounded-full border border-dashed border-sand-50/25 px-3 text-xs text-sand-300 italic"
-                  >
-                    <Icon aria-hidden="true" size={16} />
-                    {name} to be confirmed
-                  </span>
-                )}
-              </li>
-            ))}
+                </li>
+              ))}
           </ul>
-        </div>
-      </div>
-
-      {/* Credentials: text badges (real logos to be supplied by the client) */}
-      <div className="border-t border-sand-50/10">
-        <ul className="container-page flex flex-wrap gap-2 py-6 md:gap-3 md:py-8" aria-label="Credentials">
-          {credentials.map((c) => (
-            <li
-              key={c.id}
-              className="inline-flex items-center gap-2 rounded-full border border-sand-50/20 px-4 py-2 text-xs text-sand-100"
-              data-credential={c.id}
-            >
-              <ShieldCheck aria-hidden="true" size={15} className="text-sunset-300" />
-              <span className="font-semibold text-sand-50">{c.name}</span>
-              <span className="hidden text-sand-200 sm:inline">· {c.detail}</span>
-            </li>
-          ))}
-        </ul>
+        )}
       </div>
 
       <div className="border-t border-sand-50/10">
         <div className="container-page flex flex-col gap-3 py-6 text-sm text-sand-200 lg:flex-row lg:items-center lg:justify-between">
           <p>
-            © {year} {info?.company.tradingName ?? site.name}. 100% locally owned and operated.
+            © {year} {info?.company.tradingName ?? site.name}
           </p>
           <nav aria-label="Policies">
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
