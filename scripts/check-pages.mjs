@@ -55,18 +55,40 @@ const SCREENSHOT_PATHS = ['/', '/safaris', '/safaris/serengeti-6-day-safari', '/
 
 const page = await launchPage();
 
+let delayedLoads = 0;
 if (chunkDelay > 0) {
   const html = await fetch(`${base}/`).then((r) => r.text());
   const entry = html.match(/<script[^>]*type="module"[^>]*src="([^"]+)"/)?.[1];
   if (!entry) throw new Error('--delay-chunks: entry script not found in the page HTML');
-  await page.send('Network.setCacheDisabled', { cacheDisabled: true }); // every page load waits again
   await page.send('Fetch.enable', { patterns: [{ urlPattern: '*/assets/*.js', requestStage: 'Request' }] });
   page.on(({ method, params }) => {
     if (method !== 'Fetch.requestPaused') return;
-    const go = () => page.send('Fetch.continueRequest', { requestId: params.requestId }).catch(() => {});
-    const path = new URL(params.request.url).pathname;
-    if (path === entry || (delayOnly && !new RegExp(delayOnly).test(path))) go();
-    else setTimeout(go, chunkDelay);
+    const { requestId, request } = params;
+    const path = new URL(request.url).pathname;
+    if (path === entry || (delayOnly && !new RegExp(delayOnly).test(path))) {
+      page.send('Fetch.continueRequest', { requestId }).catch(() => {});
+      return;
+    }
+    // Served by the checker after the delay with Cache-Control: no-store, so the browser requests the
+    // delayed chunk again on every page load while everything else stays cached (keeps the crawl fast).
+    delayedLoads++;
+    setTimeout(async () => {
+      try {
+        const res = await fetch(request.url);
+        const body = Buffer.from(await res.arrayBuffer()).toString('base64');
+        await page.send('Fetch.fulfillRequest', {
+          requestId,
+          responseCode: res.status,
+          responseHeaders: [
+            { name: 'Content-Type', value: res.headers.get('content-type') ?? 'text/javascript' },
+            { name: 'Cache-Control', value: 'no-store' },
+          ],
+          body,
+        });
+      } catch {
+        page.send('Fetch.continueRequest', { requestId }).catch(() => {});
+      }
+    }, chunkDelay);
   });
   console.log(`Delaying ${delayOnly ? `JS chunks matching /${delayOnly}/` : `every JS chunk except ${entry}`} by ${chunkDelay} ms`);
 }
@@ -280,6 +302,7 @@ console.log(
     : 'Price scan skipped: SHOW_PRICES is on',
 );
 const hydrated = [...results.values()].filter((r) => r.hydrated).length;
+if (chunkDelay > 0) console.log(`Delayed chunk loads: ${delayedLoads} (${chunkDelay} ms each)`);
 console.log(`Hydrated from prerendered HTML: ${hydrated} of ${results.size} pages; hydration warnings: ${hydrationWarnings.length}`);
 for (const h of hydrationWarnings) console.log(`  HYDRATION ${h}`);
 console.log(`Internal links found: ${linkSources.size} unique paths, ${hashLinks.length} hash links`);
