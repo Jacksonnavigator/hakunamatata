@@ -76,6 +76,28 @@ export async function startApi({ port, name, env = {} }) {
  */
 export async function startStack(name) {
   const base = `http://localhost:${CLIENT_PORT}`;
+  // E2E_SHARE=1: the single-origin preview server of npm run share (one process serves client/dist
+  // and /api, production mode, PREVIEW_MODE on), without a tunnel.
+  if (process.env.E2E_SHARE === '1') {
+    const single = await startApi({
+      port: CLIENT_PORT,
+      name,
+      env: {
+        NODE_ENV: 'production',
+        PREVIEW_MODE: 'true',
+        CLIENT_DIST_DIR: join(root, 'client', 'dist'),
+        MAIL_TRANSPORT: 'log',
+        PAYMENTS_ENABLED: 'false',
+        SHOW_PRICES: '',
+        SHOW_SAMPLE_REVIEWS: 'true',
+        CLIENT_ORIGIN: base,
+        SITE_URL: base,
+        WHATSAPP_NUMBER: process.env.WHATSAPP_NUMBER || '+255 700 000 000',
+      },
+    });
+    console.log(`[e2e-stack] single-origin share server on :${CLIENT_PORT} (client/dist + /api, production, PREVIEW_MODE), log ${single.log}`);
+    return { base, apiLog: single.log, stop: single.stop };
+  }
   // WHATSAPP_NUMBER falls back to the documented example number so the WhatsApp button renders.
   const api = await startApi({
     port: API_PORT,

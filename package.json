@@ -27,7 +27,9 @@
     "e2e:nav": "node scripts/e2e-nav.mjs",
     "images:placeholders": "node scripts/placeholder-images.mjs",
     "images:photos": "node scripts/process-photos.mjs",
-    "photos:audit": "node scripts/photos-audit.mjs"
+    "photos:audit": "node scripts/photos-audit.mjs",
+    "share:check": "node server/src/share/cli.ts check",
+    "share": "node server/src/share/cli.ts start"
   },
   "allowScripts": {
     "@prisma/client@6.19.3": true,
