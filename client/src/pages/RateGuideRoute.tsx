@@ -1,8 +1,8 @@
-import { lazy } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useSiteInfo } from '@/hooks/queries';
+import { lazyTracked } from '@/lib/revalidateAfterHydration';
 
-const RateGuidePage = lazy(() => import('@/pages/RateGuidePage'));
+const RateGuidePage = lazyTracked(() => import('@/pages/RateGuidePage'));
 
 /**
  * /rate-guide shows the rate guide only while prices are public (SHOW_PRICES=true). Otherwise it
