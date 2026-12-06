@@ -25,16 +25,21 @@ one port. It does **not** start ngrok; you start the tunnel yourself first.
    - `PREVIEW_PASSWORD`: the password visitors must type to open the preview; any user name works.
      Recommended. If you leave it empty, anyone with the link can open the site.
    - `PORT=4000`: keep this unless port 4000 is busy. ngrok must forward to the same port.
-5. **Change the admin password.** `npm run share:check` refuses to continue while the admin account
-   still has the seeded development password:
-   1. run `npm run dev`;
-   2. open http://localhost:5173/admin/password (admin menu: "Change password") and sign in;
-   3. save a new password of 12 or more characters;
-   4. stop the dev server.
+   - `DATABASE_URL=file:./share.db`: the preview's own database (this is also the default when the
+     line is missing). It never uses the development database `dev.db`.
+   - `ADMIN_EMAIL` and `ADMIN_PASSWORD`: the admin account of the sharing database. The password must
+     be 12 or more characters and different from `ADMIN_PASSWORD` in `server/.env`.
+5. **Create the sharing database.** Run `npm run share:db`. It creates `server/prisma/share.db`
+   (git-ignored), applies the migrations and adds the demo content only: tours, parks, routes, blog
+   posts, pages, labelled sample reviews and the admin account from `server/.env.share`. It adds no
+   enquiries, bookings or subscribers. It prints only the file path, never a password.
+   - It refuses to run if `ADMIN_PASSWORD` is missing, shorter than 12 characters or the same as the
+     development password.
+   - It refuses to overwrite an existing `share.db`. To start again from clean demo data (for example
+     after a demo, or after changing `ADMIN_PASSWORD`), run `npm run share:db -- --reset`.
 
-   **Do not run `npm run seed` afterwards.** Seeding resets the admin password to `ADMIN_PASSWORD` from
-   `server/.env`, and you would have to change it again.
-
+   **Never run `npm run seed` for sharing.** It seeds the development database and resets that admin
+   password to `ADMIN_PASSWORD` from `server/.env`.
 ## 2. Each time you share
 
 Use two PowerShell windows in the repository folder.
@@ -58,8 +63,12 @@ npm run share         # checks again, builds for the ngrok URL, then serves on p
 
 `share:check` verifies the following:
 
+- which database file it inspected (printed first; it fails if that is the development database);
 - the database is migrated and seeded and has an admin account;
-- the admin password is no longer the seeded one;
+- the stored admin password is not the development password from `server/.env` (read from that file
+  directly, even though `server/.env.share` sets its own `ADMIN_PASSWORD`);
+- how many enquiries, bookings and subscribers the database holds (INFO only, so you can see the demo
+  data is clean);
 - `JWT_SECRET` is new and strong;
 - whether `PREVIEW_PASSWORD` is set (a warning only);
 - ngrok is running with an https tunnel to the same port;
@@ -83,6 +92,7 @@ ignored, and the check prints a note.
 | `SHOW_PRICES` | unset: no prices anywhere |
 | `SHOW_SAMPLE_REVIEWS` | `true`: the sample reviews show, labelled as samples |
 | `PREVIEW_MODE` | `true`: `noindex` on every response, and robots.txt disallows everything |
+| `DATABASE_URL` | from `server/.env.share`; `file:./share.db` when not set (never the one in `server/.env`) |
 | `PREVIEW_PASSWORD` | from `server/.env.share` (the password prompt) |
 | `CLIENT_DIST_DIR` | `client/dist`: the API process also serves the built site |
 
@@ -103,14 +113,17 @@ ignored, and the check prints a note.
 
 ## 4. Stopping and cleaning up
 
-1. Press **Ctrl+C** in window 2 to stop the preview server.
-2. Press **Ctrl+C** in window 1 to close the tunnel. The link stops working at once.
-3. Optionally, read what was submitted. Quote and contact requests are in the admin
-   (`npm run dev`, then /admin). Emails that would have been sent are in the server output.
+1. Optionally, before stopping, read what the client submitted. Quote and contact requests are in the
+   sharing database: sign in at `/admin` on the preview URL with the `server/.env.share` admin account.
+   Emails that would have been sent are in the window 2 output. (`npm run dev` shows the development
+   database, not these.)
+2. Press **Ctrl+C** in window 2 to stop the preview server.
+3. Press **Ctrl+C** in window 1 to close the tunnel. The link stops working at once.
 4. Before going back to normal development, run `npm run build` once if you want `client/dist`
    rebuilt for localhost. The shared build has the ngrok address baked into its canonical URLs and
    sitemap.
-5. `server/.env.share` can stay for next time. It is git-ignored, so never commit it or send it to
+5. `share.db` keeps what was submitted until you recreate it with `npm run share:db -- --reset`.
+6. `server/.env.share` can stay for next time. It is git-ignored, so never commit it or send it to
    anyone. To revoke access permanently, change `PREVIEW_PASSWORD`, or reset your authtoken in the
    ngrok dashboard.
 
