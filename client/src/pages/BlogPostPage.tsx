@@ -5,7 +5,7 @@ import { QueryState } from '@/components/QueryState';
 import { RichText } from '@/components/RichText';
 import { BlogCard, formatPostDate } from '@/components/BlogCard';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
-import { HeroPreload, Img } from '@/components/ui/Img';
+import { HeroPreload, Img, withStandIns } from '@/components/ui/Img';
 import { useBlogPost } from '@/hooks/queries';
 import { site } from '@/config/site';
 
@@ -56,8 +56,8 @@ export default function BlogPostPage() {
                   </p>
                 )}
               </header>
-              <HeroPreload src={p.coverImage} />
-            <Img src={p.coverImage} alt="" priority className="mt-8 aspect-[16/9] w-full rounded-2xl" />
+              <HeroPreload src={withStandIns(p.coverImage, p)} />
+            <Img src={withStandIns(p.coverImage, p)} alt="" priority className="mt-8 aspect-[16/9] w-full rounded-2xl" />
               <p className="mt-8 text-xl text-ink-900">{p.excerpt}</p>
               <RichText body={p.body} className="mt-6" />
 

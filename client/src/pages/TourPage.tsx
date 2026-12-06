@@ -10,6 +10,7 @@ import { Gallery } from '@/components/Gallery';
 import { Testimonials } from '@/components/Testimonials';
 import { TourCard } from '@/components/cards';
 import { ButtonLink } from '@/components/ui/Button';
+import { photoFor, withStandIns } from '@/components/ui/Img';
 import { SNAP_ITEM, SNAP_ROW } from '@/components/ui/snapRow';
 import { whatsappHref } from '@/components/WhatsAppButton';
 import { site } from '@/config/site';
@@ -52,6 +53,15 @@ function TourView({ tour }: { tour: TourDetail }) {
   const bookHref = `/book?tour=${encodeURIComponent(tour.slug)}`;
   const bookLabel = price !== undefined ? 'Request to book' : 'Request a quote';
   const priceLabel = tour.priceConfirmed ? 'Starts from' : 'Indicative price from';
+  // No photo of its own: a photo of a park the tour visits (lib/standIns.ts). Gallery slots without a
+  // photo take the next park photo not already on the page, with that photo's own alt text.
+  const heroImage = withStandIns(tour.heroImage, tour);
+  const shown = new Set([heroImage]);
+  const gallery = tour.gallery.map((g) => {
+    const src = withStandIns(g.src, tour, shown);
+    shown.add(src);
+    return src === g.src ? g : { src, alt: photoFor(src)?.credit?.alt ?? g.alt };
+  });
 
   return (
     <>
@@ -61,7 +71,7 @@ function TourView({ tour }: { tour: TourDetail }) {
         image={tour.heroImage}
         jsonLd={[touristTripJsonLd(tour, `/safaris/${tour.slug}`), faqPageJsonLd(tour.faqs)]}
       />
-      <PageHero eyebrow={`${categoryLabel[tour.category]} · ${styleLabel[tour.style]}`} title={tour.title} intro={tour.summary} image={tour.heroImage} imageAlt={tour.title} tall>
+      <PageHero eyebrow={`${categoryLabel[tour.category]} · ${styleLabel[tour.style]}`} title={tour.title} intro={tour.summary} image={heroImage} imageAlt={tour.title} tall>
         <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sand-100">
           <span className="inline-flex items-center gap-2">
             <Clock aria-hidden="true" size={18} className="text-sunset-300" /> {formatDays(tour.durationDays)}
@@ -117,7 +127,7 @@ function TourView({ tour }: { tour: TourDetail }) {
             {tour.gallery.length > 0 && (
               <div className="mt-8">
                 <h3 className="sr-only">Gallery</h3>
-                <Gallery images={tour.gallery} title={tour.title} />
+                <Gallery images={gallery} title={tour.title} />
               </div>
             )}
           </section>

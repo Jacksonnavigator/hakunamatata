@@ -207,13 +207,224 @@ Candidates were filtered automatically (licence, width, landscape, place named i
 - **Why picked:** Golden-hour wetland with hippos in the water.
 - **Place check:** Title "Katavi sunset"; floodplain wetland typical of Katavi.
 
+## Coverage pass (December 2026)
+
+Same rules and process as above (Commons API only; Openverse was the fallback and returned nothing usable). Slots chosen by `npm run photos:audit`, in priority order: Home cards, then parks, Kilimanjaro routes, Zanzibar items and the remaining page heroes. Every candidate sheet was reviewed visually, and every chosen photo was checked again after processing. "Place check" lists the place words found in the Commons title, description or categories (fetched again before download).
+
+### `pages/why-us`
+
+- **File:** In the Ngorongoro Crater (2405440942) (William Warby from London, England)
+- **Source:** https://commons.wikimedia.org/wiki/File:In_the_Ngorongoro_Crater_(2405440942).jpg
+- **Licence:** [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- **Candidates considered:** 12 passed the filter (rejected: licence not in allowed list 2, too small 3, type image/tiff 1, not landscape 1). Others reviewed: Serengeti plain (3199410442).jpg; Mountains of the Serengeti.jpg; Kopjes on the serengeti national park tanzania africa landscape.jpg; Tanzania (Serengeti National Park) Kopjes, the great granite mass, are an attractive feature of the Serengeti landscape (21246555775).jpg; Zebra crossing road at the Ngorongoro crater, Tanzania.jpg; and 6 more.
+- **Why picked:** Track across the green crater floor with the wall under cloud; open sky for the card text. Rejected: #9 archive scan with handwriting on the border, #10 Unsplash re-upload. The description carries a "permission to use" note that allows commercial use and accepts any attribution; recorded here.
+- **Place check:** ngorongoro (Ngorongoro; Tanzania photographs taken on 2008-04-04; Photographs by William Warby).
+
+### `pages/rate-guide`
+
+- **File:** Line of Zebra on the Plains (49688548783) (Eric Kilby from Somerville, MA, USA)
+- **Source:** https://commons.wikimedia.org/wiki/File:Line_of_Zebra_on_the_Plains_(49688548783).jpg
+- **Licence:** [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- **Candidates considered:** 12 passed the filter (rejected: too small 7, not landscape 2, type image/gif 1, licence not in allowed list 1). Others reviewed: Equus quagga -Serengeti National Park, Tanzania-8.jpg; Great Migration in Kogatende, Serengeti by Tanzania GET Safaris.jpg; Eastern Serengeti 2012 05 31 2933 (7522624174).jpg; Eastern Serengeti 2012 05 31 2931 (7522624524).jpg; Zebras in Tanzania 2765 Nevit.jpg; and 6 more.
+- **Why picked:** Clean line of zebras with acacias, no vehicles. Rejected: #9 and #10 show another operator's safari vehicle.
+- **Place check:** serengeti (Standing animals; 6 mammals; Tanzania photographs taken on 2020-02-25).
+
+### `pages/reviews`
+
+- **File:** Serengeti Sunrise - Flickr - Eric Kilby (Eric Kilby from Somerville, MA, USA)
+- **Source:** https://commons.wikimedia.org/wiki/File:Serengeti_Sunrise_-_Flickr_-_Eric_Kilby.jpg
+- **Licence:** [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- **Candidates considered:** 12 passed the filter (rejected: too small 1, not landscape 3). Others reviewed: 004 Sunrise at Serengeti National Park Photo by Giles Laurent.jpg; 019 Sunrise in the Serengeti National Park Photo by Giles Laurent.jpg; Serengeti Sunrise Beams.jpg; Mara River Sunrise Aerial View Serengeti Nov26 A7R 07185.jpg; Serengeti Sunrise Mencer no Serengeti (3949384173).jpg; and 6 more.
+- **Why picked:** Calm sunrise with acacia silhouettes; a balloon is only a speck. Rejected: #6 a group of people.
+- **Place check:** serengeti (Vachellia abyssinica; Crepuscular rays i).
+
+### `pages/tailor-made`
+
+- **File:** Landscape near Lake Natron (11) (28483840912) (Richard Mortel from Riyadh, Saudi Arabia)
+- **Source:** https://commons.wikimedia.org/wiki/File:Landscape_near_Lake_Natron_(11)_(28483840912).jpg
+- **Licence:** [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- **Candidates considered:** 12 passed the filter (rejected: too small 6, licence not in allowed list 1, type image/gif 1, type image/tiff 2, not landscape 1). Others reviewed: Kilimanjaro and Arusha National Parks map-fr.jpg; Arusha-NatPark-Ngurdoto-Crater.jpg; Mt Meru.jpg; Landscape near Lake Natron (7) (28558101556).jpg; Landscape near Lake Natron (8) (27974909793).jpg; and 6 more.
+- **Why picked:** Varied landscape (stream, wetland, escarpment) for a page about trips built around the traveller. Rejected: #1 a map.
+- **Place check:** natron (Lake Natron; Tanzania photographs taken on 2016-06-07; Photographs by Richard Mortel).
+
+### `pages/blog`
+
+- **File:** Lioness atop a kopje, Serengeti (3) (28340872970) (Richard Mortel from Riyadh, Saudi Arabia)
+- **Source:** https://commons.wikimedia.org/wiki/File:Lioness_atop_a_kopje,_Serengeti_(3)_(28340872970).jpg
+- **Licence:** [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- **Candidates considered:** 12 passed the filter (rejected: not landscape 4, too small 5). Others reviewed: Lioness atop a kopje, Serengeti (1) (28625989105).jpg; Lioness atop a kopje, Serengeti (4) (28625747275).jpg; Lioness atop a kopje, Serengeti (2) (28546900151).jpg; Kopje-1001.jpg; Serengeti camp Lobo JF.jpg; and 6 more.
+- **Why picked:** Lioness on a kopje with the plains behind: wide, readable at card size. Rejected: #6 and #7 a camp with people and a vehicle.
+- **Place check:** serengeti (Tanzania photographs taken on 2016-06-10; Lions of Serengeti National Park; Lions on granite).
+
+### `pages/contact`
+
+- **File:** View of Mount Meru Arusha (Arnold Tibaijuka)
+- **Source:** https://commons.wikimedia.org/wiki/File:View_of_Mount_Meru_Arusha.jpg
+- **Licence:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- **Candidates considered:** 12 passed the filter (rejected: not landscape 8, too small 7, type image/tiff 10). Others reviewed: Arusha Airport with Mount Meru back ground.jpg; Look at Mt. Meru Arusha Tanzania.jpg; Arusha banner Mt. Meru.jpg; Tanganyika. En route to Arusha. 'Oldonyo Samba' Mount Meru from the west LOC matpc.17703.jpg; Tanganyika. En route to Arusha. Air view. Mount Meru seen from the plane LOC matpc.17701.jpg; and 6 more.
+- **Why picked:** Mount Meru above forest, the landmark over Arusha, where the office is. Rejected: #1 airline logo on an aircraft, #3 hotel buildings, #10 a photo from South Africa (wrong country, passed the text filter).
+- **Place check:** arusha, meru (Mount Meru; Volcanoes in).
+
+### `parks/mikumi`
+
+- **File:** Giraffes in Mikumi National Park, Tanzania (Rasheedhrasheed)
+- **Source:** https://commons.wikimedia.org/wiki/File:Giraffes_in_Mikumi_National_Park,_Tanzania.jpg
+- **Licence:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- **Candidates considered:** 12 passed the filter (rejected: licence not in allowed list 16, too small 5, not landscape 13). Others reviewed: Zebras Habitats in Mikumi National Park Tanzania.jpg; Mikumi national park entrance.JPG; Mikumi National Park (3179054985).jpg; Vista - Mikumi National Park - Tanzania - 02 (8892044881).jpg; Vista - Mikumi National Park - Tanzania - 04 (8892574930).jpg; and 6 more.
+- **Why picked:** Giraffe in typical dry Mikumi grassland. Rejected: #3 park entrance and its sign, #9 and #11 people, cars and buildings.
+- **Place check:** mikumi (Giraffa camelopardalis tippelskirchi of Mikumi National Park; Tanzania ).
+
+### `parks/saadani`
+
+- **File:** A baobab Tree in Saadani National Park (Rasheedhrasheed)
+- **Source:** https://commons.wikimedia.org/wiki/File:A_baobab_Tree_in_Saadani_National_Park.jpg
+- **Licence:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- **Candidates considered:** 12 passed the filter (rejected: not landscape 5, too small 7). Others reviewed: Saadani National Park road.jpg; Saadani National Park Natural habitats.jpg; Saadani national park road.jpg; A group of forest Palm trees in the Saadani National Park, Tanzania.jpg; Water tunk at saadani National Park.jpg; and 6 more.
+- **Why picked:** Baobab above green coastal grassland; checked at full size: no watermark. Rejected: #9 and #11 carry a photographer watermark, #5 and #7 structures (water tank, abandoned house).
+- **Place check:** saadani (Saadani National Park; ).
+
+### `parks/udzungwa`
+
+- **File:** Udzungwa mountains-1 (Marc Veraart)
+- **Source:** https://commons.wikimedia.org/wiki/File:Udzungwa_mountains-1.jpg
+- **Licence:** [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- **Candidates considered:** 12 passed the filter (rejected: too small 12, not landscape 3, location not named 1). Others reviewed: Udzungwa Mountains National Park.jpg; Udzungwa Mountains National Park Banner.jpg; Mangabey monkey, Udzungwa Mountains National Park.JPG; Udzungwa Mountains-2.jpg; Waterfall on Sanje Falls trail at Udzungwa Mountains National Park.jpg; and 6 more.
+- **Why picked:** Waterfall on a forested cliff (Commons category: Sanje Falls), the park's best-known sight. Alternative: #6 Sanje Falls trail.
+- **Place check:** udzungwa, sanje (Sanje Falls).
+
+### `parks/mkomazi`
+
+- **File:** Mkomazi National Park-3 (Nicola Avery)
+- **Source:** https://commons.wikimedia.org/wiki/File:Mkomazi_National_Park-3.jpg
+- **Licence:** [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- **Candidates considered:** 6 passed the filter (rejected: not landscape 2, too small 4). Others reviewed: Mkomazi National Park-1.jpg; Mkomazi National Park-4.jpg; Mkomazi National Park-2.jpg; Kassina senegalensis in Tanzania 67318637.jpg; Passengers on a train from Moshi to Dar es Salaam, 19-02-2020.jpg.
+- **Why picked:** River pool with bush, the best of the three usable candidates. Rejected: #2 a safari vehicle, #5 a frog (not the park), #6 people on a train.
+- **Place check:** mkomazi (Mkomazi National Park).
+
+### `parks/kitulo`
+
+- **File:** Kitulo National Park 22 (Daniel Msirikale)
+- **Source:** https://commons.wikimedia.org/wiki/File:Kitulo_National_Park_22.jpg
+- **Licence:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- **Candidates considered:** 12 passed the filter (rejected: too small 2). Others reviewed: Kitulo National Park.jpg; Kitulo National Park Entry.JPG; Kitulo National Park 34.jpg; Kitulo National Park 82.jpg; Kitulo National Park 12.jpg; and 6 more.
+- **Why picked:** Wildflowers on the plateau, what the park is known for. Rejected: #2 the entry sign.
+- **Place check:** kitulo (Kitulo National Park; I).
+
+### `kilimanjaro/machame`
+
+- **File:** Senecio kilimanjari stream Tanzania (Stig Nygaard from Copenhagen, Denmark)
+- **Source:** https://commons.wikimedia.org/wiki/File:Senecio_kilimanjari_stream_Tanzania.jpg
+- **Licence:** [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- **Candidates considered:** 12 passed the filter (rejected: not landscape 4, too small 3). Others reviewed: Rainbow and Barranco wall, Barranco camp, Kilimanjaro region, Tanzania.jpg; Портеры на Килиманджаро перед подъёмом на стену Барранко.jpg; Портеры на Килиманджаро - подъём на стену Барранко.jpg; Портеры на Килиманджаро (стена Барранко).jpg; Lascar Kilimanjaro's peak from the top of the Great Barranco Wall (4464000949).jpg; and 6 more.
+- **Why picked:** Giant groundsels by a stream on the Machame-Mweka route (named in the description). Rejected: #2-#4 identifiable porters, #6 the gate sign, #7 a tour company sign, #1 other operators' tents.
+- **Place check:** machame (Dendrosenecio kilimanjari; Flora of Kilimanjaro; Tanzania photographs taken on 2007-11-06).
+
+### `kilimanjaro/marangu`
+
+- **File:** Kilimanjaro seen from Marangu route (16866692488) (Christoph Strässler from Oberdorf BL, Schweiz)
+- **Source:** https://commons.wikimedia.org/wiki/File:Kilimanjaro_seen_from_Marangu_route_(16866692488).jpg
+- **Licence:** [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- **Candidates considered:** 4 passed the filter (rejected: too small 9, not landscape 2). Others reviewed: Horombo Huts (17053013102).jpg; Mandara hut 2012 Mt-Krimanjaro.jpg; Lascar Jumping at the summit of the the tallest freestanding mountain on earth (3408927879).jpg.
+- **Why picked:** Kibo seen across moorland from the route itself. Alternative: #1 Horombo Huts. Rejected: #2 and #4 people.
+- **Place check:** marangu (Views of Kilimanjaro; Kilimanjaro in 2009; Tanzania photographs taken on 2009-02-09).
+
+### `pages/zanzibar-beaches`
+
+- **File:** White sandy beach at Nungwi, Zanzibar (ObonyoML)
+- **Source:** https://commons.wikimedia.org/wiki/File:White_sandy_beach_at_Nungwi,_Zanzibar.jpg
+- **Licence:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- **Candidates considered:** 12 passed the filter (rejected: too small 4, not landscape 8). Others reviewed: Bathers on Nungwi Beach, Zanzibar, Tanzania.jpg; Tourist ouvenirs for sale on Nungwi Beach, Zanzibar, Tanzania.jpg; Tourists and local people on Nungwi Beach, Zanzibar, Tanzania.jpg; Nungwi Beach, Zanzibar, Tanzania (south view from Z Hotel).jpg; Z Hotel, Nungwi Beach, Zanzibar, Tanzania (view from south).jpg; and 6 more.
+- **Why picked:** Empty white-sand beach with turquoise water. Rejected: #1, #4 and #12 crowds or identifiable people, #6 a hotel name, #10 boat names.
+- **Place check:** nungwi, zanzibar (Nungwi).
+
+### `pages/zanzibar-mnemba`
+
+- **File:** Mnemba island water (Frequenttravellerrands)
+- **Source:** https://commons.wikimedia.org/wiki/File:Mnemba_island_water.jpg
+- **Licence:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- **Candidates considered:** 12 passed the filter (rejected: too small 2, not landscape 7, location not named 6, licence not in allowed list 2). Others reviewed: Mnemba Atoll.jpg; Mnemba Atoll - 51862947275.jpg; Mnemba Atoll - 51862372378.jpg; Mnemba Atoll - 51861330937.jpg; Mnemba Atoll - 51862622509.jpg; and 6 more.
+- **Why picked:** Mnemba Island from the water (1,920 px, enough for the 1,600 px output). Rejected: #9 a thin panorama; the rest are underwater close-ups that do not show the island.
+- **Place check:** mnemba (Mnemba Island).
+
+### `pages/zanzibar-jozani`
+
+- **File:** Red Colobus 7 (Olivier Lejade from France)
+- **Source:** https://commons.wikimedia.org/wiki/File:Red_Colobus_7.jpg
+- **Licence:** [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- **Candidates considered:** 12 passed the filter (rejected: licence not in allowed list 2, not landscape 31, too small 8). Others reviewed: Red Colobus 3.jpg; Piliocolobus kirkii.jpg; Parque nacional de la Bahía Jozani Chwaka, Zanzíbar, Tanzania, 2024-06-02, DD 29.jpg; Camaleón africano delgado (Chamaeleo dilepis), parque nacional de la Bahía Jozani Chwaka, Zanzíbar, Tanzania, 2024-06-02, DD 35.jpg; Camaleón africano delgado (Chamaeleo dilepis), parque nacional de la Bahía Jozani Chwaka, Zanzíbar, Tanzania, 2024-06-02, DD 38.jpg; and 6 more.
+- **Why picked:** Red colobus, the animal Jozani is visited for (description names Jozani forest). Alternative: #12 forest path.
+- **Place check:** jozani (Piliocolobus kirkii; Animals of Jozani Chwaka Bay National Park).
+
+### `pages/faq`
+
+- **File:** The Flora and Fauna of Ngorongoro (Erasmus Kamugisha)
+- **Source:** https://commons.wikimedia.org/wiki/File:The_Flora_and_Fauna_of_Ngorongoro.jpg
+- **Licence:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- **Candidates considered:** 12 passed the filter (rejected: too small 3, not landscape 1). Others reviewed: Western white-bearded wildebeest (Connochaetes taurinus mearnsi) Mara River crossing 2b.jpg; Western white-bearded wildebeest (Connochaetes taurinus mearnsi) Mara River crossing 2d.jpg; Western white-bearded wildebeest (Connochaetes taurinus mearnsi) Mara River crossing 2f jumping.jpg; Western white-bearded wildebeest (Connochaetes taurinus mearnsi) Mara River crossing 2a Zebras.jpg; Western white-bearded wildebeest (Connochaetes taurinus mearnsi) Mara River crossing 2c.jpg; and 6 more.
+- **Why picked:** Crater wall and floor from the rim. Rejected: the wildebeest river crossings (Mara River, possibly the Kenyan side).
+- **Place check:** ngorongoro (Protected areas of Tanzania; Wiki Loves Earth 2026 in Tanzania).
+
+### `pages/travel-info`
+
+- **File:** Serengeti, Tanzania (2337934474) (Joachim Huber from Switzerland)
+- **Source:** https://commons.wikimedia.org/wiki/File:Serengeti,_Tanzania_(2337934474).jpg
+- **Licence:** [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- **Candidates considered:** 12 passed the filter (rejected: location not named 8, not landscape 9, too small 4). Others reviewed: Seronera Airstrip.jpg; Lobo Airstrip - Serengeti National Park.jpg; Kogatende Airstrip sign.jpg; Air Excel 5H-MEK Parked Kogatende Serengeti Oct26 A7CR 15607.jpg; Taxiing Auric Air 5H-AAG Kogatende Serengeti Oct26 A7CR 15604.jpg; and 6 more.
+- **Why picked:** A straight Serengeti road: travel without signage or vehicles. Rejected: #1 and #4-#7 aircraft and vehicles with airline and operator names, #3 a sign.
+- **Place check:** serengeti (Serengeti; Roads in Tanzania; February 2007 in Tanzania).
+
+### `pages/plan-my-safari`
+
+- **File:** Tarangire river (Clem23)
+- **Source:** https://commons.wikimedia.org/wiki/File:Tarangire_river.jpg
+- **Licence:** [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- **Candidates considered:** 9 passed the filter (rejected: too small 4, type image/gif 1). Others reviewed: Zebras drinking in Tarangire National Park.JPG; Giraffe (48798750092).jpg; Wildebeest on Serengeti Plains - Stefan Swanepoel .jpg; Great Migration in Kogatende, Serengeti by Tanzania GET Safaris.jpg; Eastern Serengeti 2012 05 31 2931 (7522624524).jpg; and 3 more.
+- **Why picked:** Tarangire River valley with baobabs: a typical safari landscape. Rejected: #8 Maasai Mara (Kenya), #1 a vehicle.
+- **Place check:** tarangire (GFDL; CC-BY-SA-2.5,2.0,1.0; Tarangire National Park).
+
+### `pages/book`
+
+- **File:** Ngorongoro-Crater-Rim-From-Bottom (Bjørn Christian Tørrissen)
+- **Source:** https://commons.wikimedia.org/wiki/File:Ngorongoro-Crater-Rim-From-Bottom.JPG
+- **Licence:** [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- **Candidates considered:** 12 passed the filter (rejected: licence not in allowed list 2, not landscape 1, too small 4). Others reviewed: Ngorongoro landscape (crater rim).jpg; Ngorongoro Conservation Area 2021-07 - the crater from the rim.jpg; Ngorongoro Conservation Area 2021-01 - the crater from the rim.jpg; Tanzania (Ngorongoro) First sun lights at Ngorongoro crater rim (20705558373).jpg; Ngorongoro Crater Panorama.jpg; and 6 more.
+- **Why picked:** Cloud on the crater rim above the floor and lake. Rejected: #3 is the photo the Ngorongoro tour already uses.
+- **Place check:** ngorongoro (Ngorongoro).
+
+### `pages/responsible-tourism`
+
+- **File:** Aerial view of Lake Masek, Ngorongoro Conservation Area, Tanzania (Arnold Tibaijuka)
+- **Source:** https://commons.wikimedia.org/wiki/File:Aerial_view_of_Lake_Masek,_Ngorongoro_Conservation_Area,_Tanzania.jpg
+- **Licence:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- **Candidates considered:** 12 passed the filter (rejected: too small 6, not landscape 2, location not named 1). Others reviewed: Drone view of the Ngorongoro Highlands, Tanzania.jpg; Panoramic drone view of the Ngorongoro Highlands, Tanzania.jpg; Panoramic view of the Ngorongoro Highlands from the air.jpg; Ngorongoro highlands and savannah plains viewed from the air.jpg; Crater Highlands, Tanzania (wallpaper).jpg; and 6 more.
+- **Why picked:** Lake Masek and green hills: protected landscape. Rejected: #5 a terrain model, not a photograph.
+- **Place check:** ngorongoro (Protected areas of Tanzania; Wiki Loves Earth 2026 in Tanzania).
+
+### Not filled in this pass
+
+- `kilimanjaro/lemosho`: the best candidate's Commons text names no place on the route. `kilimanjaro/rongai`: the Mawenzi photos have no recorded author (attribution impossible); the others show a person or Kibo Hut (Marangu route). `kilimanjaro/northern-circuit`: hikers in every usable frame. These three keep honest stand-ins (below).
+- `parks/rubondo-island` (2 candidates, both signage), `parks/saanane-island` (1 hazy candidate), `parks/ugalla-river` (6 candidates, all wildlife close-ups, no landscape), `parks/burigi-chato`, `parks/ibanda-kyerwa`, `parks/rumanyika-karagwe`, `parks/kigosi` (no candidate passed the filter). These keep their SVG.
+- The Openverse fallback was unavailable for one request (HTTP 429/5xx); the search continued with Commons results only.
+
+## Honest stand-ins
+
+A slot without a photo of its own may show a photo of the same destination (`client/src/lib/standIns.ts`), before falling back to the SVG. The stand-in's own alt text (credits `alt`) replaces the slot's, so the alt always describes the photo. No new files: the Photo credits page already lists every photo once.
+
+- Tours: the parks the tour visits, in park sort order (then the route for Kilimanjaro, the Zanzibar photos for Zanzibar and combo trips). Gallery slots take the next photo not already on the page.
+- Kilimanjaro routes: the Shira Plateau photo for Lemosho, Machame and the Northern Circuit (all cross the plateau), otherwise the Kilimanjaro photos.
+- Blog posts: the photo for the category (Safari Tips, Kilimanjaro, Zanzibar).
+- Circuit hubs and the Parks hub: photos of their own parks. Zanzibar items: Zanzibar photos only.
+
 ## Unfilled slots (needs client photo)
 
+- `pages/our-guides`, `pages/our-story`: the real guides and team (people, consent needed).
+- `pages/our-safari-vehicles`, `pages/camping-safaris`: the company's own vehicles and camps; a generic one would misrepresent them.
+- `pages/cultural-experiences`: Hadzabe, Datoga and Maasai communities; photos must be taken with the community's consent.
 - `tours/serengeti-6-day-safari-2`: guests in the tour vehicle. Shows identifiable people, needs the client's own photo with the guests' consent.
 - `tours/serengeti-6-day-safari-3`: the actual tented camp or lodge used on the trip. A generic camp would only be a near-match.
 - `pages/about`: the real team and vehicles at the Arusha office. Identifiable people, needs the client's own photo with consent.
 
-These slots keep their SVG placeholders.
+Inside the tour gallery, `tours/serengeti-6-day-safari-2` and `-3` now show honest stand-ins (Serengeti and Ngorongoro park photos, with those photos' own alt text); the Home "window seat" card keeps the SVG for `-2` until the client supplies a photo. `pages/about` keeps its SVG.
 
 ## Replaced during review
 
@@ -222,4 +433,4 @@ These slots keep their SVG placeholders.
 
 ## Processing
 
-`npm run images:photos` builds 480/960/1600 px WebP and JPEG versions within the budgets (400 KB for page heroes, 200 KB otherwise). Four photos fit only at a smaller top size: `parks/mahale`, `tours/kilimanjaro-lemosho-8-day` and `tours/serengeti-6-day-safari-1` at 1440 px, `tours/tarangire-safari` at 1296 px.
+`npm run images:photos` builds 480/960/1600 px WebP and JPEG versions within the budgets (400 KB for page heroes, 200 KB otherwise). Four photos fit only at a smaller top size: `parks/mahale`, `tours/kilimanjaro-lemosho-8-day` and `tours/serengeti-6-day-safari-1` at 1440 px, `tours/tarangire-safari` at 1296 px. From the coverage pass: `parks/mikumi` and `parks/mkomazi` at 1166 px, `parks/udzungwa` at 1440 px. The script is incremental: unchanged photos are skipped (content hash in the manifest), and `--limit=N` processes a batch.

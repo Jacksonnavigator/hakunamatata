@@ -17,7 +17,8 @@
     "url": "https://commons.wikimedia.org/wiki/File:Elephant_Parade.jpg",
     "attribution": "“Elephant Parade” by Eric Kilby, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
     "requiresAttribution": true,
-    "sourceTitle": "File:Elephant Parade.jpg"
+    "sourceTitle": "File:Elephant Parade.jpg",
+    "alt": "A herd of elephants with calves walking across dry ground among baobab trees in Tarangire National Park"
   },
   "pages/kilimanjaro.jpg": {
     "title": "Mount Kilimanjaro,Moshi 1",
@@ -38,7 +39,8 @@
     "url": "https://commons.wikimedia.org/wiki/File:Zanzibar_2012_06_06_4165_(7592265338).jpg",
     "attribution": "“Zanzibar 2012 06 06 4165 (7592265338)” by Harvey Barrison from Massapequa, NY, USA, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
     "requiresAttribution": true,
-    "sourceTitle": "File:Zanzibar 2012 06 06 4165 (7592265338).jpg"
+    "sourceTitle": "File:Zanzibar 2012 06 06 4165 (7592265338).jpg",
+    "alt": "Wooden fishing boats pulled up on a white-sand beach in Zanzibar, with palm trees behind"
   },
   "tours/serengeti-6-day-safari.jpg": {
     "title": "Zebra in the Serengeti Wildebeest Migration",
@@ -120,7 +122,8 @@
     "url": "https://commons.wikimedia.org/wiki/File:Serengeti-Landscape-2012.JPG",
     "attribution": "“Serengeti-Landscape-2012” by Bjørn Christian Tørrissen, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), via Wikimedia Commons",
     "requiresAttribution": true,
-    "sourceTitle": "File:Serengeti-Landscape-2012.JPG"
+    "sourceTitle": "File:Serengeti-Landscape-2012.JPG",
+    "alt": "A lone acacia tree on the grass plains of the Serengeti"
   },
   "parks/ngorongoro.jpg": {
     "title": "Lesser Flamingoes in the Ngorongoro Crater (2405442606)",
@@ -130,7 +133,8 @@
     "url": "https://commons.wikimedia.org/wiki/File:Lesser_Flamingoes_in_the_Ngorongoro_Crater_(2405442606).jpg",
     "attribution": "“Lesser Flamingoes in the Ngorongoro Crater (2405442606)” by William Warby from London, England, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
     "requiresAttribution": true,
-    "sourceTitle": "File:Lesser Flamingoes in the Ngorongoro Crater (2405442606).jpg"
+    "sourceTitle": "File:Lesser Flamingoes in the Ngorongoro Crater (2405442606).jpg",
+    "alt": "Lesser flamingos wading in a shallow lake on the floor of the Ngorongoro Crater, the crater wall behind"
   },
   "parks/tarangire.jpg": {
     "title": "ElefantenherdeTarangireFluss",
@@ -140,7 +144,8 @@
     "url": "https://commons.wikimedia.org/wiki/File:ElefantenherdeTarangireFluss.jpg",
     "attribution": "“ElefantenherdeTarangireFluss” by Fadez, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), via Wikimedia Commons",
     "requiresAttribution": true,
-    "sourceTitle": "File:ElefantenherdeTarangireFluss.jpg"
+    "sourceTitle": "File:ElefantenherdeTarangireFluss.jpg",
+    "alt": "A small herd of elephants beside the Tarangire River"
   },
   "parks/lake-manyara.jpg": {
     "title": "Lakeshore and wildlife, Lake Manyara National Park (2015)",
@@ -150,7 +155,8 @@
     "url": "https://commons.wikimedia.org/wiki/File:Lakeshore_and_wildlife,_Lake_Manyara_National_Park_(2015).jpg",
     "attribution": "“Lakeshore and wildlife, Lake Manyara National Park (2015)” by John Mackenzie Burke, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons",
     "requiresAttribution": true,
-    "sourceTitle": "File:Lakeshore and wildlife, Lake Manyara National Park (2015).jpg"
+    "sourceTitle": "File:Lakeshore and wildlife, Lake Manyara National Park (2015).jpg",
+    "alt": "Giraffes and a warthog on the grassy lakeshore of Lake Manyara, with flamingos on the water behind"
   },
   "parks/kilimanjaro.jpg": {
     "title": "Kilimanjaro seen from Meru Simba Lodge (16432035134)",
@@ -160,7 +166,8 @@
     "url": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_seen_from_Meru_Simba_Lodge_(16432035134).jpg",
     "attribution": "“Kilimanjaro seen from Meru Simba Lodge (16432035134)” by Christoph Strässler from Oberdorf BL, Schweiz, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
     "requiresAttribution": true,
-    "sourceTitle": "File:Kilimanjaro seen from Meru Simba Lodge (16432035134).jpg"
+    "sourceTitle": "File:Kilimanjaro seen from Meru Simba Lodge (16432035134).jpg",
+    "alt": "The snow-capped summit of Kilimanjaro above forested hills"
   },
   "parks/arusha.jpg": {
     "title": "Arusha National Park- Flamingos at Momella Lake 2",
@@ -170,7 +177,8 @@
     "url": "https://commons.wikimedia.org/wiki/File:Arusha_National_Park-_Flamingos_at_Momella_Lake_2.jpg",
     "attribution": "“Arusha National Park- Flamingos at Momella Lake 2” by Roman Boed, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
     "requiresAttribution": true,
-    "sourceTitle": "File:Arusha National Park- Flamingos at Momella Lake 2.jpg"
+    "sourceTitle": "File:Arusha National Park- Flamingos at Momella Lake 2.jpg",
+    "alt": "Momella Lake in Arusha National Park, with forested hills behind"
   },
   "parks/nyerere.jpg": {
     "title": "Rufiji River, Selous",
@@ -180,7 +188,8 @@
     "url": "https://commons.wikimedia.org/wiki/File:Rufiji_River,_Selous.jpg",
     "attribution": "“Rufiji River, Selous” by Rob from United Kingdom, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
     "requiresAttribution": true,
-    "sourceTitle": "File:Rufiji River, Selous.jpg"
+    "sourceTitle": "File:Rufiji River, Selous.jpg",
+    "alt": "The braided Rufiji River and its sandbanks in Nyerere (Selous), seen from the air"
   },
   "parks/ruaha.jpg": {
     "title": "Ruaha River, Ruaha National Park (9) (29028717505)",
@@ -190,7 +199,8 @@
     "url": "https://commons.wikimedia.org/wiki/File:Ruaha_River,_Ruaha_National_Park_(9)_(29028717505).jpg",
     "attribution": "“Ruaha River, Ruaha National Park (9) (29028717505)” by Richard Mortel from Riyadh, Saudi Arabia, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
     "requiresAttribution": true,
-    "sourceTitle": "File:Ruaha River, Ruaha National Park (9) (29028717505).jpg"
+    "sourceTitle": "File:Ruaha River, Ruaha National Park (9) (29028717505).jpg",
+    "alt": "The wide, sandy bed of the Ruaha River in Ruaha National Park"
   },
   "parks/mahale.jpg": {
     "title": "Adult male chimps in mahale",
@@ -200,7 +210,8 @@
     "url": "https://commons.wikimedia.org/wiki/File:Adult_male_chimps_in_mahale.jpg",
     "attribution": "“Adult male chimps in mahale” by Caelio, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), via Wikimedia Commons",
     "requiresAttribution": true,
-    "sourceTitle": "File:Adult male chimps in mahale.jpg"
+    "sourceTitle": "File:Adult male chimps in mahale.jpg",
+    "alt": "Two adult male chimpanzees in a fig tree in Mahale Mountains National Park"
   },
   "parks/gombe.jpg": {
     "title": "Lake Tanganyika at Gombe Stream National Park",
@@ -210,7 +221,8 @@
     "url": "https://commons.wikimedia.org/wiki/File:Lake_Tanganyika_at_Gombe_Stream_National_Park.jpg",
     "attribution": "“Lake Tanganyika at Gombe Stream National Park” by fabulousfabs, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
     "requiresAttribution": true,
-    "sourceTitle": "File:Lake Tanganyika at Gombe Stream National Park.jpg"
+    "sourceTitle": "File:Lake Tanganyika at Gombe Stream National Park.jpg",
+    "alt": "Two walkers on the pebble shore of Lake Tanganyika at Gombe Stream National Park"
   },
   "parks/katavi.jpg": {
     "title": "Katavi sunset",
@@ -220,6 +232,238 @@
     "url": "https://commons.wikimedia.org/wiki/File:Katavi_sunset.jpg",
     "attribution": "“Katavi sunset” by Calle v H, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
     "requiresAttribution": true,
-    "sourceTitle": "File:Katavi sunset.jpg"
+    "sourceTitle": "File:Katavi sunset.jpg",
+    "alt": "A wetland pool and golden grassland at sunset in Katavi National Park"
+  },
+  "pages/why-us.jpg": {
+    "title": "In the Ngorongoro Crater (2405440942)",
+    "author": "William Warby from London, England",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:In_the_Ngorongoro_Crater_(2405440942).jpg",
+    "attribution": "“In the Ngorongoro Crater (2405440942)” by William Warby from London, England, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:In the Ngorongoro Crater (2405440942).jpg",
+    "alt": "A dirt track across the green floor of the Ngorongoro Crater, the crater wall under cloud behind"
+  },
+  "pages/rate-guide.jpg": {
+    "title": "Line of Zebra on the Plains (49688548783)",
+    "author": "Eric Kilby from Somerville, MA, USA",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Line_of_Zebra_on_the_Plains_(49688548783).jpg",
+    "attribution": "“Line of Zebra on the Plains (49688548783)” by Eric Kilby from Somerville, MA, USA, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:Line of Zebra on the Plains (49688548783).jpg",
+    "alt": "A line of zebras grazing on the grass plains of the Serengeti"
+  },
+  "pages/reviews.jpg": {
+    "title": "Serengeti Sunrise - Flickr - Eric Kilby",
+    "author": "Eric Kilby from Somerville, MA, USA",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Serengeti_Sunrise_-_Flickr_-_Eric_Kilby.jpg",
+    "attribution": "“Serengeti Sunrise - Flickr - Eric Kilby” by Eric Kilby from Somerville, MA, USA, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:Serengeti Sunrise - Flickr - Eric Kilby.jpg",
+    "alt": "Acacia trees silhouetted against a pink sunrise in the Serengeti"
+  },
+  "pages/tailor-made.jpg": {
+    "title": "Landscape near Lake Natron (11) (28483840912)",
+    "author": "Richard Mortel from Riyadh, Saudi Arabia",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Landscape_near_Lake_Natron_(11)_(28483840912).jpg",
+    "attribution": "“Landscape near Lake Natron (11) (28483840912)” by Richard Mortel from Riyadh, Saudi Arabia, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:Landscape near Lake Natron (11) (28483840912).jpg",
+    "alt": "A stream winding through wetland grass below a rocky escarpment near Lake Natron"
+  },
+  "pages/blog.jpg": {
+    "title": "Lioness atop a kopje, Serengeti (3) (28340872970)",
+    "author": "Richard Mortel from Riyadh, Saudi Arabia",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Lioness_atop_a_kopje,_Serengeti_(3)_(28340872970).jpg",
+    "attribution": "“Lioness atop a kopje, Serengeti (3) (28340872970)” by Richard Mortel from Riyadh, Saudi Arabia, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:Lioness atop a kopje, Serengeti (3) (28340872970).jpg",
+    "alt": "A lioness resting on top of a granite kopje in the Serengeti"
+  },
+  "pages/contact.jpg": {
+    "title": "View of Mount Meru Arusha",
+    "author": "Arnold Tibaijuka",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Meru_Arusha.jpg",
+    "attribution": "“View of Mount Meru Arusha” by Arnold Tibaijuka, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:View of Mount Meru Arusha.jpg",
+    "alt": "Mount Meru rising above forest near Arusha"
+  },
+  "parks/mikumi.jpg": {
+    "title": "Giraffes in Mikumi National Park, Tanzania",
+    "author": "Rasheedhrasheed",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Giraffes_in_Mikumi_National_Park,_Tanzania.jpg",
+    "attribution": "“Giraffes in Mikumi National Park, Tanzania” by Rasheedhrasheed, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:Giraffes in Mikumi National Park, Tanzania.jpg",
+    "alt": "A giraffe browsing in tall dry grass in Mikumi National Park"
+  },
+  "parks/saadani.jpg": {
+    "title": "A baobab Tree in Saadani National Park",
+    "author": "Rasheedhrasheed",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:A_baobab_Tree_in_Saadani_National_Park.jpg",
+    "attribution": "“A baobab Tree in Saadani National Park” by Rasheedhrasheed, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:A baobab Tree in Saadani National Park.jpg",
+    "alt": "A large baobab tree above green grassland in Saadani National Park"
+  },
+  "parks/udzungwa.jpg": {
+    "title": "Udzungwa mountains-1",
+    "author": "Marc Veraart",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Udzungwa_mountains-1.jpg",
+    "attribution": "“Udzungwa mountains-1” by Marc Veraart, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:Udzungwa mountains-1.jpg",
+    "alt": "A tall waterfall falling down a forested cliff in the Udzungwa Mountains"
+  },
+  "parks/mkomazi.jpg": {
+    "title": "Mkomazi National Park-3",
+    "author": "Nicola Avery",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mkomazi_National_Park-3.jpg",
+    "attribution": "“Mkomazi National Park-3” by Nicola Avery, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:Mkomazi National Park-3.jpg",
+    "alt": "A pool in a sandy river bed lined with green bush in Mkomazi National Park"
+  },
+  "parks/kitulo.jpg": {
+    "title": "Kitulo National Park 22",
+    "author": "Daniel Msirikale",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Kitulo_National_Park_22.jpg",
+    "attribution": "“Kitulo National Park 22” by Daniel Msirikale, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:Kitulo National Park 22.jpg",
+    "alt": "Yellow wildflowers on the grassy Kitulo Plateau under a cloudy sky"
+  },
+  "kilimanjaro/machame.jpg": {
+    "title": "Senecio kilimanjari stream Tanzania",
+    "author": "Stig Nygaard from Copenhagen, Denmark",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Senecio_kilimanjari_stream_Tanzania.jpg",
+    "attribution": "“Senecio kilimanjari stream Tanzania” by Stig Nygaard from Copenhagen, Denmark, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:Senecio kilimanjari stream Tanzania.jpg",
+    "alt": "Giant groundsels beside a rocky mountain stream on Kilimanjaro"
+  },
+  "kilimanjaro/marangu.jpg": {
+    "title": "Kilimanjaro seen from Marangu route (16866692488)",
+    "author": "Christoph Strässler from Oberdorf BL, Schweiz",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_seen_from_Marangu_route_(16866692488).jpg",
+    "attribution": "“Kilimanjaro seen from Marangu route (16866692488)” by Christoph Strässler from Oberdorf BL, Schweiz, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:Kilimanjaro seen from Marangu route (16866692488).jpg",
+    "alt": "Kibo, the snow-capped summit of Kilimanjaro, seen across moorland from the Marangu route"
+  },
+  "pages/zanzibar-beaches.jpg": {
+    "title": "White sandy beach at Nungwi, Zanzibar",
+    "author": "ObonyoML",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:White_sandy_beach_at_Nungwi,_Zanzibar.jpg",
+    "attribution": "“White sandy beach at Nungwi, Zanzibar” by ObonyoML, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:White sandy beach at Nungwi, Zanzibar.jpg",
+    "alt": "Turquoise water and a white-sand beach at Nungwi, Zanzibar"
+  },
+  "pages/zanzibar-mnemba.jpg": {
+    "title": "Mnemba island water",
+    "author": "Frequenttravellerrands",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mnemba_island_water.jpg",
+    "attribution": "“Mnemba island water” by Frequenttravellerrands, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:Mnemba island water.jpg",
+    "alt": "Mnemba Island, a low wooded island, seen across the sea at dusk"
+  },
+  "pages/zanzibar-jozani.jpg": {
+    "title": "Red Colobus 7",
+    "author": "Olivier Lejade from France",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Red_Colobus_7.jpg",
+    "attribution": "“Red Colobus 7” by Olivier Lejade from France, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:Red Colobus 7.jpg",
+    "alt": "Two Zanzibar red colobus monkeys sitting together on a branch in Jozani Forest"
+  },
+  "pages/faq.jpg": {
+    "title": "The Flora and Fauna of Ngorongoro",
+    "author": "Erasmus Kamugisha",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Flora_and_Fauna_of_Ngorongoro.jpg",
+    "attribution": "“The Flora and Fauna of Ngorongoro” by Erasmus Kamugisha, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:The Flora and Fauna of Ngorongoro.jpg",
+    "alt": "The forested wall of the Ngorongoro Crater dropping to the crater floor and lake"
+  },
+  "pages/travel-info.jpg": {
+    "title": "Serengeti, Tanzania (2337934474)",
+    "author": "Joachim Huber from Switzerland",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Serengeti,_Tanzania_(2337934474).jpg",
+    "attribution": "“Serengeti, Tanzania (2337934474)” by Joachim Huber from Switzerland, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:Serengeti, Tanzania (2337934474).jpg",
+    "alt": "A straight gravel road across the open grass plains of the Serengeti"
+  },
+  "pages/plan-my-safari.jpg": {
+    "title": "Tarangire river",
+    "author": "Clem23",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Tarangire_river.jpg",
+    "attribution": "“Tarangire river” by Clem23, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:Tarangire river.jpg",
+    "alt": "The Tarangire River valley with scattered trees and baobabs"
+  },
+  "pages/book.jpg": {
+    "title": "Ngorongoro-Crater-Rim-From-Bottom",
+    "author": "Bjørn Christian Tørrissen",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ngorongoro-Crater-Rim-From-Bottom.JPG",
+    "attribution": "“Ngorongoro-Crater-Rim-From-Bottom” by Bjørn Christian Tørrissen, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:Ngorongoro-Crater-Rim-From-Bottom.JPG",
+    "alt": "A low band of cloud on the Ngorongoro Crater rim above the crater floor and its lake"
+  },
+  "pages/responsible-tourism.jpg": {
+    "title": "Aerial view of Lake Masek, Ngorongoro Conservation Area, Tanzania",
+    "author": "Arnold Tibaijuka",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Lake_Masek,_Ngorongoro_Conservation_Area,_Tanzania.jpg",
+    "attribution": "“Aerial view of Lake Masek, Ngorongoro Conservation Area, Tanzania” by Arnold Tibaijuka, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons",
+    "requiresAttribution": true,
+    "sourceTitle": "File:Aerial view of Lake Masek, Ngorongoro Conservation Area, Tanzania.jpg",
+    "alt": "Lake Masek among green hills in the Ngorongoro Conservation Area, seen from the air"
   }
 }

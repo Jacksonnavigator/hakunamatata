@@ -72,7 +72,49 @@ export const SLOTS = [
   { key: 'parks/mahale', minWidth: 1600, place: ['mahale'], queries: ['Mahale Mountains Lake Tanganyika', 'Mahale Mountains National Park', 'Mahale chimpanzee'] },
   { key: 'parks/gombe', minWidth: 1600, place: ['gombe'], queries: ['Gombe Stream National Park', 'Gombe Lake Tanganyika shore', 'Gombe forest'] },
   { key: 'parks/katavi', minWidth: 1600, place: ['katavi', 'katuma'], queries: ['Katavi National Park', 'Katavi buffalo', 'Katavi hippos'] },
-  { key: 'pages/about', needsClient: 'The real team and vehicles at the Arusha office: identifiable people, needs the client’s own photo with consent' },
+  // ---- Coverage pass (December 2026): slots with no honest stand-in, in priority order. ----
+  // Home cards and page heroes that are about Tanzania in general: a named-place landscape.
+  { key: 'pages/why-us', minWidth: 1600, place: ['serengeti', 'ngorongoro', 'tarangire', 'manyara', 'ruaha', 'arusha'], queries: ['Serengeti road plains', 'Serengeti kopje landscape', 'Ngorongoro Crater road'] },
+  { key: 'pages/rate-guide', minWidth: 1600, place: ['serengeti', 'ngorongoro', 'tarangire', 'manyara'], queries: ['Serengeti zebras plains', 'Ngorongoro Crater floor wildebeest', 'Serengeti giraffe acacia'] },
+  { key: 'pages/reviews', minWidth: 1600, place: ['serengeti', 'ngorongoro', 'tarangire', 'manyara', 'ruaha'], queries: ['Serengeti sunrise', 'Ngorongoro Crater sunrise', 'Serengeti balloon'] },
+  { key: 'pages/tailor-made', minWidth: 1600, place: ['meru', 'arusha', 'natron', 'lengai', 'eyasi'], queries: ['Mount Meru Arusha National Park', 'Lake Natron landscape', 'Ol Doinyo Lengai'] },
+  { key: 'pages/blog', minWidth: 1600, place: ['serengeti', 'ngorongoro', 'tarangire', 'manyara'], queries: ['Serengeti lion kopje', 'Serengeti cheetah', 'Tarangire baobab tree'] },
+  { key: 'pages/contact', minWidth: 1600, place: ['arusha', 'meru'], queries: ['Mount Meru from Arusha', 'Arusha Mount Meru', 'Arusha Tanzania landscape'] },
+  // Parks without a photo (no stand-in: another park would be a different destination).
+  { key: 'parks/mikumi', minWidth: 1600, place: ['mikumi'], queries: ['Mikumi National Park', 'Mikumi elephants', 'Mikumi giraffe'] },
+  { key: 'parks/saadani', minWidth: 1600, place: ['saadani'], queries: ['Saadani National Park', 'Saadani beach', 'Saadani Wami River'] },
+  { key: 'parks/udzungwa', minWidth: 1600, place: ['udzungwa', 'sanje'], queries: ['Udzungwa Mountains National Park', 'Sanje waterfall Udzungwa', 'Udzungwa forest'] },
+  { key: 'parks/mkomazi', minWidth: 1600, place: ['mkomazi'], queries: ['Mkomazi National Park', 'Mkomazi landscape', 'Mkomazi Game Reserve'] },
+  { key: 'parks/kitulo', minWidth: 1600, place: ['kitulo'], queries: ['Kitulo National Park', 'Kitulo plateau flowers', 'Kitulo plateau'] },
+  { key: 'parks/rubondo-island', minWidth: 1600, place: ['rubondo'], queries: ['Rubondo Island', 'Rubondo Island National Park', 'Rubondo Lake Victoria'] },
+  { key: 'parks/saanane-island', minWidth: 1600, place: ['saanane', 'saa nane'], queries: ['Saanane Island', 'Saa Nane Island Mwanza', 'Saanane Island National Park'] },
+  { key: 'parks/burigi-chato', minWidth: 1600, place: ['burigi', 'chato'], queries: ['Burigi-Chato National Park', 'Lake Burigi', 'Burigi Game Reserve'] },
+  { key: 'parks/ibanda-kyerwa', minWidth: 1600, place: ['ibanda', 'kyerwa'], queries: ['Ibanda-Kyerwa National Park', 'Kyerwa Kagera', 'Ibanda Game Reserve'] },
+  { key: 'parks/rumanyika-karagwe', minWidth: 1600, place: ['rumanyika', 'karagwe'], queries: ['Rumanyika-Karagwe National Park', 'Karagwe Kagera landscape', 'Rumanyika Game Reserve'] },
+  { key: 'parks/kigosi', minWidth: 1600, place: ['kigosi'], queries: ['Kigosi National Park', 'Kigosi Game Reserve', 'Kigosi Moyowosi'] },
+  { key: 'parks/ugalla-river', minWidth: 1600, place: ['ugalla'], queries: ['Ugalla River National Park', 'Ugalla River', 'Ugalla Game Reserve'] },
+  // Kilimanjaro routes: a place on that route must be named (Tanzanian side only).
+  { key: 'kilimanjaro/lemosho', minWidth: 1600, place: ['lemosho', 'shira', 'londorossi', 'mti mkubwa'], exclude: ['amboseli', 'kenya'], queries: ['Lemosho route Kilimanjaro', 'Shira camp Kilimanjaro', 'Lemosho forest Kilimanjaro'] },
+  { key: 'kilimanjaro/machame', minWidth: 1600, place: ['machame', 'barranco', 'karanga', 'barafu'], exclude: ['amboseli', 'kenya'], queries: ['Barranco Wall Kilimanjaro', 'Machame route Kilimanjaro', 'Barranco camp Kilimanjaro'] },
+  { key: 'kilimanjaro/northern-circuit', minWidth: 1600, place: ['northern circuit', 'moir', 'pofu', 'buffalo camp', 'school hut', 'lava tower'], exclude: ['amboseli', 'kenya'], queries: ['Moir hut Kilimanjaro', 'Kilimanjaro northern circuit', 'Lava Tower Kilimanjaro'] },
+  { key: 'kilimanjaro/rongai', minWidth: 1600, place: ['rongai', 'mawenzi', 'kikelewa'], exclude: ['amboseli', 'kenya'], queries: ['Rongai route Kilimanjaro', 'Mawenzi Kilimanjaro', 'Mawenzi tarn'] },
+  { key: 'kilimanjaro/marangu', minWidth: 1600, place: ['marangu', 'mandara', 'horombo', 'kibo hut', 'gilman'], exclude: ['amboseli', 'kenya'], queries: ['Horombo hut Kilimanjaro', 'Mandara hut Kilimanjaro', 'Marangu route Kilimanjaro'] },
+  // Zanzibar items with a subject of their own (the island photo stands in until then).
+  { key: 'pages/zanzibar-beaches', minWidth: 1600, place: ['nungwi', 'kendwa', 'paje', 'jambiani', 'matemwe', 'kiwengwa', 'michamvi', 'zanzibar'], queries: ['Nungwi beach Zanzibar', 'Paje beach Zanzibar', 'Kendwa beach Zanzibar'] },
+  { key: 'pages/zanzibar-mnemba', minWidth: 1600, place: ['mnemba'], queries: ['Mnemba Island', 'Mnemba atoll Zanzibar', 'Mnemba Island reef'] },
+  { key: 'pages/zanzibar-jozani', minWidth: 1600, place: ['jozani'], queries: ['Jozani forest red colobus', 'Jozani Chwaka Bay National Park', 'Jozani forest Zanzibar'] },
+  // The rest: info-page heroes (a named-place landscape fits a general page).
+  { key: 'pages/faq', minWidth: 1600, place: ['ngorongoro', 'serengeti', 'tarangire'], queries: ['Ngorongoro Crater floor zebra', 'Serengeti wildebeest river', 'Tarangire landscape'] },
+  { key: 'pages/travel-info', minWidth: 1600, place: ['serengeti', 'ngorongoro', 'arusha', 'manyara'], queries: ['Serengeti airstrip', 'Serengeti road', 'Lake Manyara escarpment'] },
+  { key: 'pages/plan-my-safari', minWidth: 1600, place: ['ruaha', 'tarangire', 'serengeti', 'ngorongoro'], queries: ['Ruaha baobab landscape', 'Tarangire baobab landscape', 'Serengeti plains wildebeest'] },
+  { key: 'pages/book', minWidth: 1600, place: ['ngorongoro', 'serengeti', 'tarangire', 'manyara', 'ruaha'], queries: ['Ngorongoro crater rim', 'Serengeti sunset', 'Tarangire sunset'] },
+  { key: 'pages/responsible-tourism', minWidth: 1600, place: ['serengeti', 'ngorongoro', 'tarangire', 'ruaha', 'mkomazi'], queries: ['Serengeti grassland conservation', 'Ngorongoro highlands', 'Tarangire elephants'] },
+  { key: 'pages/our-guides', needsClient: 'The company’s own guides: identifiable people, needs the client’s own photo with consent' },
+  { key: 'pages/our-safari-vehicles', needsClient: 'The company’s own Land Cruisers: a generic vehicle would misrepresent the fleet' },
+  { key: 'pages/our-story', needsClient: 'The founders and team: identifiable people, needs the client’s own photo with consent' },
+  { key: 'pages/camping-safaris', needsClient: 'The company’s own camp and tents: a generic camp would misrepresent what guests get' },
+  { key: 'pages/cultural-experiences', needsClient: 'Hadzabe, Datoga and Maasai communities: people, needs photos taken with the community’s consent' },
+  { key: 'pages/about', needsClient:'The real team and vehicles at the Arusha office: identifiable people, needs the client’s own photo with consent' },
 ];
 
 // ---------- licence filter ----------
@@ -125,7 +167,8 @@ async function get(url, as = 'json') {
     await sleep(DELAY_MS);
     let reason;
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT, 'Api-User-Agent': USER_AGENT } });
+      // A stalled connection must not hang the run: give up on one attempt after 30 s.
+      const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT, 'Api-User-Agent': USER_AGENT }, signal: AbortSignal.timeout(30_000) });
       if (res.ok) {
         failures = 0;
         return as === 'json' ? res.json() : Buffer.from(await res.arrayBuffer());
@@ -235,8 +278,14 @@ async function candidates() {
       }
     }
     if (seen.size < 3) {
+      // Openverse is only the fallback: if it is unavailable, keep the Commons results and say so.
       for (const q of slot.queries.slice(0, 2)) {
-        for (const c of await openverseSearch(q, slot)) if (!c.reject && !seen.has(c.id)) seen.set(c.id, c);
+        try {
+          for (const c of await openverseSearch(q, slot)) if (!c.reject && !seen.has(c.id)) seen.set(c.id, c);
+        } catch (e) {
+          console.warn(`[fetch] ${slot.key}: Openverse unavailable (${e.message}); Commons results only`);
+          break;
+        }
       }
     }
     const list = [];

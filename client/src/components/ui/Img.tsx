@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ImgHTMLAttributes
 import { Helmet } from 'react-helmet-async';
 import manifest from '@/generated/photos.json';
 import { useMounted } from '@/hooks/useMounted';
+import { choosePhoto, type StandInContext } from '@/lib/standIns';
 
 /** One processed photo (see scripts/process-photos.mjs). */
 export interface Photo {
@@ -52,6 +53,14 @@ function useNearViewport(enabled: boolean): [RefObject<HTMLSpanElement>, boolean
 export const photoFor = (src: string): Photo | undefined => photos[src];
 export const allPhotos = (): [string, Photo][] => Object.entries(photos);
 
+/**
+ * The image to show for a slot: its own photo, else an honest stand-in (see lib/standIns.ts: a park
+ * the tour visits, the mountain for a route...), else the slot's SVG. Fixed stand-ins apply inside
+ * <Img> automatically; pass `ctx` here for data-dependent ones (tours, blog posts).
+ */
+export const withStandIns = (src: string, ctx?: StandInContext, skip?: ReadonlySet<string>): string =>
+  choosePhoto(src, ctx, (s) => (photos[s] ? { alt: photos[s].credit?.alt } : undefined), skip);
+
 const srcset = (p: Photo, ext: 'webp' | 'jpg') => p.widths.map((w) => `${p.base}-${w}.${ext} ${w}w`).join(', ');
 const fallbackSrc = (p: Photo) => `${p.base}-${p.widths.find((w) => w >= 960) ?? p.widths[p.widths.length - 1]}.jpg`;
 
@@ -81,7 +90,7 @@ export function Img({ src, alt, priority = false, deferred = false, sizes = '100
   const [failed, setFailed] = useState(false);
   const [placeholderRef, near] = useNearViewport(deferred);
   // If a processed file is missing on the server, fall back to the SVG instead of a broken image.
-  const photo = failed ? undefined : photoFor(src);
+  const photo = failed ? undefined : photoFor(withStandIns(src));
   // A photo can carry its own alt text describing what it actually shows (e.g. the Shira Plateau
   // on a Lemosho tour). Decorative images (alt=") stay decorative.
   const common = {
@@ -123,7 +132,7 @@ export function Img({ src, alt, priority = false, deferred = false, sizes = '100
  * Rendered once per page by the hero component.
  */
 export function HeroPreload({ src, sizes = '100vw' }: { src: string; sizes?: string }) {
-  const photo = photoFor(src);
+  const photo = photoFor(withStandIns(src));
   return (
     <Helmet>
       {photo ? (

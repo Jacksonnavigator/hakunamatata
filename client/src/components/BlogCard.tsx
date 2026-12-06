@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Img } from '@/components/ui/Img';
+import { Img, withStandIns } from '@/components/ui/Img';
 import type { BlogPostSummary } from '@/lib/types';
 
 export const formatPostDate = (iso: string) =>
@@ -9,7 +9,7 @@ export function BlogCard({ post, headingLevel = 'h2' }: { post: BlogPostSummary;
   const H = headingLevel;
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-sand-200 bg-white">
-      <Img src={post.coverImage} alt="" className="aspect-[16/9] w-full" />
+      <Img src={withStandIns(post.coverImage, post)} alt="" className="aspect-[16/9] w-full" />
       <div className="flex flex-1 flex-col p-5">
         <p className="text-xs font-semibold tracking-[0.14em] text-earth-700 uppercase">{post.category}</p>
         <H className="mt-2 text-xl">

@@ -48,10 +48,29 @@ Everything below is placeholder or draft content in the seed data. Search the co
 
 ## Photography
 
-- [ ] Every image under `client/public/images/` is still a generated SVG placeholder. Real photos replace them
-      without any data change: put originals in `client/photos/` (same path and name, `.jpg`) and run
-      `npm run images:photos`. The 25 highest-priority images, with sizes and suggested subjects, are listed in
-      `docs/photo-shotlist.md`. Add attribution for licensed photos to `client/photos/credits.json`.
+- [x] 43 slots have freely licensed photos from Wikimedia Commons (credits on /photo-credits; sources, licences
+      and checks in `docs/photo-sourcing-report.md`). Another 26 show an honest stand-in: a photo of the same
+      place (a park the tour visits, the mountain for a route, the island for a Zanzibar item). Run
+      `npm run photos:audit` for the current list. To add a photo: put the original in `client/photos/` (same path
+      and name as the SVG, `.jpg`), add its credit to `client/photos/credits.json` if needed, run
+      `npm run images:photos` (only new or changed photos are processed).
+- [ ] **Photos only the client can supply** (people need their consent; the company's own vehicles and camps
+      must be the real ones). Suggested subjects:
+  - [ ] `pages/about.jpg` (About hero, Home "100% local" card): the team with the vehicles outside the Arusha office.
+  - [ ] `tours/serengeti-6-day-safari-2.jpg` (Home "window seat" card, Serengeti gallery): guests in the pop-up-roof
+        Land Cruiser on a game drive.
+  - [ ] `tours/serengeti-6-day-safari-3.jpg` (Serengeti gallery): the tented camp or lodge used on the trip, at dusk.
+  - [ ] `pages/our-guides.jpg`: one or two guides in the field, binoculars or spotting wildlife with guests.
+  - [ ] `pages/our-safari-vehicles.jpg`: a company Land Cruiser with the roof up, side-on, in a park.
+  - [ ] `pages/our-story.jpg`: the founders, or the team at the office.
+  - [ ] `pages/camping-safaris.jpg`: the company's own camp set up at a public campsite, tents and dining area.
+  - [ ] `pages/cultural-experiences.jpg`: a visit to a Hadzabe, Datoga or Maasai community, taken with the
+        community's consent.
+- [ ] **No usable licensed photo found** (client photos welcome; otherwise they keep the SVG): Rubondo Island,
+      Saanane Island, Ugalla River, Burigi-Chato, Ibanda-Kyerwa, Rumanyika-Karagwe and Kigosi national parks;
+      tour gallery photos for Ngorongoro (2 and 3), Tarangire (3), Nyerere (2 and 3) and Kilimanjaro Lemosho (3).
+- [ ] Route-specific photos would improve Lemosho, Rongai and the Northern Circuit (they show the Shira Plateau or
+      Kilimanjaro photos for now).
 
 ## About, Why Us, FAQ, Travel Info (`server/src/content/infoPages.ts`)
 
