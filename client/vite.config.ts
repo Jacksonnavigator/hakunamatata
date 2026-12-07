@@ -20,6 +20,7 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    allowedHosts: true,
     // e2e suites start their own API on another port and point the proxy at it.
     proxy: {
       '/api': process.env.API_PROXY_TARGET ?? 'http://localhost:4000',

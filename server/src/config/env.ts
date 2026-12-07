@@ -35,7 +35,8 @@ const schema = z.object({
   BANK_ACCOUNT_NUMBER: z.string().optional(),
   BANK_SWIFT: z.string().optional(),
   BANK_BRANCH: z.string().optional(),
-  // Public contact details. Unset values show a visible "to be confirmed" placeholder on the site.
+  // Public contact details. Unset values show a "to be confirmed" label while SHOW_DRAFT_LABELS is on;
+  // otherwise the line or tile is left out.
   CONTACT_EMAIL: z.string().optional(),
   CONTACT_PHONE: z.string().optional(),
   /** International format, digits only or with + and spaces, e.g. +255 700 000 000 */
@@ -43,7 +44,16 @@ const schema = z.object({
   OFFICE_ARUSHA_ADDRESS: z.string().optional(),
   OFFICE_DAR_ADDRESS: z.string().optional(),
   OFFICE_ZANZIBAR_ADDRESS: z.string().optional(),
-  // Show placeholder (sample) reviews, always labelled. Defaults to true outside production.
+  // Show draft labels ("to be confirmed", placeholders, sample reviews) to visitors. Defaults to true outside
+  // production so the team sees what is missing; forced false in share mode. When false, draft text and
+  // unset values are left out of the public API instead (middleware/hideDrafts.ts).
+  SHOW_DRAFT_LABELS: z.enum(['true', 'false', '']).optional(),
+  /** Response-time promise, e.g. "within 24 hours". Unset: the sentence is left out. */
+  RESPONSE_TIME_TEXT: z.string().optional(),
+  /** Full Facebook page URL, e.g. https://www.facebook.com/yourpage */
+  FACEBOOK_URL: z.string().optional(),
+  // Show placeholder (sample) reviews, always labelled. Defaults to true outside production; always off
+  // while SHOW_DRAFT_LABELS is off.
   SHOW_SAMPLE_REVIEWS: z.enum(['true', 'false', '']).optional(),
   // Show prices, estimates, deposits and the rate guide on the public site. Off unless set to true:
   // the site then works as a quote-request site (the data stays in the database and the admin).
@@ -70,7 +80,7 @@ const schema = z.object({
   PREVIEW_PASSWORD: z.string().optional(),
 });
 
-export type Env = Omit<z.infer<typeof schema>, 'SHOW_SAMPLE_REVIEWS'> & { SHOW_SAMPLE_REVIEWS: boolean };
+export type Env = Omit<z.infer<typeof schema>, 'SHOW_SAMPLE_REVIEWS' | 'SHOW_DRAFT_LABELS'> & { SHOW_SAMPLE_REVIEWS: boolean; SHOW_DRAFT_LABELS: boolean };
 
 export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
   const parsed = schema.safeParse(source);
@@ -78,12 +88,14 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
     const issues = parsed.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`).join('\n');
     throw new Error(`Invalid environment configuration:\n${issues}`);
   }
-  const { SHOW_SAMPLE_REVIEWS, ...rest } = parsed.data;
+  const { SHOW_SAMPLE_REVIEWS, SHOW_DRAFT_LABELS, ...rest } = parsed.data;
   if (rest.NODE_ENV === 'production' && rest.BCRYPT_COST < 10) {
     throw new Error('Invalid environment configuration:\n  - BCRYPT_COST: must be at least 10 in production');
   }
+  const draftLabels = SHOW_DRAFT_LABELS ? SHOW_DRAFT_LABELS === 'true' : rest.NODE_ENV !== 'production';
   return {
     ...rest,
-    SHOW_SAMPLE_REVIEWS: SHOW_SAMPLE_REVIEWS ? SHOW_SAMPLE_REVIEWS === 'true' : rest.NODE_ENV !== 'production',
+    SHOW_DRAFT_LABELS: draftLabels,
+    SHOW_SAMPLE_REVIEWS: draftLabels && (SHOW_SAMPLE_REVIEWS ? SHOW_SAMPLE_REVIEWS === 'true' : rest.NODE_ENV !== 'production'),
   };
 }

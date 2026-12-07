@@ -4,6 +4,7 @@ import { z } from 'zod';
 import type { Env } from '../config/env.ts';
 import { prisma } from '../lib/prisma.ts';
 import { asyncHandler, cachePublic, notFoundError } from '../lib/http.ts';
+import { publicReviewFilter } from './testimonials.ts';
 
 const clean = (v: string | undefined) => (v && v.trim() ? v.trim() : null);
 
@@ -19,11 +20,23 @@ const handle = (v: string | undefined) => {
   return h && /^[\w.-]{1,60}$/.test(h) ? h : null;
 };
 
+/** Facebook page URL (https, facebook.com or fb.com), or null. */
+export function facebookUrl(v: string | undefined): string | null {
+  const raw = clean(v);
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    return u.protocol === 'https:' && /(^|\.)(facebook\.com|fb\.com)$/.test(u.hostname) ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
 const mapLink = (query: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
 /**
- * Contact details come from env vars. Null means "not set yet": the client shows a visible
- * "to be confirmed" placeholder instead. Office cities and roles are confirmed brand facts.
+ * Contact details come from env vars. Null means "not set yet": with showDraftLabels the client shows a
+ * "to be confirmed" label, otherwise it leaves the line out. Office cities and roles are confirmed brand facts.
  */
 export function siteInfo(env: Env) {
   const office = (city: string, role: string, address: string | undefined) => {
@@ -37,6 +50,11 @@ export function siteInfo(env: Env) {
     emergencyPhone: clean(env.EMERGENCY_PHONE),
     instagram: handle(env.INSTAGRAM_HANDLE),
     youtube: handle(env.YOUTUBE_HANDLE),
+    facebook: facebookUrl(env.FACEBOOK_URL),
+    /** e.g. "within 24 hours"; null = leave the response-time sentence out. */
+    responseTime: clean(env.RESPONSE_TIME_TEXT),
+    /** Show "to be confirmed" labels and placeholders (development); false in share mode and production. */
+    showDraftLabels: env.SHOW_DRAFT_LABELS,
     offices: [
       office('Arusha', 'Headquarters', env.OFFICE_ARUSHA_ADDRESS),
       office('Dar es Salaam', 'Branch office', env.OFFICE_DAR_ADDRESS),
@@ -56,10 +74,15 @@ export function siteInfo(env: Env) {
 
 export function siteRouter(env: Env): Router {
   const router = Router();
-  router.get('/', (_req, res) => {
-    cachePublic(res);
-    res.json({ data: siteInfo(env) });
-  });
+  router.get(
+    '/',
+    asyncHandler(async (_req, res) => {
+      // Reviews the public site would show; 0 = no reviews section and no Reviews link anywhere.
+      const reviewCount = await prisma.testimonial.count({ where: publicReviewFilter(env) });
+      cachePublic(res);
+      res.json({ data: { ...siteInfo(env), reviewCount } });
+    }),
+  );
   return router;
 }
 

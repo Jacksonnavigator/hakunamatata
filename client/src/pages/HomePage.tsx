@@ -8,6 +8,7 @@ import {
   Camera,
   CarFront,
   Compass,
+  Facebook,
   HeartPulse,
   Leaf,
   Mail,
@@ -35,7 +36,7 @@ import { useMainNav } from '@/components/layout/useMainNav';
 import { primaryCta } from '@/config/navigation';
 import { credentials, placeholders, trustFacts } from '@/config/brand';
 import { site } from '@/config/site';
-import { useBlogList, usePage, useSiteInfo, useTestimonials, useTours } from '@/hooks/queries';
+import { useBlogList, useDraftLabels, usePage, useSiteInfo, useTestimonials, useTours } from '@/hooks/queries';
 import { monthLabel, plannerHref, upcomingMonths, type PlannerInterest } from '@/lib/planPrefill';
 import { useMounted } from '@/hooks/useMounted';
 import type { HomeBlocks, HomeCard, PageContent, TourSummary } from '@/lib/types';
@@ -110,7 +111,7 @@ function Explore() {
                   className="aspect-[16/10] w-full transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
                 />
               </span>
-              <span className="flex items-center justify-between gap-2 px-4 pt-4 font-serif text-xl sm:px-6 sm:pt-5 sm:text-2xl font-semibold text-acacia-900 group-hover:text-earth-700">
+              <span className="flex items-center justify-between gap-2 px-4 pt-4 text-xl sm:px-6 sm:pt-5 sm:text-2xl font-semibold text-acacia-900 group-hover:text-earth-700">
                 {item.label}
                 <ArrowRight aria-hidden="true" size={18} className="shrink-0 transition-transform group-hover:translate-x-1 max-sm:hidden" />
               </span>
@@ -182,7 +183,7 @@ function HomeHero({ content }: { content: PageContent }) {
       >
         <div className="max-w-2xl pt-8 lg:pt-0">
           <p className="eyebrow mb-5 !text-sunset-300">{content.eyebrow}</p>
-          <h1 id="home-title" className="text-5xl leading-[1.05] !text-sand-50 [text-shadow:0_2px_16px_rgb(0_0_0/0.35)] sm:text-6xl lg:text-7xl">
+          <h1 id="home-title" className="text-5xl leading-[1.2] !text-sand-50 [text-shadow:0_2px_16px_rgb(0_0_0/0.35)] sm:text-6xl lg:text-7xl">
             {content.title}
           </h1>
           <p className="mt-6 max-w-xl text-lg text-sand-100 md:text-xl">{content.intro}</p>
@@ -309,7 +310,7 @@ function IntroPillars({ blocks }: { blocks: HomeBlocks }) {
               />
               <div className="absolute inset-0 -z-10 bg-gradient-to-b from-acacia-900/75 via-acacia-900/10 to-acacia-900/70" />
               <span>
-                <span className="block font-serif text-3xl font-semibold text-sand-50 md:text-4xl">{p.title}</span>
+                <span className="block text-3xl font-semibold text-sand-50 md:text-4xl">{p.title}</span>
                 <span className="mt-2 block text-sand-100">{p.tagline}</span>
               </span>
               <span className="inline-flex items-center gap-2 rounded-full border border-sand-50/70 px-5 py-2.5 font-semibold text-sand-50 transition-colors group-hover:bg-sand-50 group-hover:text-acacia-900">
@@ -487,10 +488,11 @@ function Placeholder({ children }: { children: ReactNode }) {
 
 function ExpertBanner({ heading, body }: { heading: string; body: string }) {
   const whatsapp = useSiteInfo().data?.data.whatsapp;
+  const labels = useDraftLabels();
   const { expert } = placeholders;
   return (
     <section aria-labelledby="expert-heading" className="container-page py-14 md:py-28">
-      <div className="mx-auto grid max-w-5xl items-center gap-6 rounded-3xl border border-sand-200 bg-white p-6 shadow-[0_24px_60px_-40px_rgb(31_26_20/0.5)] md:grid-cols-[1fr_auto] md:p-12">
+      <div className={`mx-auto grid max-w-5xl items-center gap-6 rounded-3xl border border-sand-200 bg-white p-6 shadow-[0_24px_60px_-40px_rgb(31_26_20/0.5)] md:p-12 ${labels ? 'md:grid-cols-[1fr_auto]' : ''}`}>
         <div>
           <h2 id="expert-heading" className="text-3xl md:text-4xl">
             {heading}
@@ -512,6 +514,8 @@ function ExpertBanner({ heading, body }: { heading: string; body: string }) {
             </ButtonLink>
           </div>
         </div>
+        {/* The expert's name and portrait are not confirmed: shown (labelled) only while draft labels are on. */}
+        {labels && (
         <figure className="flex items-center gap-4 md:flex-col md:text-center">
           <Img src={expert.image} alt="" sizes="176px" className="aspect-square w-20 shrink-0 rounded-full ring-4 ring-sand-100 md:w-44" />
           <figcaption className="md:mt-4">
@@ -522,6 +526,7 @@ function ExpertBanner({ heading, body }: { heading: string; body: string }) {
             </span>
           </figcaption>
         </figure>
+        )}
       </div>
     </section>
   );
@@ -561,12 +566,12 @@ function Credentials({ heading, note }: { heading: string; note: string }) {
         {credentials.map((c) => (
           <li key={c.id} className={`flex flex-col items-center rounded-2xl border border-sand-200 bg-white px-5 py-6 text-center max-md:w-[60%] max-md:shrink-0 max-md:snap-start`} data-credential={c.id}>
             <ShieldCheck aria-hidden="true" size={28} className="text-earth-600" />
-            <span className="mt-3 font-serif text-lg font-semibold text-acacia-900">{c.name}</span>
+            <span className="mt-3 text-lg font-semibold text-acacia-900">{c.name}</span>
             <span className="mt-1 text-sm text-ink-700">{c.detail}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-center text-sm text-ink-500">{note}</p>
+      {note && <p className="mt-6 text-center text-sm text-ink-700">{note}</p>}
     </section>
   );
 }
@@ -649,39 +654,36 @@ function Stories({ heading, intro }: { heading: string; intro: string }) {
 
 function Social({ heading, intro }: { heading: string; intro: string }) {
   const info = useSiteInfo().data?.data;
+  const labels = info?.showDraftLabels === true;
+  // A channel shows once its handle or URL is set; unset ones only as labelled placeholders in development.
   const channels = [
-    { name: 'Instagram', handle: info?.instagram ?? null, href: (h: string) => `https://www.instagram.com/${h}/`, Icon: Camera, image: '/images/parks/tarangire.svg', at: '@' },
-    { name: 'YouTube', handle: info?.youtube ?? null, href: (h: string) => `https://www.youtube.com/@${h}`, Icon: PlayCircle, image: '/images/parks/ngorongoro.svg', at: '@' },
-  ];
+    { name: 'Instagram', label: info?.instagram ? `@${info.instagram}` : null, href: info?.instagram ? `https://www.instagram.com/${info.instagram}/` : null, Icon: Camera, image: '/images/parks/tarangire.svg' },
+    { name: 'Facebook', label: info?.facebook ? 'Our Facebook page' : null, href: info?.facebook ?? null, Icon: Facebook, image: '/images/parks/serengeti.svg' },
+    { name: 'YouTube', label: info?.youtube ? `@${info.youtube}` : null, href: info?.youtube ? `https://www.youtube.com/@${info.youtube}` : null, Icon: PlayCircle, image: '/images/parks/ngorongoro.svg' },
+  ].filter((c) => c.href || (labels && c.name !== 'Facebook'));
+  if (channels.length === 0) return null;
   return (
     <section aria-labelledby="social-heading" className="bg-sand-100 py-14 md:py-28">
       <div className="container-page">
         <SectionTitle id="social-heading" title={heading} intro={intro} />
-        <ul aria-label="Social channels" className={`mx-auto mt-8 grid max-w-4xl gap-6 md:mt-12 md:grid-cols-2 ${SNAP_ROW}`}>
-          {channels.map(({ name, handle, href, Icon, image, at }) => {
+        <ul aria-label="Social channels" className={`mx-auto mt-8 grid max-w-4xl gap-6 md:mt-12 ${channels.length > 1 ? 'md:grid-cols-2' : ''} ${SNAP_ROW}`}>
+          {channels.map(({ name, label, href, Icon, image }) => {
             const inner = (
               <>
                 <Img src={image} alt="" sizes="(min-width: 768px) 440px, 100vw" deferred className="absolute inset-0 -z-10 h-full w-full" />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-acacia-900/90 to-acacia-900/20" />
                 <Icon aria-hidden="true" size={30} className="text-sunset-300" />
                 <span className="mt-auto block">
-                  <span className="block font-serif text-2xl font-semibold text-sand-50">{name}</span>
-                  {handle ? (
-                    <span className="text-sand-100">
-                      {at}
-                      {handle}
-                    </span>
-                  ) : (
-                    <Placeholder>Handle to be confirmed</Placeholder>
-                  )}
+                  <span className="block text-2xl font-semibold text-sand-50">{name}</span>
+                  {label ? <span className="text-sand-100">{label}</span> : <Placeholder>Handle to be confirmed</Placeholder>}
                 </span>
               </>
             );
             const cls = 'relative isolate flex aspect-[16/9] flex-col overflow-hidden rounded-3xl p-7';
             return (
               <li key={name} className={SNAP_ITEM}>
-                {handle ? (
-                  <a href={href(handle)} target="_blank" rel="noopener noreferrer" className={`${cls} group ring-sunset-400 focus-visible:ring-4 focus-visible:outline-none`}>
+                {href ? (
+                  <a href={href} target="_blank" rel="noopener noreferrer" className={`${cls} group ring-sunset-400 focus-visible:ring-4 focus-visible:outline-none`}>
                     {inner}
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
@@ -698,55 +700,80 @@ function Social({ heading, intro }: { heading: string; intro: string }) {
     </section>
   );
 }
-
 // ---------------------------------------------------------------- closing CTA
 
 function ClosingCta({ heading }: { heading: string }) {
   const info = useSiteInfo().data?.data;
+  const labels = info?.showDraftLabels === true;
   const tile =
-    'flex flex-col items-center justify-center gap-2 rounded-2xl border border-sand-200 bg-white px-4 py-5 text-center text-sm font-semibold text-acacia-900 transition-colors hover:border-acacia-800 hover:bg-sand-50';
+    'flex flex-col items-center justify-center gap-2 rounded-2xl border border-sand-200 bg-white px-4 py-5 text-center text-[0.9375rem] font-semibold text-acacia-900 transition-colors hover:border-acacia-800 hover:bg-sand-50';
+  const pendingTile = `${tile} cursor-default text-ink-700 hover:border-sand-200 hover:bg-white`;
+  // Only configured channels get a tile (Enquire now always shows); unset ones are labelled in development.
+  const tiles: { key: string; node: ReactNode }[] = [];
+  if (info?.whatsapp)
+    tiles.push({
+      key: 'whatsapp',
+      node: (
+        <a href={whatsappHref(info.whatsapp, `Hello ${site.name}, I would like to plan a trip.`)} target="_blank" rel="noopener noreferrer" className={tile}>
+          <MessageCircle aria-hidden="true" size={24} className="text-[#1f7a46]" /> WhatsApp<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      ),
+    });
+  else if (labels)
+    tiles.push({ key: 'whatsapp', node: <span className={pendingTile}><MessageCircle aria-hidden="true" size={24} /> WhatsApp <span className="text-[0.8125rem] font-normal italic">number to be confirmed</span></span> });
+  tiles.push({
+    key: 'enquire',
+    node: (
+      <Link to="/contact" className={tile}>
+        <Mail aria-hidden="true" size={24} className="text-earth-600" /> Enquire now
+      </Link>
+    ),
+  });
+  if (info?.phone)
+    tiles.push({
+      key: 'phone',
+      node: (
+        <a href={`tel:${info.phone.replace(/[^\d+]/g, '')}`} className={tile}>
+          <Phone aria-hidden="true" size={24} className="text-earth-600" /> Call us
+        </a>
+      ),
+    });
+  else if (labels)
+    tiles.push({ key: 'phone', node: <span className={pendingTile}><Phone aria-hidden="true" size={24} /> Call us <span className="text-[0.8125rem] font-normal italic">number to be confirmed</span></span> });
+  if (info?.email)
+    tiles.push({
+      key: 'email',
+      node: (
+        <a href={`mailto:${info.email}`} className={tile}>
+          <Mail aria-hidden="true" size={24} className="text-earth-600" /> Email us
+        </a>
+      ),
+    });
+  const cols = ['', 'grid-cols-1', 'grid-cols-2', 'grid-cols-3', 'grid-cols-2 sm:grid-cols-4'][tiles.length];
+  // The response-time clause appears only once RESPONSE_TIME_TEXT is set.
+  const promise = info?.responseTime
+    ? `Tell us your ideas and a local expert will reply with a tailor-made itinerary ${info.responseTime}.`
+    : labels
+      ? placeholders.responsePromise
+      : 'Tell us your ideas and a local expert will reply with a tailor-made itinerary.';
   return (
     <section aria-labelledby="closing-heading" className="container-page py-14 md:py-28">
       <div className="grid items-center gap-6 rounded-3xl bg-sand-100 p-6 md:gap-10 md:p-12 lg:grid-cols-[1fr_auto]">
         <div className="flex items-center gap-6">
-          <Img src={placeholders.expert.image} alt="" sizes="112px" className="hidden aspect-square w-28 shrink-0 rounded-full sm:block" />
+          {labels && <Img src={placeholders.expert.image} alt="" sizes="112px" className="hidden aspect-square w-28 shrink-0 rounded-full sm:block" />}
           <div>
             <h2 id="closing-heading" className="text-3xl md:text-4xl">
               {heading}
             </h2>
-            <p className="mt-3 max-w-xl text-ink-700">
-              {placeholders.responsePromise} <Placeholder>Placeholder promise</Placeholder>
+            <p className="mt-3 text-ink-700">
+              {promise} {labels && !info?.responseTime && <Placeholder>Placeholder promise</Placeholder>}
             </p>
           </div>
         </div>
-        <ul className="grid grid-cols-3 gap-3 sm:min-w-[24rem]">
-          <li>
-            {info?.whatsapp ? (
-              <a href={whatsappHref(info.whatsapp, `Hello ${site.name}, I would like to plan a trip.`)} target="_blank" rel="noopener noreferrer" className={tile}>
-                <MessageCircle aria-hidden="true" size={24} className="text-[#1f7a46]" /> WhatsApp<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            ) : (
-              <span className={`${tile} cursor-default text-ink-500 hover:border-sand-200 hover:bg-white`}>
-                <MessageCircle aria-hidden="true" size={24} /> WhatsApp <span className="text-xs font-normal italic">number to be confirmed</span>
-              </span>
-            )}
-          </li>
-          <li>
-            <Link to="/contact" className={tile}>
-              <Mail aria-hidden="true" size={24} className="text-earth-600" /> Enquire now
-            </Link>
-          </li>
-          <li>
-            {info?.phone ? (
-              <a href={`tel:${info.phone.replace(/[^\d+]/g, '')}`} className={tile}>
-                <Phone aria-hidden="true" size={24} className="text-earth-600" /> Call us
-              </a>
-            ) : (
-              <span className={`${tile} cursor-default text-ink-500 hover:border-sand-200 hover:bg-white`}>
-                <Phone aria-hidden="true" size={24} /> Call us <span className="text-xs font-normal italic">number to be confirmed</span>
-              </span>
-            )}
-          </li>
+        <ul className={`grid gap-3 sm:min-w-[24rem] ${cols}`}>
+          {tiles.map((t) => (
+            <li key={t.key}>{t.node}</li>
+          ))}
         </ul>
       </div>
     </section>

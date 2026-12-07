@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { Seo } from '@/components/Seo';
+import { ButtonLink } from '@/components/ui/Button';
 import { PageHero } from '@/components/PageHero';
 import { CardGridSkeleton, QueryState } from '@/components/QueryState';
 import { Testimonials } from '@/components/Testimonials';
@@ -60,7 +61,10 @@ export default function ReviewsPage() {
               )}
               {reviews.isPending && <CardGridSkeleton count={3} />}
               {reviews.isError && <p role="alert">We could not load reviews. Please try again.</p>}
-              {reviews.data && items.length === 0 && <p className="text-ink-700">Reviews from our guests will appear here soon.</p>}
+              {reviews.data && items.length === 0 && (
+                // No reviews yet: no reviews section, just a way on.
+                <ButtonLink to="/plan-my-safari">Plan my trip</ButtonLink>
+              )}
               {items.length > 0 && <Testimonials items={items} />}
             </div>
           </>

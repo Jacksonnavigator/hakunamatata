@@ -202,7 +202,7 @@ export function DesktopNav({ items, tone, onOpenChange }: { items: NavItem[]; to
                               className="aspect-[4/3] w-full transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
                             />
                           </span>
-                          <span className="mt-3 block font-serif text-lg font-semibold text-acacia-900">{c.title}</span>
+                          <span className="mt-3 block text-lg font-semibold text-acacia-900">{c.title}</span>
                           <span className="mt-1 block text-sm text-ink-700">{c.description}</span>
                           <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-earth-700">
                             Explore <ArrowRight aria-hidden="true" size={15} className="transition-transform group-hover:translate-x-1" />

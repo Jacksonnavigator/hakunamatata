@@ -196,12 +196,15 @@ await step('5. Open a blog post', async () => {
 });
 
 await step('6. WhatsApp button', async () => {
-  await open('/about', { width: 375 });
+  // A long page: /about is short once the unpopulated team section is hidden, and the button
+  // correctly hides while the footer signup form is on screen.
+  await open('/safaris/serengeti-6-day-safari', { width: 375 });
   await waitFor(`!!document.querySelector('[data-whatsapp]')`, 'button', 5000).catch(() => {
     throw new Error('button not rendered: is WHATSAPP_NUMBER set for the dev server?');
   });
+  await waitFor(`(() => { const s = getComputedStyle(document.querySelector('[data-whatsapp]')); return s.visibility !== 'hidden' && s.opacity === '1'; })()`, 'button fade-in', 3000).catch(() => {});
   const btn = await page.evaluate(`(() => { const a = document.querySelector('[data-whatsapp]'); const s = getComputedStyle(a); return { href: a.href, label: a.getAttribute('aria-label'), visible: s.visibility !== 'hidden' && s.opacity !== '0' }; })()`);
-  assert(btn.visible, 'not visible at the top of /about');
+  assert(btn.visible, 'not visible at the top of a tour page');
   assert(btn.href.startsWith('https://wa.me/') && btn.href.includes('?text='), 'not a prefilled wa.me link');
   await open('/contact', { width: 375 });
   await waitFor(`!!document.querySelector('main form')`, 'form');
@@ -233,6 +236,13 @@ await step('7. FAQ accordion (keyboard) and Reviews labelling', async () => {
   const groups = await page.evaluate(`[...document.querySelectorAll('main section h2')].map((h) => h.textContent)`);
 
   await open('/reviews');
+  if (process.env.E2E_SHARE === '1') {
+    // Share mode hides sample reviews; with no verified review there is no reviews section or link.
+    await waitFor(`!!document.querySelector('main a[href="/plan-my-safari"]')`, 'reviews fallback');
+    const none = await page.evaluate(`({ count: document.querySelectorAll('main figure').length, links: document.querySelectorAll('header a[href="/reviews"], footer a[href="/reviews"]').length, ld: [...document.querySelectorAll('script[type="application/ld+json"]')].filter((s) => /"@type":"(Review|AggregateRating)"/.test(s.textContent)).length })`);
+    assert(none.count === 0 && none.links === 0 && none.ld === 0, `sample reviews visible in share mode: ${JSON.stringify(none)}`);
+    return `FAQ topics [${groups.join(', ')}]; Enter → expanded "${afterEnter.text}…", Space → collapsed; Reviews (share mode): 0 reviews, 0 nav/footer links, Review JSON-LD scripts: 0, "Plan my trip" shown`;
+  }
   await waitFor(`!!document.querySelector('main figure')`, 'reviews');
   const reviews = await page.evaluate(`({ label: __text('[data-sample-reviews]'), count: document.querySelectorAll('main figure').length, ld: [...document.querySelectorAll('script[type="application/ld+json"]')].filter((s) => /"@type":"(Review|AggregateRating)"|"review"|"aggregateRating"/.test(s.textContent)).length })`);
   assert(reviews.label && reviews.ld === 0, 'sample label missing or Review JSON-LD present');

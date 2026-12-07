@@ -86,7 +86,7 @@ function BookingForm() {
     <div className="container-page grid gap-10 py-10 md:py-16 lg:grid-cols-[1fr_20rem]">
       <form noValidate onSubmit={handleSubmit(onValid)} className="min-w-0 space-y-10" aria-label={showPrices ? 'Booking request' : 'Quote request'}>
         <fieldset className="space-y-5">
-          <legend className="font-serif text-2xl text-acacia-900">1. Your trip</legend>
+          <legend className="text-2xl text-acacia-900">1. Your trip</legend>
           <Field id="tourSlug" label="Trip" error={err('tourSlug')}>
             {/* Key forces a remount once tours load so the preselected option is applied. */}
             <select
@@ -111,7 +111,7 @@ function BookingForm() {
         </fieldset>
 
         <fieldset className="grid gap-5 sm:grid-cols-2">
-          <legend className="mb-5 font-serif text-2xl text-acacia-900">2. Travellers</legend>
+          <legend className="mb-5 text-2xl text-acacia-900">2. Travellers</legend>
           <Field id="adults" label="Adults" error={err('adults')}>
             <input id="adults" type="number" inputMode="numeric" min={1} max={LIMITS.maxTravellers} className={inputClass} aria-invalid={!!err('adults')} aria-describedby={describedBy('adults', undefined, err('adults'))} {...register('adults', { valueAsNumber: true })} />
           </Field>
@@ -121,7 +121,7 @@ function BookingForm() {
         </fieldset>
 
         <fieldset>
-          <legend className="mb-5 font-serif text-2xl text-acacia-900">3. Your details</legend>
+          <legend className="mb-5 text-2xl text-acacia-900">3. Your details</legend>
           <ContactFields register={register} errors={errors} messageLabel="Questions or special requests" />
         </fieldset>
         <Honeypot registration={register('website')} />

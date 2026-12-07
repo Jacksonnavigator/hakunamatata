@@ -50,7 +50,7 @@ function RouteView({ route }: { route: RouteDetail }) {
           ).map(([label, value]) => (
             <div key={label} className="rounded-2xl bg-sand-100 p-5">
               <dt className="text-sm text-ink-500">{label}</dt>
-              <dd className="mt-1 font-serif text-2xl text-acacia-900">{value}</dd>
+              <dd className="mt-1 text-2xl text-acacia-900">{value}</dd>
             </div>
           ))}
         </dl>

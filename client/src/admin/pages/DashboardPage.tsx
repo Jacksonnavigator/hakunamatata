@@ -24,7 +24,7 @@ export default function DashboardPage() {
               {LEAD_STATUSES.map((s) => (
                 <li key={s} className="rounded-xl border border-sand-200 bg-white p-4" data-status={s}>
                   <p className="text-sm text-ink-500">{STATUS_LABEL[s]}</p>
-                  <p className="font-serif text-3xl text-ink-900" data-count>
+                  <p className="text-3xl text-ink-900" data-count>
                     {q.data.data.counts.total[s]}
                   </p>
                   <p className="text-xs text-ink-500">

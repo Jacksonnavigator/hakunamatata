@@ -31,7 +31,7 @@ one port. It does **not** start ngrok; you start the tunnel yourself first.
      be 12 or more characters and different from `ADMIN_PASSWORD` in `server/.env`.
 5. **Create the sharing database.** Run `npm run share:db`. It creates `server/prisma/share.db`
    (git-ignored), applies the migrations and adds the demo content only: tours, parks, routes, blog
-   posts, pages, labelled sample reviews and the admin account from `server/.env.share`. It adds no
+   posts, pages, sample reviews (hidden in share mode) and the admin account from `server/.env.share`. It adds no
    enquiries, bookings or subscribers. It prints only the file path, never a password.
    - It refuses to run if `ADMIN_PASSWORD` is missing, shorter than 12 characters or the same as the
      development password.
@@ -90,7 +90,8 @@ ignored, and the check prints a note.
 | `MAIL_TRANSPORT` | `log`: emails are written to the server log, never sent |
 | `PAYMENTS_ENABLED` | `false` |
 | `SHOW_PRICES` | unset: no prices anywhere |
-| `SHOW_SAMPLE_REVIEWS` | `true`: the sample reviews show, labelled as samples |
+| `SHOW_SAMPLE_REVIEWS` | `false`: only verified reviews show; with none, there is no reviews section or link |
+| `SHOW_DRAFT_LABELS` | `false`: no "to be confirmed" or placeholder labels; anything not supplied yet is left out (see `docs/missing-info.md`) |
 | `PREVIEW_MODE` | `true`: `noindex` on every response, and robots.txt disallows everything |
 | `DATABASE_URL` | from `server/.env.share`; `file:./share.db` when not set (never the one in `server/.env`) |
 | `PREVIEW_PASSWORD` | from `server/.env.share` (the password prompt) |
@@ -105,7 +106,9 @@ ignored, and the check prints a note.
   asleep or disconnected.
 - **No emails are sent.** Quote and contact requests **are saved**, so I can see what you tried. Use
   test details, not real bookings.
-- Reviews and some content are **labelled sample content** until we receive the real material.
+- Some sections are **not shown yet** because we are waiting for your details or photos (contact
+  details, team, reviews). Nothing is invented to fill the gaps. `npm run missing-info` writes the list
+  of what is still missing to `docs/missing-info.md`, grouped by page.
 - Prices are not shown yet.
 - ngrok may first show a **warning page** ("You are about to visit…"). Click *Visit Site* to continue.
   It is part of the free tunnel service, not the website.

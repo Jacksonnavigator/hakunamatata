@@ -6,7 +6,7 @@ import { RichText } from '@/components/RichText';
 import { BlogCard, formatPostDate } from '@/components/BlogCard';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { HeroPreload, Img, withStandIns } from '@/components/ui/Img';
-import { useBlogPost } from '@/hooks/queries';
+import { useBlogPost, useDraftLabels } from '@/hooks/queries';
 import { site } from '@/config/site';
 
 /** Share links are plain URLs to each service's public share endpoint: no third-party scripts. */
@@ -25,6 +25,7 @@ export function shareLinks(url: string, title: string) {
 export default function BlogPostPage() {
   const { slug = '' } = useParams();
   const post = useBlogPost(slug);
+  const labels = useDraftLabels();
   const [copied, setCopied] = useState(false);
 
   return (
@@ -50,7 +51,7 @@ export default function BlogPostPage() {
                   By {p.author} · <time dateTime={p.publishedAt.slice(0, 10)}>{formatPostDate(p.publishedAt)}</time> ·{' '}
                   <span data-reading-time>{p.readingMinutes} min read</span>
                 </p>
-                {p.isPlaceholder && (
+                {p.isPlaceholder && labels && (
                   <p className="mt-4 inline-block rounded-full bg-sand-100 px-3 py-1 text-xs font-semibold text-earth-700">
                     Draft article: content to be supplied
                   </p>

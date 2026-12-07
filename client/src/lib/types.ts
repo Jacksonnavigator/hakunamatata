@@ -222,13 +222,21 @@ export interface SiteInfo {
   /** Social handles without @ */
   instagram: string | null;
   youtube: string | null;
+  /** Full Facebook page URL */
+  facebook: string | null;
+  /** Response-time promise, e.g. "within 24 hours"; null = leave the sentence out. */
+  responseTime: string | null;
+  /** Show "to be confirmed" labels and placeholders (development only). When false, unset values are left out. */
+  showDraftLabels: boolean;
+  /** Reviews the public site shows (verified only when draft labels are off). 0 = no reviews section or link. */
+  reviewCount: number;
   offices: Office[];
   /** False (the default) while the site is a quote-request site: no prices anywhere public. */
   showPrices: boolean;
   company: CompanyInfo;
 }
 
-/** Registration details are null until confirmed (shown as visible placeholders). */
+/** Registration details are null until confirmed (labelled in development, left out otherwise). */
 export interface CompanyInfo {
   tradingName: string;
   registrationNumber: string | null;

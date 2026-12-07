@@ -72,7 +72,7 @@ export function touristTripJsonLd(tour: TourDetail, path: string): JsonLdObject 
               '@type': 'ListItem',
               position: i + 1,
               name: `Day ${d.day}: ${d.title}`,
-              description: d.description,
+              ...(d.description.trim() ? { description: d.description } : {}),
             })),
           },
         }

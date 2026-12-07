@@ -20,6 +20,7 @@ import { newsletterRouter } from './routes/newsletter.ts';
 import { seoRouter } from './routes/seo.ts';
 import { errorHandler, notFound } from './middleware/errors.ts';
 import { hidePrices } from './middleware/hidePrices.ts';
+import { hideDrafts } from './middleware/hideDrafts.ts';
 import { createMailer, type Mailer } from './mail/mailer.ts';
 import { createPayments, type Payments } from './payments/providers.ts';
 import { adminRouter } from './admin/router.ts';
@@ -79,6 +80,7 @@ export function createApp(env: Env, deps: AppDeps = {}): Express {
 
   // While SHOW_PRICES is off, strip price fields from every public JSON response (admin excluded).
   app.use('/api', hidePrices(env));
+app.use('/api', hideDrafts(env));
 
   app.use('/api/health', healthRouter);
   app.use('/api/tours', toursRouter);

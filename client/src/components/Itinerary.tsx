@@ -8,11 +8,11 @@ export function Itinerary({ days }: { days: ItineraryDay[] }) {
         <li key={d.day}>
           <details className="group rounded-xl border border-sand-200 bg-white open:shadow-sm" open={d.day === 1}>
             <summary className="flex cursor-pointer list-none items-baseline gap-4 p-4 marker:hidden">
-              <span className="shrink-0 font-serif text-earth-700">Day {d.day}</span>
+              <span className="shrink-0 text-earth-700">Day {d.day}</span>
               <span className="font-medium text-acacia-900">{d.title}</span>
             </summary>
             <div className="space-y-2 px-4 pb-4 text-ink-700">
-              <p>{d.description}</p>
+              {d.description && <p>{d.description}</p>}
               {(d.accommodation || d.meals) && (
                 <dl className="grid gap-1 text-sm sm:grid-cols-2">
                   {d.accommodation && (

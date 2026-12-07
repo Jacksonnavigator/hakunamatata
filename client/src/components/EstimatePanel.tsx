@@ -21,7 +21,7 @@ export function EstimatePanel({ lowUsd, highUsd, days, indicative, emptyText }: 
       </h2>
       {has ? (
         <>
-          <p className="mt-3 font-serif text-3xl text-sand-50">
+          <p className="mt-3 text-3xl text-sand-50">
             {formatUsd(lowUsd)} to {formatUsd(highUsd)}
           </p>
           <p className="mt-1 text-sm text-sand-200">Total for your group{days ? `, ${days} days` : ''}, in USD</p>
