@@ -11,7 +11,7 @@ import { HIDDEN_IN_QUOTE_MODE, quoteModePage } from '../content/quoteMode.ts';
  * Camping Safaris) take their title, meta description and body from the Page table, where the
  * admin edits them; the layout data (hero image, eyebrow, team placeholders) stays in content/.
  */
-async function withClientText(page: PageContent): Promise<PageContent | null> {
+export async function withClientText(page: PageContent): Promise<PageContent | null> {
   if (!CLIENT_TEXT_SLUGS.has(page.slug)) return page;
   const row = await prisma.page.findUnique({ where: { slug: page.slug }, select: { title: true, metaDescription: true, body: true, published: true } });
   if (!row) return page; // not loaded yet: the placeholder copy

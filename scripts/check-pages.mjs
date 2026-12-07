@@ -7,6 +7,9 @@
 //  - while prices are hidden (SHOW_PRICES off): no currency symbol, USD or "from" price in any page's
 //    text, title, meta/Open Graph tags or JSON-LD, nor in any public API response the pages loaded;
 //    /rate-guide redirects to /plan-my-safari and nothing links to it
+//  - while draft labels are off (share mode, SHOW_DRAFT_LABELS=false): no draft phrase ("to be confirmed",
+//    "placeholder", "needs client photo", "TODO", "sample review", "[response time", "name to be confirmed")
+//    and no bracketed note in any page's text, title, meta or JSON-LD, nor in the public API responses
 //  - 0 hydration warnings (run against the prerendered build: scripts/serve-dist.mjs); unique title and
 //    description on every indexable page
 // Usage: node scripts/check-pages.mjs [baseUrl] [--screenshots=dir] [--delay-chunks=ms [--delay-only=regex]]
@@ -99,6 +102,11 @@ const MONEY = /[$€£]\s?\d|\bUSD\b|US\$|\bUS dollars?\b|\b(?:starts? from|from
 const PRICE_FIELDS = /"(fromPriceUsd|priceConfirmed|pricePerPersonDayUsd|totalEstimateUsd|depositUsd|depositPercent|estimate|estimateLowUsd|estimateHighUsd|bankTransfer|cardPayments)"/;
 const siteInfo = await fetch(`${base}/api/site`).then((r) => r.json()).catch(() => null);
 const pricesHidden = siteInfo?.data?.showPrices !== true;
+// ---------- draft phrase scan setup ----------
+const draftsHidden = siteInfo?.data?.showDraftLabels === false;
+const DRAFT = /to be confirmed|placeholder|needs client photo|\bTODO\b|sample review|\[response time|name to be confirmed/i;
+/** Bracketed draft notes such as "[Retention periods ...]"; markdown links are not text a visitor reads. */
+const BRACKETED = /\[(?![^\]]*\]\()[^\]\n]{2,}\]/;
 const apiUrls = new Set();
 // Fonts are self-hosted (client/public/fonts): every font request must stay on our own origin.
 const fontRequests = { own: new Set(), thirdParty: new Set() };
@@ -145,6 +153,7 @@ async function inspect(path, width) {
         ...[...document.querySelectorAll('meta[name="description"], meta[property^="og:"], meta[name^="twitter:"]')].map((m) => m.content),
         ...[...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent),
       ].join('\\n'),
+      visibleText: [document.body.innerText, document.title, ...[...document.querySelectorAll('meta[name="description"], meta[property^="og:"], meta[name^="twitter:"]')].map((m) => m.content)].join('\\n'),
     };
   })()`);
 }
@@ -239,6 +248,13 @@ for (const [path, r] of results) {
     if (m) failures.push(`${path}: price shown while prices are hidden: "${r.priceText.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ')}"`);
     if (r.links.some((h) => h.split(/[?#]/)[0] === '/rate-guide')) failures.push(`${path}: links to /rate-guide while prices are hidden`);
   }
+  if (draftsHidden) {
+    const excerpt = (text, m) => text.slice(Math.max(0, m.index - 40), m.index + 60).replace(/\s+/g, ' ');
+    const d = r.priceText.match(DRAFT);
+    if (d) failures.push(`${path}: draft phrase "${d[0]}" while draft labels are off: "${excerpt(r.priceText, d)}"`);
+    const b = r.visibleText.match(BRACKETED);
+    if (b) failures.push(`${path}: bracketed text while draft labels are off: "${excerpt(r.visibleText, b)}"`);
+  }
 }
 
 // ---------- prices hidden: API responses and the rate guide redirect ----------
@@ -258,6 +274,31 @@ if (pricesHidden) {
   await page.load(`${base}/rate-guide`);
   const landed = await page.evaluate('location.pathname');
   if (landed !== '/plan-my-safari') failures.push(`/rate-guide: expected a redirect to /plan-my-safari, landed on ${landed}`);
+}
+// ---------- draft labels off: public API responses (text values only) ----------
+const draftScan = { pages: 0, apis: 0 };
+if (draftsHidden) {
+  draftScan.pages = results.size;
+  for (const u of [...apiUrls].sort()) {
+    const res = await fetch(base + u).catch(() => null);
+    if (!res || !res.ok) continue;
+    let body;
+    try {
+      body = await res.json();
+    } catch {
+      continue;
+    }
+    draftScan.apis++;
+    const strings = [];
+    JSON.stringify(body, (_k, v) => (typeof v === 'string' && strings.push(v), v));
+    for (const s of strings) {
+      const m = s.match(DRAFT) ?? s.match(BRACKETED);
+      if (m) {
+        failures.push(`API ${u}: draft text "${s.slice(Math.max(0, m.index - 40), m.index + 60).replace(/\s+/g, ' ')}" while draft labels are off`);
+        break;
+      }
+    }
+  }
 }
 for (const h of hashLinks) {
   const target = results.get(h.path);
@@ -300,6 +341,11 @@ console.log(
   pricesHidden
     ? `Price scan (SHOW_PRICES off): ${priceScan.pages} pages and ${priceScan.apis} public API responses scanned; /rate-guide redirect checked`  
     : 'Price scan skipped: SHOW_PRICES is on',
+);
+console.log(
+  draftsHidden
+    ? `Draft phrase scan (SHOW_DRAFT_LABELS off): ${draftScan.pages} pages and ${draftScan.apis} public API responses scanned`  
+    : 'Draft phrase scan skipped: draft labels are on (development)',
 );
 const hydrated = [...results.values()].filter((r) => r.hydrated).length;
 if (chunkDelay > 0) console.log(`Delayed chunk loads: ${delayedLoads} (${chunkDelay} ms each)`);

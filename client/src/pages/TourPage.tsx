@@ -174,7 +174,7 @@ function TourView({ tour }: { tour: TourDetail }) {
             <h2 id="price" className="text-3xl md:text-4xl">Price</h2>
             <div className="mt-6 rounded-2xl bg-sand-100 p-6 md:p-8">
               <p className="text-sm text-ink-700">{priceLabel}</p>
-              <p className="font-serif text-4xl text-acacia-900">
+              <p className="text-4xl text-acacia-900">
                 {formatUsd(price)} <span className="font-sans text-base text-ink-700">per person</span>
               </p>
               <p className="mt-3 max-w-2xl text-ink-700">
@@ -238,13 +238,13 @@ function BookingCard({
       {tour.fromPriceUsd !== undefined ? (
         <>
           <p className="text-sm text-ink-500">{priceLabel}</p>
-          <p className="font-serif text-4xl text-acacia-900">{formatUsd(tour.fromPriceUsd)}</p>
+          <p className="text-4xl text-acacia-900">{formatUsd(tour.fromPriceUsd)}</p>
           <p className="text-sm text-ink-500">per person, in US dollars (USD)</p>
         </>
       ) : (
         <>
           <p className="text-sm text-ink-500">Tailor-made</p>
-          <p className="font-serif text-2xl text-acacia-900">Request a quote</p>
+          <p className="text-2xl text-acacia-900">Request a quote</p>
           <p className="text-sm text-ink-500">Our team replies with a tailored quote for your dates.</p>
         </>
       )}
@@ -328,13 +328,13 @@ function MobileBookingBar({ tour, priceLabel, bookHref, bookLabel }: { tour: Tou
         {tour.fromPriceUsd !== undefined ? (
           <p className="leading-tight">
             <span className="block text-xs text-ink-500">{priceLabel}</span>
-            <span className="font-serif text-2xl text-acacia-900">{formatUsd(tour.fromPriceUsd)}</span>
+            <span className="text-2xl text-acacia-900">{formatUsd(tour.fromPriceUsd)}</span>
             <span className="text-xs text-ink-500"> pp</span>
           </p>
         ) : (
           <p className="leading-tight">
             <span className="block text-xs text-ink-500">{formatDays(tour.durationDays)}</span>
-            <span className="font-serif text-lg text-acacia-900">Tailor-made</span>
+            <span className="text-lg text-acacia-900">Tailor-made</span>
           </p>
         )}
         <ButtonLink to={bookHref} tabIndex={formVisible ? -1 : undefined}>

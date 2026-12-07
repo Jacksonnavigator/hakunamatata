@@ -83,7 +83,7 @@ export function MobileNav({ items, open, onClose, whatsapp }: MobileNavProps) {
                     <>
                       <button
                         type="button"
-                        className="flex w-full items-center justify-between py-4 text-left font-serif text-2xl text-acacia-900"
+                        className="flex w-full items-center justify-between py-4 text-left text-2xl text-acacia-900"
                         aria-expanded={isOpen}
                         aria-controls={sectionId}
                         onClick={() => setExpanded(isOpen ? null : item.label)}
@@ -102,7 +102,7 @@ export function MobileNav({ items, open, onClose, whatsapp }: MobileNavProps) {
                       </ul>
                     </>
                   ) : (
-                    <Link to={item.to} className="block py-4 font-serif text-2xl text-acacia-900">
+                    <Link to={item.to} className="block py-4 text-2xl text-acacia-900">
                       {item.label}
                     </Link>
                   )}

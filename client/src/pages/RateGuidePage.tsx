@@ -32,7 +32,7 @@ export default function RateGuidePage() {
           {/* Print-only header: the screen hero, site header and footer are hidden when printing. */}
           <header aria-hidden="true" className="hidden print:block">
             <p className="text-sm">{site.name} · {site.url.replace(/^https?:\/\//, '')}</p>
-            <p className="mt-1 font-serif text-3xl">{content.title}</p>
+            <p className="mt-1 text-3xl">{content.title}</p>
             <p className="mt-2 text-sm">{content.intro}</p>
             <p className="mt-1 text-xs">Printed {mounted ? new Date().toLocaleDateString('en-GB', { dateStyle: 'long' }) : ''}</p>
           </header>

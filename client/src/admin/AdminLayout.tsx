@@ -67,7 +67,7 @@ export default function AdminLayout() {
       </a>
       <aside className="border-b border-sand-200 bg-acacia-900 text-sand-100 lg:min-h-screen lg:border-r lg:border-b-0">
         <div className="p-5">
-          <p className="font-serif text-xl text-sand-50">Hakuna Matata</p>
+          <p className="text-xl text-sand-50">Hakuna Matata</p>
           <p className="text-xs tracking-[0.18em] text-sunset-300 uppercase">Admin</p>
         </div>
         <nav aria-label="Admin">

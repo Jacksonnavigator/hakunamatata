@@ -10,7 +10,7 @@ export function Logo({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
         <path d="M3 23h26" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <path d="M8 23c1-3 2-4 4-4M24 23c-1-2-2-3-3.5-3" stroke="currentColor" strokeWidth="1.5" fill="none" />
       </svg>
-      <span className="font-serif text-lg leading-none font-semibold tracking-tight">
+      <span className="text-lg leading-none font-semibold tracking-tight">
         Hakuna Matata
         <span className="block font-sans text-[0.65rem] font-medium tracking-[0.22em] uppercase opacity-80">
           Tanzania

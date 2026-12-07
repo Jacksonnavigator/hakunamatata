@@ -118,6 +118,9 @@ export const useSiteInfo = () =>
 /** Prices show only when the server says so; false while loading so no price ever flashes. */
 export const useShowPrices = () => useSiteInfo().data?.data.showPrices === true;
 
+/** "To be confirmed" labels and placeholders are shown only when the server says so (development). */
+export const useDraftLabels = () => useSiteInfo().data?.data.showDraftLabels === true;
+
 export const useSearch = (q: string) =>
   useQuery({
     queryKey: ['search', q],

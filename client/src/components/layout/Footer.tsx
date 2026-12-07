@@ -1,10 +1,11 @@
 import { Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Camera, ChevronDown, Mail, Phone, PlayCircle, Siren } from 'lucide-react';
+import { Camera, ChevronDown, Facebook, Mail, Phone, PlayCircle, Siren } from 'lucide-react';
 import { DAY_TRIPS_PATH, liveFooterNav, livePolicyNav, withPriceLinks } from '@/config/navigation';
 import { site } from '@/config/site';
 import { Logo } from '@/components/ui/Logo';
 import { useSiteInfo } from '@/hooks/queries';
+import type { ReactNode } from 'react';
 import { CompanyDetails } from '@/components/CompanyDetails';
 import { useMounted } from '@/hooks/useMounted';
 import { lazyTracked } from '@/lib/revalidateAfterHydration';
@@ -22,9 +23,46 @@ export function Footer() {
   const info = useSiteInfo().data?.data;
   const { hasDayTrips } = useMainNav();
   const showPrices = info?.showPrices === true;
+  const labels = info?.showDraftLabels === true;
+  const tel = (n: string) => `tel:${n.replace(/[^\d+]/g, '')}`;
+  const icon = (I: typeof Mail) => <I aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-sunset-300" />;
+  const addressed = (info?.offices ?? []).filter((o) => o.address);
+  const contactLines: { key: string; content: ReactNode }[] = [];
+  if (info?.email || labels)
+    contactLines.push({ key: 'email', content: <>{icon(Mail)}{info?.email ? <a href={`mailto:${info.email}`} className="break-all text-sand-50 underline">{info.email}</a> : <TBC>Email address to be confirmed</TBC>}</> });
+  if (info?.phone || labels)
+    contactLines.push({ key: 'phone', content: <>{icon(Phone)}{info?.phone ? <a href={tel(info.phone)} className="text-sand-50 underline">{info.phone}</a> : <TBC>Phone number to be confirmed</TBC>}</> });
+  if (info?.emergencyPhone || labels)
+    contactLines.push({
+      key: 'emergency',
+      content: (
+        <>
+          {icon(Siren)}
+          <span>
+            <span className="text-sand-200">Emergency (travellers on a trip): </span>
+            {info?.emergencyPhone ? <a href={tel(info.emergencyPhone)} className="text-sand-50 underline">{info.emergencyPhone}</a> : <TBC>Emergency number to be confirmed</TBC>}
+          </span>
+        </>
+      ),
+    });
+  if (addressed.length > 0 || (labels && info))
+    contactLines.push({
+      key: 'offices',
+      content: (
+        <span className="text-sand-200">
+          <span className="font-medium text-sand-50">Offices:</span> {(addressed.length > 0 ? addressed : info!.offices).map((o) => o.city).join(' · ')}
+        </span>
+      ),
+    });
+  const socials = [
+    { name: 'Instagram', href: info?.instagram ? `https://www.instagram.com/${info.instagram}/` : null, Icon: Camera },
+    { name: 'Facebook', href: info?.facebook ?? null, Icon: Facebook },
+    { name: 'YouTube', href: info?.youtube ? `https://www.youtube.com/@${info.youtube}` : null, Icon: PlayCircle },
+  ].filter((s): s is { name: string; href: string; Icon: typeof Mail } => !!s.href);
   const columns = liveFooterNav.map((g) => ({
     ...g,
-    links: withPriceLinks(g.links, showPrices).filter((l) => hasDayTrips || l.to !== DAY_TRIPS_PATH),
+    // No Reviews link until the site has a review to show (counted by /api/site).
+    links: withPriceLinks(g.links, showPrices).filter((l) => (hasDayTrips || l.to !== DAY_TRIPS_PATH) && (l.to !== '/reviews' || (info?.reviewCount ?? 0) > 0)),
   }));
 
   return (
@@ -64,60 +102,23 @@ export function Footer() {
         ))}
       </div>
 
-      {/* Contact, emergency line and social links (all from server env vars) */}
-      <div className="container-page flex flex-col gap-4 border-t border-sand-50/10 py-6 text-sm md:flex-row md:items-start md:justify-between md:py-8">
-        <ul className="flex flex-wrap gap-x-8 gap-y-3">
-          <li className="flex items-start gap-2.5">
-            <Mail aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-sunset-300" />
-            {info?.email ? (
-              <a href={`mailto:${info.email}`} className="break-all text-sand-50 underline">
-                {info.email}
-              </a>
-            ) : (
-              <TBC>Email address to be confirmed</TBC>
-            )}
-          </li>
-          <li className="flex items-start gap-2.5">
-            <Phone aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-sunset-300" />
-            {info?.phone ? (
-              <a href={`tel:${info.phone.replace(/[^\d+]/g, '')}`} className="text-sand-50 underline">
-                {info.phone}
-              </a>
-            ) : (
-              <TBC>Phone number to be confirmed</TBC>
-            )}
-          </li>
-          <li className="flex items-start gap-2.5">
-            <Siren aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-sunset-300" />
-            <span>
-              <span className="text-sand-200">Emergency (travellers on a trip): </span>
-              {info?.emergencyPhone ? (
-                <a href={`tel:${info.emergencyPhone.replace(/[^\d+]/g, '')}`} className="text-sand-50 underline">
-                  {info.emergencyPhone}
-                </a>
-              ) : (
-                <TBC>Emergency number to be confirmed</TBC>
-              )}
-            </span>
-          </li>
-          {info && info.offices.length > 0 && (
-            <li className="text-sand-200">
-              <span className="font-medium text-sand-50">Offices:</span> {info.offices.map((o) => o.city).join(' · ')}
-            </li>
-          )}
-        </ul>
-        {/* Social icons appear once the handles are set (no "to be confirmed" pills in the footer). */}
-        {(info?.instagram || info?.youtube) && (
-          <ul className="flex gap-2" aria-label="Follow us">
-            {[
-              { name: 'Instagram', handle: info?.instagram, href: (h: string) => `https://www.instagram.com/${h}/`, Icon: Camera },
-              { name: 'YouTube', handle: info?.youtube, href: (h: string) => `https://www.youtube.com/@${h}`, Icon: PlayCircle },
-            ]
-              .filter((s) => s.handle)
-              .map(({ name, handle, href, Icon }) => (
+      {/* Contact, emergency line, offices and social links (all from server env vars). A line shows only
+          when its value is set; while draft labels are on (development), unset ones say "to be confirmed". */}
+      {(contactLines.length > 0 || socials.length > 0) && (
+        <div className="container-page flex flex-col gap-4 border-t border-sand-50/10 py-6 text-[0.9375rem] md:flex-row md:items-start md:justify-between md:py-8">
+          <ul className="flex flex-wrap gap-x-8 gap-y-3">
+            {contactLines.map((line) => (
+              <li key={line.key} className="flex items-start gap-2.5">
+                {line.content}
+              </li>
+            ))}
+          </ul>
+          {socials.length > 0 && (
+            <ul className="flex gap-2" aria-label="Follow us">
+              {socials.map(({ name, href, Icon }) => (
                 <li key={name}>
                   <a
-                    href={href(handle!)}
+                    href={href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${name} (opens in a new tab)`}
@@ -127,10 +128,10 @@ export function Footer() {
                   </a>
                 </li>
               ))}
-          </ul>
-        )}
-      </div>
-
+            </ul>
+          )}
+        </div>
+      )}
       <div className="border-t border-sand-50/10">
         <div className="container-page flex flex-col gap-3 py-6 text-sm text-sand-200 lg:flex-row lg:items-center lg:justify-between">
           <p>
@@ -149,8 +150,8 @@ export function Footer() {
           </nav>
           {showPrices && <p>{site.pricingNote}</p>}
         </div>
-        <div className="container-page pb-6 text-xs text-sand-200">
-          <CompanyDetails company={info?.company} tone="dark" />
+        <div className="container-page pb-6 text-[0.8125rem] text-sand-200">
+          <CompanyDetails company={info?.company} tone="dark" labels={labels} />
         </div>
       </div>
     </footer>

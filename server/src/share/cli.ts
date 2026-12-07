@@ -27,7 +27,8 @@ const FORCED = {
   MAIL_TRANSPORT: 'log',
   PAYMENTS_ENABLED: 'false',
   SHOW_PRICES: '',
-  SHOW_SAMPLE_REVIEWS: 'true',
+  SHOW_SAMPLE_REVIEWS: 'false',
+  SHOW_DRAFT_LABELS: 'false',
   PREVIEW_MODE: 'true',
 } as const;
 

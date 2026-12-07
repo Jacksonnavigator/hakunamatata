@@ -1,15 +1,7 @@
 @import 'tailwindcss';
 
-/* Self-hosted web fonts (latin subset, variable weight; licences in public/fonts/LICENSES.txt).
-   The Fraunces file is preloaded in index.html because it styles the above-the-fold headline. */
-@font-face {
-  font-family: 'Fraunces';
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url('/fonts/fraunces-latin-var.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+/* One self-hosted web font for everything: Inter (latin subset, variable weight 400-600; licence in
+   public/fonts/LICENSES.txt). Preloaded in index.html: it styles the above-the-fold headline and text. */
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -19,28 +11,8 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Design tokens — warm savanna palette.
-   Contrast checks (WCAG AA): ink-900 on sand-50 ≈ 15:1, acacia-800 on sand-50 ≈ 10:1,
-   sand-50 on acacia-800 ≈ 10:1, ink-900 on sunset-400 ≈ 8:1. */
-/*
- * Metric-matched fallback for Fraunces: Georgia scaled to Fraunces' width, so headings wrap the same
- * before and after the web font swaps in (no layout shift, e.g. the hero planner under the mobile headline).
- * Ratios measured from the rendered text: 400 → 85.7%, 600 (Georgia Bold) → 76.5%.
- */
-@font-face {
-  font-family: 'Fraunces Fallback';
-  src: local('Georgia');
-  font-weight: 400;
-  size-adjust: 85.7%;
-}
-@font-face {
-  font-family: 'Fraunces Fallback';
-  src: local('Georgia Bold'), local('Georgia-Bold');
-  font-weight: 600 700;
-  size-adjust: 76.5%;
-}
-/* Metric-matched fallback for Inter: Arial with Inter's width and vertical metrics, so body text keeps its
-   line breaks and height when the web font swaps in (the fonts load with display=swap). */
+/* Metric-matched fallback for Inter: Arial with Inter's width and vertical metrics, so text keeps its
+   line breaks and height when the web font swaps in (display=swap). */
 @font-face {
   font-family: 'Inter Fallback';
   src: local('Arial'), local('ArialMT');
@@ -49,7 +21,10 @@
   descent-override: 22.5%;
   line-gap-override: 0%;
 }
-@theme {
+
+/* Design tokens — warm savanna palette.
+   Contrast (WCAG AA, measured by scripts/contrast-check.mjs): body ink-900 on sand-50 16.3:1,
+   secondary ink-700 on sand-50 10.1:1, headings acacia-900 on sand-50 15.0:1, sand-50 on acacia-800 11.7:1. */@theme {
   --color-sand-50: #fbf8f2;
   --color-sand-100: #f6efe3;
   --color-sand-200: #ece0c9;
@@ -72,8 +47,18 @@
   --color-ink-700: #463c32;
   --color-ink-900: #1f1a14;
 
-  --font-serif: 'Fraunces', 'Fraunces Fallback', ui-serif, Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Type scale (readability pass): small text never below 13px, UI text (buttons, nav, form labels) 15px,
+     body 17px. Larger sizes are Tailwind's defaults and scale with the md/lg breakpoints in the markup. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.7;
+  --text-lg--line-height: 1.65;
+  --text-xl--line-height: 1.65;
 
   --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -88,14 +73,24 @@
   body {
     @apply bg-sand-50 font-sans text-ink-900 antialiased;
     font-size: 1.0625rem;
-    line-height: 1.65;
+    line-height: 1.7;
   }
   h1, h2, h3, h4 {
-    @apply font-serif text-acacia-900;
+    @apply text-acacia-900;
     font-weight: 600;
     letter-spacing: -0.01em;
-    line-height: 1.15;
-    font-variation-settings: 'opsz' 96;
+    line-height: 1.25;
+    /* text-* size utilities read --tw-leading first, so headings keep 1.25 at every size. */
+    --tw-leading: 1.25;
+  }
+  /* Comfortable reading width: 65-75 characters per line. Centred paragraphs stay centred. */
+  main p {
+    max-width: 70ch;
+  }
+  main .text-center p,
+  main p.text-center,
+  main p.mx-auto {
+    margin-inline: auto;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-sunset-500;
@@ -120,9 +115,9 @@
 
 @utility eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-earth-600);
 }
