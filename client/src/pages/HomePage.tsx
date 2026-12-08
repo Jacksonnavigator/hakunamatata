@@ -25,7 +25,7 @@ import {
 import { Seo } from '@/components/Seo';
 import { HeroPreload, Img } from '@/components/ui/Img';
 import { QueryState, CardGridSkeleton } from '@/components/QueryState';
-import { TourCard } from '@/components/cards';
+import { ParkCard, RouteCard, TourCard } from '@/components/cards';
 import { BlogCard } from '@/components/BlogCard';
 import { Testimonials } from '@/components/Testimonials';
 import { ButtonLink } from '@/components/ui/Button';
@@ -33,10 +33,10 @@ import { whatsappHref } from '@/components/WhatsAppButton';
 import { SNAP_ITEM, SNAP_ROW } from '@/components/ui/snapRow';
 import { UNDER_HEADER, UNDER_HEADER_PAD, useHeaderOverlay } from '@/components/layout/headerOverlay';
 import { useMainNav } from '@/components/layout/useMainNav';
-import { primaryCta } from '@/config/navigation';
+import { DAY_TRIPS_PATH, primaryCta } from '@/config/navigation';
 import { credentials, placeholders, trustFacts } from '@/config/brand';
 import { site } from '@/config/site';
-import { useBlogList, useDraftLabels, usePage, useSiteInfo, useTestimonials, useTours } from '@/hooks/queries';
+import { useBlogList, useDraftLabels, usePage, useParks, useRoutes, useSiteInfo, useTestimonials, useTours } from '@/hooks/queries';
 import { monthLabel, plannerHref, upcomingMonths, type PlannerInterest } from '@/lib/planPrefill';
 import { useMounted } from '@/hooks/useMounted';
 import type { HomeBlocks, HomeCard, PageContent, TourSummary } from '@/lib/types';
@@ -69,70 +69,192 @@ export default function HomePage() {
   );
 }
 
-const EXPLORE_IMAGES: Record<string, string> = {
-  Safaris: '/images/pages/safaris.svg',
-  Kilimanjaro: '/images/pages/kilimanjaro.svg',
-  Zanzibar: '/images/pages/zanzibar.svg',
-  Parks: '/images/pages/parks.svg',
-  'About Us': '/images/pages/about.svg',
-  'Tailor-made': '/images/pages/tailor-made.svg',
-  Blog: '/images/pages/blog.svg',
-  Contact: '/images/pages/contact.svg',
+// ---------------------------------------------------------------- front-page directory
+// The client asked for every important page to be visible from Home (as on the reference sites):
+// trip types, featured trips, parks, Kilimanjaro routes and the About pages each get a card section.
+// Built from the navigation, so every menu destination stays one visible click from Home
+// (checked by scripts/e2e-nav.mjs).
+
+const PAGE_TEXT: Record<string, string> = {
+  '/northern-circuit': 'Serengeti, Ngorongoro, Tarangire and Lake Manyara: the classic safari parks, reached from Arusha.',
+  '/southern-circuit': 'Nyerere, Ruaha and Mikumi: big, wild and quiet, with boat and walking safaris.',
+  [DAY_TRIPS_PATH]: 'One-day safaris when time is short, from the Ngorongoro Crater to Tarangire.',
+  '/camping-safaris': 'Sleep under canvas close to the wildlife, from simple camping to comfortable tented camps.',
+  '/cultural-experiences': 'Visits to Maasai communities, coffee farms and local markets, with time to talk and learn.',
+  '/kilimanjaro': "Climb Africa's highest mountain on one of five routes to Uhuru Peak, 5,895m.",
+  '/zanzibar': 'Stone Town, spice farms, coral reefs and white beaches, on their own or after a safari.',
+  '/tailor-made': 'Your dates, budget and interests: we plan a private trip around you.',
+  '/about': 'Who we are: a Tanzanian team with offices in Arusha, Dar es Salaam and Zanzibar.',
+  '/our-story': 'How Hakuna Matata Tanzania began, and what still drives us today.',
+  '/why-us': 'What travelling with us includes, from the guides and vehicles to itemised park fees.',
+  '/our-guides': 'Full-time Tanzanian naturalist guides, trained in wilderness first aid.',
+  '/our-safari-vehicles': 'Extended Land Cruisers with a window seat for everyone and a pop-up roof.',
+  '/responsible-tourism': 'How we look after the parks, the communities and the people who work with us.',
 };
 
-/** Extra links under a tile: the header's "Plan my trip" button, visible on Home at every width. */
-const EXPLORE_EXTRA: Record<string, { label: string; to: string }[]> = {
-  'Tailor-made': [{ label: primaryCta.label, to: primaryCta.to }],
+const PAGE_IMAGE: Record<string, string> = {
+  '/northern-circuit': '/images/pages/northern-circuit.svg',
+  '/southern-circuit': '/images/pages/southern-circuit.svg',
+  [DAY_TRIPS_PATH]: '/images/pages/safaris.svg',
+  '/camping-safaris': '/images/pages/camping-safaris.svg',
+  '/cultural-experiences': '/images/pages/cultural-experiences.svg',
+  '/kilimanjaro': '/images/pages/kilimanjaro.svg',
+  '/zanzibar': '/images/pages/zanzibar.svg',
+  '/tailor-made': '/images/pages/tailor-made.svg',
+  '/about': '/images/pages/about.svg',
+  '/our-story': '/images/pages/our-story.svg',
+  '/why-us': '/images/pages/why-us.svg',
+  '/our-guides': '/images/pages/our-guides.svg',
+  '/our-safari-vehicles': '/images/pages/our-safari-vehicles.svg',
+  '/responsible-tourism': '/images/pages/responsible-tourism.svg',
 };
 
-/**
- * "Explore" grid: one tile per main navigation item, with that group's pages listed underneath,
- * so every page in the navigation is one visible click from Home (checked by scripts/e2e-nav.mjs).
- */
-function Explore() {
-  const { items } = useMainNav();
-  const tiles = items.filter((i) => i.to !== '/');
+type PageLink = { label: string; to: string };
+
+/** Photo card with a title, one sentence and a "Read more" cue; the whole card is one link. */
+function PageCard({ link }: { link: PageLink }) {
   return (
-    <section aria-labelledby="explore-heading" className="container-page py-10 sm:py-16 md:py-24" data-explore>
-      <p className="eyebrow mb-3">Explore</p>
-      <h2 id="explore-heading" className="text-3xl md:text-5xl">
-        Where would you like to start?
-      </h2>
-      {/* Below sm: a compact swipeable row (no photos) so the grid stays short on phones. */}
-      <ul className="mt-6 grid gap-6 max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-5 max-sm:gap-3 max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-3 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
-        {tiles.map((item) => (
-          <li key={item.label} className="flex flex-col overflow-hidden rounded-3xl border border-sand-200 bg-white max-sm:w-[46%] max-sm:shrink-0 max-sm:snap-start">
-            <Link to={item.to} className="group block">
-              <span className="block overflow-hidden max-sm:hidden">
-                <Img
-                  src={EXPLORE_IMAGES[item.label] ?? '/images/pages/home.svg'}
-                  alt=""
-                  sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
-                  className="aspect-[16/10] w-full transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
-                />
-              </span>
-              <span className="flex items-center justify-between gap-2 px-4 pt-4 text-xl sm:px-6 sm:pt-5 sm:text-2xl font-semibold text-acacia-900 group-hover:text-earth-700">
-                {item.label}
-                <ArrowRight aria-hidden="true" size={18} className="shrink-0 transition-transform group-hover:translate-x-1 max-sm:hidden" />
-              </span>
-            </Link>
-            {(item.mega || EXPLORE_EXTRA[item.label]) && (
-              <ul className="space-y-1.5 px-4 pt-2 pb-4 text-sm sm:px-6 sm:pt-3 sm:pb-6">
-                {[...(item.mega?.links ?? []), ...(EXPLORE_EXTRA[item.label] ?? [])]
-                  .filter((l) => l.to !== item.to)
-                  .map((l) => (
-                    <li key={l.to + l.label}>
-                      <Link to={l.to} className="text-earth-700 underline-offset-2 hover:underline">
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
-            )}
-            {!item.mega && !EXPLORE_EXTRA[item.label] && <span className="pb-4 sm:pb-6" />}
-          </li>
-        ))}
-      </ul>
+    <Link
+      to={link.to}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sand-200 bg-white transition-shadow hover:shadow-[0_22px_45px_-20px_rgb(31_26_20/0.45)] focus-visible:ring-2 focus-visible:ring-sunset-500 focus-visible:outline-none"
+    >
+      <span className="block overflow-hidden">
+        <Img
+          src={PAGE_IMAGE[link.to] ?? '/images/pages/home.svg'}
+          alt=""
+          sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 80vw"
+          deferred
+          className="aspect-[16/10] w-full transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
+        />
+      </span>
+      <span className="flex flex-1 flex-col p-5">
+        <span className="text-xl font-semibold text-acacia-900 group-hover:text-earth-700">{link.label}</span>
+        {PAGE_TEXT[link.to] && <span className="mt-2 block text-ink-700">{PAGE_TEXT[link.to]}</span>}
+        <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-earth-700">
+          Read more <ArrowRight aria-hidden="true" size={15} className="transition-transform group-hover:translate-x-1" />
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+function CardSection({ id, title, intro, links, tone = 'plain', actions = [] }: { id: string; title: string; intro: string; links: PageLink[]; tone?: 'plain' | 'sand'; actions?: PageLink[] }) {
+  if (links.length === 0) return null;
+  return (
+    <section aria-labelledby={id} className={`py-14 md:py-24 ${tone === 'sand' ? 'bg-sand-100' : ''}`} data-explore>
+      <div className="container-page">
+        <SectionTitle id={id} title={title} intro={intro} />
+        <ul className={`mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 ${SNAP_ROW}`}>
+          {links.map((l) => (
+            <li key={l.to} className={SNAP_ITEM}>
+              <PageCard link={l} />
+            </li>
+          ))}
+        </ul>
+        {actions.length > 0 && (
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            {actions.map((a, i) => (
+              <ButtonLink key={a.to} to={a.to} size="lg" variant={i === 0 ? 'primary' : 'secondary'}>
+                {a.label}
+              </ButtonLink>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** Every way to travel with us: the safari menu, Kilimanjaro, Zanzibar and tailor-made. */
+function TripTypes() {
+  const { items } = useMainNav();
+  const safari = items.find((i) => i.to === '/safaris');
+  const links: PageLink[] = [
+    ...(safari?.mega?.links ?? []).filter((l) => l.to !== '/safaris'),
+    ...items.filter((i) => ['/kilimanjaro', '/zanzibar', '/tailor-made'].includes(i.to)),
+  ].map((l) => ({ label: l.label, to: l.to }));
+  return (
+    <CardSection
+      id="trip-types-heading"
+      title="Choose your kind of trip"
+      intro="Safaris across Tanzania's circuits, Kilimanjaro climbs, Zanzibar and trips planned around you."
+      links={links}
+      actions={[...(safari ? [{ label: 'See all safaris', to: '/safaris' }] : []), primaryCta]}
+    />
+  );
+}
+
+/** The About menu as cards: who we are, our guides, vehicles and approach. */
+function AboutCards() {
+  const { items } = useMainNav();
+  const about = items.find((i) => i.to === '/about');
+  const links = (about?.mega?.links ?? (about ? [about] : [])).map((l) => ({ label: l.label, to: l.to }));
+  return (
+    <CardSection
+      id="about-cards-heading"
+      title="Get to know us"
+      intro="The people, vehicles and values behind every Hakuna Matata trip."
+      links={links}
+      tone="sand"
+    />
+  );
+}
+
+function ParksPreview() {
+  const parks = useParks();
+  const shown = parks.data?.data.slice(0, 8);
+  return (
+    <section aria-labelledby="parks-heading" className="py-14 md:py-24" data-explore>
+      <div className="container-page">
+        <SectionTitle id="parks-heading" title="Tanzania's national parks" intro="From the Serengeti to the chimpanzee forests of the west: what lives where, and the best months to go." />
+        <div className="mt-10">
+          {shown ? (
+            <ul aria-label="National parks" className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-4 ${SNAP_ROW}`}>
+              {shown.map((p) => (
+                <li key={p.slug} className={SNAP_ITEM}>
+                  <ParkCard park={p} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <CardGridSkeleton count={4} />
+          )}
+        </div>
+        <div className="mt-10 text-center">
+          <ButtonLink to="/parks" size="lg" variant="secondary">
+            All national parks
+          </ButtonLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function RoutesPreview() {
+  const routes = useRoutes();
+  return (
+    <section aria-labelledby="routes-heading" className="bg-sand-100 py-14 md:py-24" data-explore>
+      <div className="container-page">
+        <SectionTitle id="routes-heading" title="Kilimanjaro routes" intro="Five ways to Uhuru Peak. Compare the length, scenery and difficulty, and we will help you choose." />
+        <div className="mt-10">
+          {routes.data ? (
+            <ul aria-label="Kilimanjaro routes" className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${SNAP_ROW}`}>
+              {routes.data.data.map((r) => (
+                <li key={r.slug} className={SNAP_ITEM}>
+                  <RouteCard route={r} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <CardGridSkeleton count={3} />
+          )}
+        </div>
+        <div className="mt-10 text-center">
+          <ButtonLink to="/kilimanjaro" size="lg" variant="secondary">
+            Climbing Kilimanjaro
+          </ButtonLink>
+        </div>
+      </div>
     </section>
   );
 }
@@ -141,9 +263,12 @@ function HomeSections({ blocks }: { blocks: HomeBlocks }) {
   return (
     <>
       <IntroPillars blocks={blocks} />
-      <Explore />
-      <WhyUs heading={blocks.why.heading} items={blocks.why.items} />
+      <TripTypes />
       <PopularAdventures heading={blocks.adventures.heading} intro={blocks.adventures.intro} />
+      <ParksPreview />
+      <RoutesPreview />
+      <WhyUs heading={blocks.why.heading} items={blocks.why.items} />
+      <AboutCards />
       <ExpertBanner heading={blocks.expert.heading} body={blocks.expert.body} />
       <MatchCards heading={blocks.match.heading} items={blocks.match.items} />
       <Credentials heading={blocks.credentials.heading} note={blocks.credentials.note} />

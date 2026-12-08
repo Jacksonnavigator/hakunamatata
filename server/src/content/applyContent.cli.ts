@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { parseEnv } from 'node:util';
 import { SHARE_DB_URL } from '../share/shareDb.ts';
 import { STAND_IN, hasStandInDays, parkCopy, routeCopy, tourCopy, withTourDays } from '../../prisma/seed-data/longform.ts';
+import { kilimanjaroRouteArticle } from '../../prisma/seed-data/kilimanjaroArticle.ts';
 
 const serverDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (f: string) => (existsSync(f) ? (parseEnv(readFileSync(f, 'utf8')) as Record<string, string>) : {});
@@ -39,6 +40,11 @@ const changes: string[] = [];
 const skipped: string[] = [];
 const isStandIn = (s: string) => STAND_IN.test(s);
 try {
+  const post = await prisma.blogPost.findUnique({ where: { slug: 'choosing-your-kilimanjaro-route' }, select: { body: true } });
+  if (post?.body === '[Placeholder article] Content to be written or approved by the client.\n\n## Outline\n\nAcclimatisation, scenery, crowds and budget.') {
+    changes.push('blog choosing-your-kilimanjaro-route: body');
+    if (!dryRun) await prisma.blogPost.update({ where: { slug: 'choosing-your-kilimanjaro-route' }, data: { body: kilimanjaroRouteArticle, isPlaceholder: false } });
+  }
   for (const [slug, copy] of Object.entries(tourCopy)) {
     const t = await prisma.tour.findUnique({ where: { slug }, select: { description: true, itinerary: true } });
     if (!t) { skipped.push(`tour ${slug}: not in this database`); continue; }

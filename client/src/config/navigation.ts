@@ -80,36 +80,47 @@ export const mainNav: NavItem[] = [
 ];
 
 /**
- * Footer: three short columns. The header menus already list every safari type, route and About page,
- * so the footer only links the main sections and the help pages (no repeats of the sub-menus).
+ * Footer: a full sitemap in five columns. The client asked for every important page to be reachable
+ * at a glance (as on the reference safari sites), so the footer repeats the menus in full.
  */
 export const footerNav: NavGroup[] = [
   {
-    heading: 'Explore',
+    heading: 'Safaris',
     links: [
-      { label: 'Safaris', to: '/safaris' },
-      { label: 'Kilimanjaro', to: '/kilimanjaro' },
-      { label: 'Zanzibar', to: '/zanzibar' },
-      { label: 'National parks', to: '/parks' },
+      { label: 'All safaris', to: '/safaris' },
+      ...safariLinks.filter((l) => l.to !== '/safaris'),
+      { label: 'Tailor-made', to: '/tailor-made' },
       { label: 'Plan My Safari', to: '/plan-my-safari' },
       { label: 'Rate guide', to: '/rate-guide', pricesOnly: true },
     ],
   },
   {
-    heading: 'Company',
+    heading: 'Kilimanjaro',
+    links: [{ label: 'Climbing Kilimanjaro', to: '/kilimanjaro' }, ...kiliRoutes],
+  },
+  {
+    heading: 'Destinations',
     links: [
-      { label: 'About us', to: '/about' },
-      { label: 'Why us', to: '/why-us' },
-      { label: 'Reviews', to: '/reviews' },
-      { label: 'Blog', to: '/blog' },
+      { label: 'Zanzibar', to: '/zanzibar' },
+      { label: 'All national parks', to: '/parks' },
+      { label: 'Serengeti', to: '/parks/serengeti' },
+      { label: 'Ngorongoro Crater', to: '/parks/ngorongoro' },
+      { label: 'Tarangire', to: '/parks/tarangire' },
+      { label: 'Nyerere (Selous)', to: '/parks/nyerere' },
+      { label: 'Ruaha', to: '/parks/ruaha' },
     ],
+  },
+  {
+    heading: 'About us',
+    links: [...aboutLinks, { label: 'Reviews', to: '/reviews' }, { label: 'Blog', to: '/blog' }],
   },
   {
     heading: 'Help',
     links: [
-      { label: 'Contact', to: '/contact' },
+      { label: 'Contact us', to: '/contact' },
       { label: 'Travel info', to: '/travel-info' },
       { label: 'FAQ', to: '/faq' },
+      { label: 'Search', to: '/search' },
       { label: 'Photo credits', to: '/photo-credits' },
     ],
   },

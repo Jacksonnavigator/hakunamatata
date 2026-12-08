@@ -79,7 +79,7 @@ async function seedContent() {
     await prisma.testimonial.createMany({ data: testimonials.map((t) => ({ ...t, isPlaceholder: true })) });
   }
   for (const b of blogPosts) {
-    const data = { ...b, coverImage: `/images/blog/${b.slug}.svg`, author: 'Hakuna Matata Tanzania', isPlaceholder: true };
+    const data = { ...b, coverImage: `/images/blog/${b.slug}.svg`, author: 'Hakuna Matata Tanzania', isPlaceholder: b.slug !== 'choosing-your-kilimanjaro-route' };
     await prisma.blogPost.upsert({ where: { slug: b.slug }, update: data, create: data });
   }
 }

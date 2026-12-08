@@ -3,7 +3,13 @@ import { spawn } from 'node:child_process';
 
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 const procs = ['server', 'client'].map((ws) => {
-  const child = spawn(npm, ['run', 'dev', '-w', ws], { stdio: 'inherit', shell: process.platform === 'win32' });
+  const child = spawn(npm, ['run', 'dev', '-w', ws], {
+    stdio: 'inherit',
+    shell: process.platform === 'win32',
+    // Show the same clean public copy as the share preview; explicitly set the variable to
+    // true when working on content that still needs editorial review.
+    env: { ...process.env, SHOW_DRAFT_LABELS: process.env.SHOW_DRAFT_LABELS ?? 'false' },
+  });
   child.on('exit', (code) => {
     if (code && code !== 0) {
       console.error(`[dev] ${ws} exited with code ${code}`);
