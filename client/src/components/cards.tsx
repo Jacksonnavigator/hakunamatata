@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Clock, Mountain, TrendingUp } from 'lucide-react';
+import { ArrowRight, Check, Clock, Mountain, TrendingUp } from 'lucide-react';
 import { Img, withStandIns } from '@/components/ui/Img';
 import { categoryLabel, circuitLabel, formatDays, formatUsd, parkTypeLabel, styleLabel } from '@/lib/format';
 import type { ParkSummary, RouteSummary, TourSummary } from '@/lib/types';
@@ -13,7 +13,8 @@ export const CARD_SIZES = '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 1
 
 /**
  * Trip card (home "Popular adventures", safari list, related trips): tall photo with duration badge
- * and title, then "Starts from $X per person" and a "View trip" cue. One stretched link per card.
+ * and title, a short summary and up to three highlights, then the price or "Request a quote" and a
+ * "View trip" cue. One stretched link per card.
  */
 export function TourCard({ tour, headingLevel = 'h3' }: { tour: TourSummary; headingLevel?: 'h2' | 'h3' }) {
   const H = headingLevel;
@@ -38,6 +39,19 @@ export function TourCard({ tour, headingLevel = 'h3' }: { tour: TourSummary; hea
           </H>
         </div>
       </div>
+      <div className="px-5 pt-5">
+        <p className="line-clamp-3 text-ink-700">{tour.summary}</p>
+        {tour.highlights.length > 0 && (
+          <ul className="mt-3 space-y-1 text-sm text-ink-700" aria-label="Highlights">
+            {tour.highlights.slice(0, 3).map((h) => (
+              <li key={h} className="flex gap-2">
+                <Check aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-acacia-700" />
+                {h}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
       <div className="flex flex-1 items-end justify-between gap-3 p-5">
         {tour.fromPriceUsd !== undefined ? (
           <p className="leading-tight text-ink-700">
@@ -52,12 +66,13 @@ export function TourCard({ tour, headingLevel = 'h3' }: { tour: TourSummary; hea
             <span className="block text-lg font-semibold text-acacia-900">Request a quote</span>
           </p>
         )}
-        <span
-          aria-hidden="true"
+        <Link
+          to={`/safaris/${tour.slug}`}
+          aria-label={`View trip: ${tour.title}`}
           className="inline-flex shrink-0 items-center gap-1 rounded-full border border-acacia-800 px-4 py-2 text-sm font-semibold text-acacia-900 transition-colors group-hover:bg-acacia-800 group-hover:text-sand-50"
         >
           View trip <ArrowRight size={15} />
-        </span>
+        </Link>
       </div>
     </article>
   );

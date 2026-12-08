@@ -13,6 +13,22 @@ export function Itinerary({ days }: { days: ItineraryDay[] }) {
             </summary>
             <div className="space-y-2 px-4 pb-4 text-ink-700">
               {d.description && <p>{d.description}</p>}
+              {(d.elevationM !== undefined || d.hikingHours) && (
+                <dl className="grid gap-1 text-sm sm:grid-cols-2">
+                  {d.elevationM !== undefined && (
+                    <div>
+                      <dt className="inline text-ink-500">Altitude: </dt>
+                      <dd className="inline">about {d.elevationM.toLocaleString('en-GB')}m</dd>
+                    </div>
+                  )}
+                  {d.hikingHours && (
+                    <div>
+                      <dt className="inline text-ink-500">Walking: </dt>
+                      <dd className="inline">{d.hikingHours.replace('-', ' to ')} hours</dd>
+                    </div>
+                  )}
+                </dl>
+              )}
               {(d.accommodation || d.meals) && (
                 <dl className="grid gap-1 text-sm sm:grid-cols-2">
                   {d.accommodation && (
