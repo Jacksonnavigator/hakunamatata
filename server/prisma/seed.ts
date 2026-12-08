@@ -6,6 +6,7 @@ import { parks } from './seed-data/parks.ts';
 import { defaultExclusions, defaultFaqs, defaultInclusions, defaultPackingList, routes, tours } from './seed-data/tours.ts';
 import { blogPosts, legalPages, rates, testimonials } from './seed-data/misc.ts';
 import { loadClientPages } from '../src/content/clientText.ts';
+import { parkCopy, routeCopy, tourCopy, withTourDays } from './seed-data/longform.ts';
 
 const prisma = new PrismaClient();
 const PLACEHOLDER_COPY = 'Full description to be supplied by Hakuna Matata Tanzania.'; // TODO: confirm with client
@@ -18,7 +19,7 @@ async function seedParks() {
   for (const [i, p] of parks.entries()) {
     const data = {
       name: p.name, circuit: p.circuit, type: p.type, summary: p.summary,
-      description: `${p.summary}\n\n${PLACEHOLDER_COPY}`,
+      description: parkCopy[p.slug] ?? `${p.summary}\n\n${PLACEHOLDER_COPY}`,
       wildlife: p.wildlife, bestMonths: p.bestMonths, activities: p.activities,
       heroImage: `/images/parks/${p.slug}.svg`, sortOrder: i, isPlaceholder: true,
       // Client to confirm (CONTENT_TODO.md).
@@ -32,8 +33,8 @@ async function seedRoutes() {
   for (const [i, r] of routes.entries()) {
     const data = {
       name: r.name, minDays: r.minDays, maxDays: r.maxDays, successRate: r.successRate, difficulty: r.difficulty,
-      summary: r.summary, description: `${r.summary}\n\n${PLACEHOLDER_COPY}`,
-      itinerary: [], packingList: defaultPackingList,
+      summary: r.summary, description: routeCopy[r.slug]?.description ?? `${r.summary}\n\n${PLACEHOLDER_COPY}`,
+      itinerary: (routeCopy[r.slug]?.itinerary ?? []) as object[], packingList: defaultPackingList,
       heroImage: `/images/kilimanjaro/${r.slug}.svg`, sortOrder: i, isPlaceholder: true,
     };
     await prisma.kilimanjaroRoute.upsert({ where: { slug: r.slug }, update: data, create: { slug: r.slug, ...data } });
@@ -45,9 +46,9 @@ async function seedTours() {
     const route = t.routeSlug ? await prisma.kilimanjaroRoute.findUnique({ where: { slug: t.routeSlug } }) : null;
     const data = {
       title: t.title, category: t.category, style: t.style, durationDays: t.durationDays,
-      summary: t.summary, description: `${t.summary}\n\n${PLACEHOLDER_COPY}`,
+      summary: t.summary, description: tourCopy[t.slug]?.description ?? `${t.summary}\n\n${PLACEHOLDER_COPY}`,
       fromPriceUsd: t.fromPriceUsd, priceConfirmed: t.priceConfirmed,
-      highlights: t.highlights, itinerary: t.itinerary as object[],
+      highlights: t.highlights, itinerary: withTourDays(t.slug, t.itinerary) as object[],
       inclusions: defaultInclusions, exclusions: defaultExclusions, faqs: defaultFaqs,
       gallery: [1, 2, 3].map((n) => ({ src: `/images/tours/${t.slug}-${n}.svg`, alt: `${t.title} photo ${n}` })),
       heroImage: `/images/tours/${t.slug}.svg`, featured: t.featured, published: true,
@@ -78,7 +79,7 @@ async function seedContent() {
     await prisma.testimonial.createMany({ data: testimonials.map((t) => ({ ...t, isPlaceholder: true })) });
   }
   for (const b of blogPosts) {
-    const data = { ...b, coverImage: `/images/blog/${b.slug}.svg`, author: 'Hakuna Matata Tanzania', isPlaceholder: true };
+    const data = { ...b, coverImage: `/images/blog/${b.slug}.svg`, author: 'Hakuna Matata Tanzania', isPlaceholder: b.slug !== 'choosing-your-kilimanjaro-route' };
     await prisma.blogPost.upsert({ where: { slug: b.slug }, update: data, create: data });
   }
 }

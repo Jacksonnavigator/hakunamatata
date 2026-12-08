@@ -30,6 +30,7 @@
     "photos:audit": "node scripts/photos-audit.mjs",
     "contrast": "node scripts/contrast-check.mjs",
     "missing-info": "node server/src/content/missingInfo.cli.ts",
+    "content:apply": "node server/src/content/applyContent.cli.ts",
     "share:db": "node server/src/share/cli.ts db",
     "share:check": "node server/src/share/cli.ts check",
     "share": "node server/src/share/cli.ts start"

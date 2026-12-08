@@ -85,8 +85,8 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Three link columns; accordions below md (links stay in the DOM, so they remain crawlable) */}
-      <div className="container-page py-4 md:grid md:grid-cols-3 md:gap-10 md:py-12">
+      {/* Sitemap columns; accordions below md (links stay in the DOM, so they remain crawlable) */}
+      <div className="container-page py-4 md:grid md:grid-cols-3 md:gap-10 md:py-12 lg:grid-cols-5">
         {columns.map((group, i) => (
           <FooterColumn key={group.heading} heading={group.heading} id={`footer-col-${i}`}>
             <ul className="space-y-2.5">

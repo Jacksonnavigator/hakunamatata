@@ -1,3 +1,5 @@
+import { kilimanjaroRouteArticle } from './kilimanjaroArticle.ts';
+
 // Rates, testimonials and blog seed data.
 // TODO: confirm with client — ALL values in this file are placeholders (see CONTENT_TODO.md).
 
@@ -58,7 +60,7 @@ export const blogPosts = [
     body: '[Placeholder article] Content to be written or approved by the client.\n\n## Outline\n\nCalving season, river crossings, and the green season.' },
   { slug: 'choosing-your-kilimanjaro-route', title: 'Choosing Your Kilimanjaro Route', category: 'Kilimanjaro',
     excerpt: 'Lemosho, Machame, Northern Circuit, Rongai or Marangu: how to pick.',
-    body: '[Placeholder article] Content to be written or approved by the client.\n\n## Outline\n\nAcclimatisation, scenery, crowds and budget.' },
+    body: kilimanjaroRouteArticle },
   { slug: 'stone-town-first-timers-guide', title: "A First-Timer's Guide to Stone Town", category: 'Zanzibar',
     excerpt: 'Alleys, carved doors and the best places to watch the sun set over the harbour.',
     body: '[Placeholder article] Content to be written or approved by the client.\n\n## Outline\n\nWalking route, food, etiquette.' },
