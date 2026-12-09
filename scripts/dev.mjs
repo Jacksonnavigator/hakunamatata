@@ -2,8 +2,11 @@
 import { spawn } from 'node:child_process';
 
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+// Extra options go to the client (Vite), e.g. `npm run dev -- --port 5174` or `-- --host`.
+const clientArgs = process.argv.slice(2);
 const procs = ['server', 'client'].map((ws) => {
-  const child = spawn(npm, ['run', 'dev', '-w', ws], {
+  const args = ['run', 'dev', '-w', ws, ...(ws === 'client' && clientArgs.length ? ['--', ...clientArgs] : [])];
+  const child = spawn(npm, args, {
     stdio: 'inherit',
     shell: process.platform === 'win32',
     // Show the same clean public copy as the share preview; explicitly set the variable to
