@@ -2,7 +2,7 @@ services:
   - type: web
     name: hakunamatata-tanzania
     runtime: static
-    buildCommand: npm ci && npm run build -w server && npx prisma migrate deploy --schema=server/prisma/schema.prisma && npm run seed -w server && npm run build -w client
+    buildCommand: npm ci --include=dev && npm run build -w server && npx prisma migrate deploy --schema=server/prisma/schema.prisma && npm run seed -w server && npm run build -w client
     staticPublishPath: ./client/dist
     envVars:
       - key: NODE_VERSION
