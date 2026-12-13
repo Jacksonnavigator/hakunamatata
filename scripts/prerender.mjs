@@ -27,7 +27,9 @@ const DEFAULT_SITE_URL = 'https://hakunamatata-tanzania.com'; // keep in sync wi
 const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, '');
 
 /** Client-only routes that get a copy of the app shell so static hosts can serve them directly. */
-const SHELL_DIRS = ['admin', 'search', 'newsletter/unsubscribe', 'book/confirmation'];
+const SHELL_DIRS = process.env.VITE_PUBLIC_STATIC === 'true'
+  ? ['search', 'newsletter/unsubscribe', 'book/confirmation']
+  : ['admin', 'search', 'newsletter/unsubscribe', 'book/confirmation'];
 
 class BuildError extends Error {}
 const fail = (msg) => {

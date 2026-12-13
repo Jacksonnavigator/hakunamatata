@@ -2,7 +2,7 @@ import { Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Camera, ChevronDown, Facebook, Mail, Phone, PlayCircle, Siren } from 'lucide-react';
 import { DAY_TRIPS_PATH, liveFooterNav, livePolicyNav, withPriceLinks } from '@/config/navigation';
-import { site } from '@/config/site';
+import { publicStatic, site } from '@/config/site';
 import { Logo } from '@/components/ui/Logo';
 import { useSiteInfo } from '@/hooks/queries';
 import type { ReactNode } from 'react';
@@ -68,22 +68,24 @@ export function Footer() {
   return (
     <footer className="no-print bg-acacia-900 text-sand-100">
       {/* Newsletter band */}
-      <div className="border-b border-sand-50/10">
+      {!publicStatic && (
+        <div className="border-b border-sand-50/10">
         <div className="container-page grid gap-6 py-8 md:grid-cols-2 md:items-center md:gap-8 md:py-12">
           <div>
             <Logo tone="light" />
             <p className="mt-4 max-w-md text-sand-200">{site.tagline}</p>
           </div>
-          <section aria-labelledby="footer-newsletter">
-            <p id="footer-newsletter" className="mb-3 text-xs font-semibold tracking-[0.18em] text-sunset-300 uppercase">
-              Newsletter
-            </p>
-            <Suspense fallback={<div className="h-40" />}>
-              <NewsletterSignup tone="dark" />
-            </Suspense>
-          </section>
+            <section aria-labelledby="footer-newsletter">
+              <p id="footer-newsletter" className="mb-3 text-xs font-semibold tracking-[0.18em] text-sunset-300 uppercase">
+                Newsletter
+              </p>
+              <Suspense fallback={<div className="h-40" />}>
+                <NewsletterSignup tone="dark" />
+              </Suspense>
+            </section>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Sitemap columns; accordions below md (links stay in the DOM, so they remain crawlable) */}
       <div className="container-page py-4 md:grid md:grid-cols-3 md:gap-10 md:py-12 lg:grid-cols-5">

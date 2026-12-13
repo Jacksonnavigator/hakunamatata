@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { primaryCta } from '@/config/navigation';
 import { headerTrustBadge } from '@/config/brand';
 import { site } from '@/config/site';
+import { publicStatic } from '@/config/site';
 import { Logo } from '@/components/ui/Logo';
 import { ButtonLink } from '@/components/ui/Button';
 import { whatsappHref } from '@/components/WhatsAppButton';
@@ -73,9 +74,11 @@ export function Header() {
             </span>
             {headerTrustBadge.detail}
           </p>
-          <Link to="/search" aria-label="Search" className={iconBtn}>
-            <Search aria-hidden="true" size={21} />
-          </Link>
+          {!publicStatic && (
+            <Link to="/search" aria-label="Search" className={iconBtn}>
+              <Search aria-hidden="true" size={21} />
+            </Link>
+          )}
           {whatsapp && (
             <a
               href={whatsappHref(whatsapp, `Hello ${site.name}, I would like to ask about a trip.`)}

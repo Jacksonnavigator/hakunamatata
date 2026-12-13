@@ -2,6 +2,8 @@ import { lazy, Suspense, type ReactNode } from 'react';
 import type { RouteObject } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import NotFoundPage from '@/pages/NotFoundPage';
+import { publicStatic } from '@/config/site';
+import { StaticUnavailablePage } from '@/pages/StaticUnavailablePage';
 
 // Route-level code splitting. Route objects are kept prerender-friendly for Phase 6.
 // When adding a route, also add its pattern to config/livePaths.ts so navigation links to it.
@@ -32,7 +34,6 @@ const SearchPage = lazy(() => import('@/pages/SearchPage'));
 const UnsubscribePage = lazy(() => import('@/pages/UnsubscribePage'));
 const PhotoCreditsPage = lazy(() => import('@/pages/PhotoCreditsPage'));
 
-// Admin (noindex, not in the nav or sitemap; the server guards every /api/admin route).
 const AdminLayout = lazy(() => import('@/admin/AdminLayout'));
 const AdminLoginPage = lazy(() => import('@/admin/pages/LoginPage'));
 const AdminDashboardPage = lazy(() => import('@/admin/pages/DashboardPage'));
@@ -41,23 +42,45 @@ const AdminLeadDetailPage = lazy(() => import('@/admin/pages/LeadDetailPage'));
 const AdminPasswordPage = lazy(() => import('@/admin/pages/PasswordPage'));
 const AdminResourceListPage = lazy(() => import('@/admin/pages/ResourcePages').then((m) => ({ default: m.ResourceListPage })));
 const AdminResourceEditPage = lazy(() => import('@/admin/pages/ResourcePages').then((m) => ({ default: m.ResourceEditPage })));
-
 const AdminSuspense = ({ children }: { children: ReactNode }) => <Suspense fallback={null}>{children}</Suspense>;
+const staticClientOnlyRoutes: RouteObject[] = publicStatic
+  ? [
+      { path: '/search', element: <StaticUnavailablePage title="Search unavailable" message="Search is not available on this read-only site." /> },
+      {
+        path: '/newsletter/unsubscribe',
+        element: <StaticUnavailablePage title="Newsletter preferences" message="Newsletter changes cannot be processed on this read-only site." />,
+      },
+      {
+        path: '/book/confirmation/:reference',
+        element: <StaticUnavailablePage title="Booking request" message="Booking confirmations are not available on this read-only site." />,
+      },
+    ]
+  : [];
+
+// Admin screens are not published in the read-only static build.
+const adminRoutes: RouteObject[] = publicStatic
+  ? []
+  : [
+      { path: '/admin/login', element: <AdminSuspense><AdminLoginPage /></AdminSuspense> },
+      {
+        path: '/admin',
+        element: <AdminSuspense><AdminLayout /></AdminSuspense>,
+        children: [
+          { index: true, element: <AdminDashboardPage /> },
+          { path: 'inbox/:kind', element: <AdminInboxPage /> },
+          { path: 'inbox/:kind/:id', element: <AdminLeadDetailPage /> },
+          { path: 'password', element: <AdminPasswordPage /> },
+          { path: ':resource', element: <AdminResourceListPage /> },
+          { path: ':resource/:id', element: <AdminResourceEditPage /> },
+        ],
+      },
+    ];
+
+
 
 export const routes: RouteObject[] = [
-  { path: '/admin/login', element: <AdminSuspense><AdminLoginPage /></AdminSuspense> },
-  {
-    path: '/admin',
-    element: <AdminSuspense><AdminLayout /></AdminSuspense>,
-    children: [
-      { index: true, element: <AdminDashboardPage /> },
-      { path: 'inbox/:kind', element: <AdminInboxPage /> },
-      { path: 'inbox/:kind/:id', element: <AdminLeadDetailPage /> },
-      { path: 'password', element: <AdminPasswordPage /> },
-      { path: ':resource', element: <AdminResourceListPage /> },
-      { path: ':resource/:id', element: <AdminResourceEditPage /> },
-    ],
-  },
+  ...adminRoutes,
+  ...staticClientOnlyRoutes,
   {
     path: '/',
     element: <Layout />,
@@ -74,7 +97,7 @@ export const routes: RouteObject[] = [
       { path: 'rate-guide', element: <RateGuideRoute /> },
       { path: 'plan-my-safari', element: <PlanSafariPage /> },
       { path: 'book', element: <BookPage /> },
-      { path: 'book/confirmation/:reference', element: <BookingConfirmationPage /> },
+      ...(!publicStatic ? [{ path: 'book/confirmation/:reference', element: <BookingConfirmationPage /> }] : []),
       { path: 'blog', element: <BlogPage /> },
       { path: 'blog/:slug', element: <BlogPostPage /> },
       { path: 'about', element: <AboutPage /> },
@@ -86,8 +109,12 @@ export const routes: RouteObject[] = [
       { path: 'privacy', element: <LegalPage key="privacy" slug="privacy" /> },
       { path: 'terms', element: <LegalPage key="terms" slug="terms" /> },
       { path: 'cancellation-policy', element: <LegalPage key="cancellation-policy" slug="cancellation-policy" /> },
-      { path: 'search', element: <SearchPage /> },
-      { path: 'newsletter/unsubscribe', element: <UnsubscribePage /> },
+      ...(!publicStatic
+        ? [
+            { path: 'search', element: <SearchPage /> },
+            { path: 'newsletter/unsubscribe', element: <UnsubscribePage /> },
+          ]
+        : []),
       { path: 'photo-credits', element: <PhotoCreditsPage /> },
       // Client feedback pass, Part 2 (see docs/nav-notes.md).
       { path: 'northern-circuit', element: <CircuitPage key="northern" slug="northern-circuit" circuit="NORTHERN" /> },

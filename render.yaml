@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: hakunamatata-tanzania
+    runtime: static
+    buildCommand: npm ci && npm run build -w server && npx prisma migrate deploy --schema=server/prisma/schema.prisma && npm run seed -w server && npm run build -w client
+    staticPublishPath: ./client/dist
+    envVars:
+      - key: NODE_VERSION
+        value: 24.12.0
+      - key: DATABASE_URL
+        value: file:./build.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production
+      - key: VITE_PUBLIC_STATIC
+        value: "true"
+      - key: SHOW_PRICES
+        value: "false"
+      - key: SHOW_DRAFT_LABELS
+        value: "false"
+      - key: SHOW_SAMPLE_REVIEWS
+        value: "false"
+      - key: SITE_URL
+        sync: false

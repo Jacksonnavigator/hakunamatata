@@ -4,6 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Seo } from '@/components/Seo';
 import { PageHero } from '@/components/PageHero';
 import { QueryState } from '@/components/QueryState';
+import { StaticContactNotice } from '@/components/StaticContactNotice';
 import { ContactFields } from '@/components/form/ContactFields';
 import { Field, FormAlert, Honeypot, describedBy, inputClass } from '@/components/form/Field';
 import { ESTIMATE_LABEL } from '@/components/EstimatePanel';
@@ -15,6 +16,7 @@ import { formatDays, formatUsd } from '@/lib/format';
 import { zodResolver } from '@/lib/zodResolver';
 import { LIMITS, bookingSchema, type Booking, type BookingInput } from '@shared/forms';
 import { PRICING, bookingTotals } from '@shared/estimate';
+import { publicStatic } from '@/config/site';
 
 const localToday = () => new Date().toLocaleDateString('en-CA');
 
@@ -26,7 +28,11 @@ export default function BookPage() {
         <>
           <Seo title={content.metaTitle} description={content.metaDescription} image={content.heroImage} appendSiteName={false} />
           <PageHero eyebrow={content.eyebrow} title={content.title} intro={content.intro} image={content.heroImage} />
-          <BookingForm />
+          {publicStatic ? (
+            <StaticContactNotice message="Online booking and quote requests are unavailable during this read-only launch. Please contact us directly to ask about a trip." />
+          ) : (
+            <BookingForm />
+          )}
         </>
       )}
     </QueryState>

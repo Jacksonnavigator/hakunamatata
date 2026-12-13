@@ -5,12 +5,13 @@ import { QueryState, CardGridSkeleton } from '@/components/QueryState';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { BlogCard } from '@/components/BlogCard';
 import { useBlogList, usePage } from '@/hooks/queries';
+import { publicStatic } from '@/config/site';
 
 export default function BlogPage() {
   const page = usePage('blog');
   const [params] = useSearchParams();
-  const category = params.get('category') ?? undefined;
-  const pageNo = Math.max(1, Number(params.get('page')) || 1);
+  const category = publicStatic ? undefined : params.get('category') ?? undefined;
+  const pageNo = publicStatic ? 1 : Math.max(1, Number(params.get('page')) || 1);
   const list = useBlogList({ category, page: pageNo });
 
   const href = (next: { category?: string; page?: number }) => {
@@ -28,7 +29,7 @@ export default function BlogPage() {
           <Seo title={content.metaTitle} description={content.metaDescription} image={content.heroImage} appendSiteName={false} />
           <PageHero eyebrow={content.eyebrow} title={content.title} intro={content.intro} image={content.heroImage} />
           <div className="container-page space-y-12 py-14 md:py-20">
-            {list.data && list.data.meta.categories.length > 0 && (
+            {!publicStatic && list.data && list.data.meta.categories.length > 0 && (
               <nav aria-label="Blog categories">
                 <ul className="flex flex-wrap gap-2">
                   {[{ name: undefined, label: 'All posts' }, ...list.data.meta.categories.map((c) => ({ name: c.name, label: `${c.name} (${c.count})` }))].map((c) => {
@@ -64,7 +65,7 @@ export default function BlogPage() {
                     ))}
                   </ul>
                 )}
-                {list.data.meta.pages > 1 && (
+                {!publicStatic && list.data.meta.pages > 1 && (
                   <nav aria-label="Pagination" className="flex items-center justify-center gap-4">
                     {pageNo > 1 && (
                       <Link to={href({ category, page: pageNo - 1 })} className="rounded-full border border-acacia-800/30 px-5 py-2.5 text-sm font-medium text-acacia-800">
@@ -84,7 +85,7 @@ export default function BlogPage() {
               </>
             )}
 
-            <section aria-labelledby="newsletter-heading" className="rounded-3xl border border-sand-200 bg-white p-7 md:p-10">
+            {!publicStatic && <section aria-labelledby="newsletter-heading" className="rounded-3xl border border-sand-200 bg-white p-7 md:p-10">
               <h2 id="newsletter-heading" className="text-3xl">
                 Get new articles by email
               </h2>
@@ -92,7 +93,7 @@ export default function BlogPage() {
               <div className="max-w-xl">
                 <NewsletterSignup />
               </div>
-            </section>
+            </section>}
           </div>
         </>
       )}

@@ -5,6 +5,7 @@ declare const __BUILD_TIME__: number;
 
 interface ImportMetaEnv {
   readonly VITE_API_URL?: string;
+  readonly VITE_PUBLIC_STATIC?: string;
   readonly VITE_SITE_URL?: string;
 }
 

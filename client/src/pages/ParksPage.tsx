@@ -1,9 +1,11 @@
 import { Link, useSearchParams } from 'react-router-dom';
+import { useState } from 'react';
 import { Seo } from '@/components/Seo';
 import { PageHero } from '@/components/PageHero';
 import { QueryState, CardGridSkeleton, ErrorMessage } from '@/components/QueryState';
 import { CardGrid, ParkCard } from '@/components/cards';
 import { useParks, usePage } from '@/hooks/queries';
+import { publicStatic } from '@/config/site';
 
 /**
  * Parks hub: circuit tabs (from the page sections, which are keyed by circuit, so new seeded circuits
@@ -13,6 +15,7 @@ export default function ParksPage() {
   const page = usePage('parks');
   const parks = useParks();
   const [params] = useSearchParams();
+  const [staticCircuit, setStaticCircuit] = useState<string | null>(null);
 
   return (
     <QueryState {...page} data={page.data?.data}>
@@ -20,7 +23,7 @@ export default function ParksPage() {
         const circuits = content.sections
           .map((s) => ({ ...s, parks: parks.data?.data.filter((p) => p.circuit === s.id) ?? [] }))
           .filter((s) => !parks.data || s.parks.length > 0);
-        const wanted = params.get('circuit')?.toUpperCase();
+        const wanted = (publicStatic ? staticCircuit : params.get('circuit'))?.toUpperCase();
         const active = circuits.find((c) => c.id === wanted) ?? circuits[0];
         // Real links (crawlable, shareable); the first circuit is the default with no parameter.
         const hrefFor = (id: string) => (id === circuits[0]?.id ? '/parks' : `/parks?circuit=${id.toLowerCase()}`);
@@ -32,19 +35,34 @@ export default function ParksPage() {
             <div className="container-page py-14 md:py-20">
               <nav aria-label="Circuits" className="flex flex-wrap gap-2" data-circuit-tabs>
                 {circuits.map((c) => (
-                  <Link
-                    key={c.id}
-                    to={hrefFor(c.id)}
-                    replace
-                    preventScrollReset
-                    aria-current={active?.id === c.id ? 'page' : undefined}
-                    className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
-                      active?.id === c.id ? 'bg-acacia-800 text-sand-50' : 'bg-white text-acacia-900 ring-1 ring-sand-300 hover:bg-sand-100'
-                    }`}
-                  >
-                    {c.heading}
-                    {parks.data && <span className="ml-1.5 opacity-70">{c.parks.length}</span>}
-                  </Link>
+                  publicStatic ? (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => setStaticCircuit(c.id)}
+                      aria-pressed={active?.id === c.id}
+                      className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
+                        active?.id === c.id ? 'bg-acacia-800 text-sand-50' : 'bg-white text-acacia-900 ring-1 ring-sand-300 hover:bg-sand-100'
+                      }`}
+                    >
+                      {c.heading}
+                      {parks.data && <span className="ml-1.5 opacity-70">{c.parks.length}</span>}
+                    </button>
+                  ) : (
+                    <Link
+                      key={c.id}
+                      to={hrefFor(c.id)}
+                      replace
+                      preventScrollReset
+                      aria-current={active?.id === c.id ? 'page' : undefined}
+                      className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
+                        active?.id === c.id ? 'bg-acacia-800 text-sand-50' : 'bg-white text-acacia-900 ring-1 ring-sand-300 hover:bg-sand-100'
+                      }`}
+                    >
+                      {c.heading}
+                      {parks.data && <span className="ml-1.5 opacity-70">{c.parks.length}</span>}
+                    </Link>
+                  )
                 ))}
               </nav>
 

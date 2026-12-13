@@ -1,5 +1,6 @@
 // Site structure (information architecture). Page content itself comes from the API.
 import { isLive } from './livePaths';
+import { publicStatic } from './site';
 
 export interface NavLink {
   label: string;
@@ -134,6 +135,7 @@ export const policyNav: NavLink[] = [
 ];
 
 const live = (to: string) => isLive(to);
+const available = (link: NavLink) => !publicStatic || (link.to !== '/search' && link.to !== DAY_TRIPS_PATH);
 
 /** Navigation with links to unbuilt pages removed (see livePaths.ts). */
 function liveGroups(groups: NavGroup[]): NavGroup[] {
@@ -145,10 +147,21 @@ function liveGroups(groups: NavGroup[]): NavGroup[] {
 export const liveMainNav: NavItem[] = mainNav
   .filter((item) => live(item.to))
   .map((item) =>
-    item.mega ? { ...item, mega: { links: item.mega.links.filter((l) => live(l.to)), cards: item.mega.cards.filter((c) => live(c.to)) } } : item,
+    item.mega
+      ? {
+          ...item,
+          mega: {
+            links: item.mega.links.filter((link) => live(link.to) && available(link)),
+            cards: item.mega.cards.filter((card) => live(card.to)),
+          },
+        }
+      : item,
   );
 
-export const liveFooterNav: NavGroup[] = liveGroups(footerNav);
+export const liveFooterNav: NavGroup[] = liveGroups(footerNav).map((group) => ({
+  ...group,
+  links: group.links.filter(available),
+}));
 export const livePolicyNav: NavLink[] = policyNav.filter((l) => live(l.to));
 
 /** Header call to action. */

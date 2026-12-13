@@ -10,3 +10,5 @@ export const site = {
   url: import.meta.env.VITE_SITE_URL || 'https://hakunamatata-tanzania.com',
   pricingNote: 'All prices are in US dollars (USD), per person, unless stated otherwise.',
 } as const;
+
+export const publicStatic = import.meta.env.VITE_PUBLIC_STATIC === 'true';

@@ -37,7 +37,7 @@ export function renderEmail(parts: TemplateParts): { html: string; text: string 
 <body style="margin:0;padding:24px;background:#ffffff;color:#1f1a14;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5">
 <div style="display:none;max-height:0;overflow:hidden">${escapeHtml(parts.preheader)}</div>
 <main style="max-width:600px;margin:0 auto">
-<h1 style="font-size:22px;margin:0 0 16px;color:#1f3a2b">${escapeHtml(parts.heading)}</h1>
+<h1 style="font-size:22px;margin:0 0 16px;color:#4a3214">${escapeHtml(parts.heading)}</h1>
 ${parts.intro.map(p).join('\n')}
 ${rows ? `<table role="presentation" style="border-collapse:collapse;margin:0 0 16px">${rows}</table>` : ''}
 ${(parts.outro ?? []).map(p).join('\n')}

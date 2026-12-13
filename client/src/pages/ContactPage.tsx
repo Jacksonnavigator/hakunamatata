@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { zodResolver } from '@/lib/zodResolver';
 import { ApiError, apiPost, submitErrorMessage } from '@/lib/api';
 import { usePage, useSiteInfo } from '@/hooks/queries';
+import { publicStatic } from '@/config/site';
 
 export default function ContactPage() {
   const page = usePage('contact');
@@ -49,7 +50,11 @@ export default function ContactPage() {
               <h2 id="form-heading" className="text-3xl md:text-4xl">
                 Send us a message
               </h2>
-              {sent ? (
+              {publicStatic ? (
+                <p className="mt-6 text-ink-700">
+                  Online messages are unavailable during this read-only launch. Please use the contact details listed alongside.
+                </p>
+              ) : sent ? (
                 <div ref={thanksRef} tabIndex={-1} role="status" className="mt-6 rounded-2xl border border-acacia-700/40 bg-acacia-700/10 p-6" data-contact-sent>
                   <p className="text-lg font-semibold text-ink-900">{sent}</p>
                   <p className="mt-2 text-ink-700">We have also sent a copy to your email address.</p>

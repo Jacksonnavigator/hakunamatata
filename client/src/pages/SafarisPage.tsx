@@ -6,7 +6,7 @@ import { PageHero } from '@/components/PageHero';
 import { QueryState, CardGridSkeleton, ErrorMessage } from '@/components/QueryState';
 import { CardGrid, TourCard } from '@/components/cards';
 import { Button } from '@/components/ui/Button';
-import { site } from '@/config/site';
+import { publicStatic, site } from '@/config/site';
 import { useParks, usePage, useShowPrices, useTours } from '@/hooks/queries';
 import {
   activeFilterCount,
@@ -40,7 +40,7 @@ function TourFinder() {
   const [params, setParams] = useSearchParams();
   // Prices hidden (SHOW_PRICES off): no budget filter, and a budget in the URL is ignored.
   const showPrices = useShowPrices();
-  const { budget, ...rest } = readFilters(params);
+  const { budget, ...rest } = readFilters(publicStatic ? new URLSearchParams() : params);
   const filters: ReturnType<typeof readFilters> = showPrices ? { ...rest, budget } : rest;
   const tours = useTours(toApiQuery(filters));
   const parks = useParks();
@@ -57,7 +57,7 @@ function TourFinder() {
   return (
     <section aria-labelledby="results-heading" className="pb-14 md:pb-20">
       {/* Sticky filter bar (below the fixed header). Filters live in the URL. */}
-      <div className="sticky top-16 z-30 border-b border-sand-200 bg-sand-50/95 backdrop-blur md:top-20" data-filter-bar>
+      {!publicStatic && <div className="sticky top-16 z-30 border-b border-sand-200 bg-sand-50/95 backdrop-blur md:top-20" data-filter-bar>
         <form
           role="search"
           aria-label="Filter safaris"
@@ -88,7 +88,7 @@ function TourFinder() {
             </Button>
           </div>
         </form>
-      </div>
+      </div>}
 
       <div className="container-page">
         <div className="mt-8 flex flex-wrap items-end justify-between gap-2">
