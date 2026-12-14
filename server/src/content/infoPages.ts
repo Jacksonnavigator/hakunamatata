@@ -75,6 +75,22 @@ export const infoPages: Record<string, PageContent> = {
         heading: 'All of Tanzania',
         body: 'All 22 national parks and the iconic reserves, plus Kilimanjaro and Zanzibar, from our offices in Arusha, Dar es Salaam and Zanzibar.',
       },
+      // The sections below are the client's own words (content/client/about-us.md, our-story.md).
+      {
+        id: 'local',
+        heading: 'Proudly Tanzanian-owned and licensed',
+        body: 'As a proudly Tanzanian-owned and licensed safari company, HAKUNA MATATA TANZANIA draws on intimate local knowledge, genuine connections and a deep appreciation of the country’s remarkable wildlife, landscapes and cultural heritage to create exceptional, tailor-made safari experiences.\n\nOur greatest strength lies in being part of the country we share. From its magnificent wilderness areas to the traditions, cultures and everyday lives of its people, we offer experiences shaped by authentic local understanding and meaningful connections.',
+      },
+      {
+        id: 'guests',
+        heading: 'Commitment to our guests',
+        body: 'Our guests are at the heart of our business. We dedicate time, knowledge and personal attention to every journey, striving to deliver memorable experiences built on safety, quality, reliability and genuine hospitality. Your trust matters to us, and your satisfaction remains our greatest measure of success.',
+      },
+      {
+        id: 'communities',
+        heading: 'A commitment to communities',
+        body: 'Our connection to Tanzania goes beyond tourism. We recognise the challenges faced by many rural communities and seek to contribute towards practical solutions wherever possible. Through community initiatives and local partnerships, we aim to support access to clean water, education, school materials and assistance for vulnerable families. We believe even modest contributions can help create meaningful and lasting change.',
+      },
     ],
     isPlaceholder: false,
   },
@@ -139,6 +155,56 @@ export const infoPages: Record<string, PageContent> = {
           {
             question: 'Can I travel with children?',
             answer: '[Draft] Yes, many of our trips suit families. Tell us your children’s ages and we will recommend suitable parks and lodges.',
+          },
+        ],
+      },
+      // Answers in the client's own words (content/client/camping-safaris.md).
+      {
+        id: 'camping',
+        topic: 'Camping safaris',
+        items: [
+          {
+            question: 'What is included in a basic camping safari?',
+            answer: 'A basic camping safari is an organised safari experience in which you travel with your own professional driver-guide and a dedicated safari cook, while camping equipment is provided for your overnight stays. Your basic camping arrangements generally include a private dome tent, a foam mattress, sleeping bags, pillows, camping chairs and a small table, a dedicated safari cook, and shared toilet and washing facilities at the designated campsite.',
+          },
+          {
+            question: 'Do I need to bring my own tent or sleeping bag?',
+            answer: 'The camping equipment is arranged by your safari team, so you do not need to bring your own tent or sleeping equipment.',
+          },
+          {
+            question: 'Who prepares the meals?',
+            answer: 'A dedicated safari cook accompanies you throughout your camping safari. Breakfast and dinner are prepared at the campsite, while lunch may be served at a designated picnic site or enjoyed as a packed lunch during a full-day game drive.',
+          },
+          {
+            question: 'What are the campsites like?',
+            answer: 'The campsites used during basic camping safaris are generally designated public campsites, which provide basic facilities for travellers exploring Tanzania’s national parks and surrounding areas. Facilities are simpler, communal and designed primarily to provide essential overnight accommodation in natural surroundings.',
+          },
+          {
+            question: 'Is it safe to camp inside the national parks?',
+            answer: 'Many public campsites inside the parks are unfenced, so wildlife may occasionally move through or close to the camping grounds. For your safety, you must always follow the instructions of your safari guide and campsite staff. Never walk around alone at night, approach wildlife or leave food outside your tent. If you need to move around after dark, seek assistance from the campsite staff.',
+          },
+          {
+            question: 'What should I bring?',
+            answer: 'A warm jacket or fleece for chilly evenings and early mornings, comfortable clothing suitable for safari activities, a headlamp or small flashlight, personal toiletries and a towel, sunscreen, sunglasses and a hat, insect repellent, a small personal daypack, and personal medication and other essential travel items.',
+          },
+        ],
+      },
+      // Answers in the client's own words (content/client/hadzabe-datoga.md).
+      {
+        id: 'culture',
+        topic: 'Cultural experiences',
+        items: [
+          {
+            question: 'Where do we meet the Hadzabe and Datoga?',
+            answer: 'Around Lake Eyasi in Northern Tanzania. It is best combined with a Northern Tanzania safari, as a day excursion or an overnight cultural experience.',
+          },
+          {
+            question: 'Can I add the visit to my safari?',
+            answer: 'Yes. At HAKUNA MATATA TANZANIA, we can incorporate this experience into your Northern Circuit safari, combining it with destinations such as Ngorongoro, Serengeti, Tarangire or Lake Manyara.',
+          },
+          {
+            question: 'How early does the Hadzabe visit start?',
+            answer: 'The traditional hunting walk with the Hadzabe takes place early in the morning, sometimes departing around sunrise or earlier.',
           },
         ],
       },

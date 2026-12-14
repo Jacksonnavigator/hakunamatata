@@ -38,7 +38,7 @@ export const homeBlocks: HomeBlocks = {
     note: 'Free itinerary and quote. No commitment.',
   },
   intro: {
-    heading: 'Your Tanzania, planned by locals',
+    heading: 'Experience Tanzania, Authentically',
     body: 'We are a Tanzanian team with offices in Arusha, Dar es Salaam and Zanzibar. For more than 15 years we have planned and guided safaris, Kilimanjaro climbs and island escapes for travellers from all over the world.',
   },
   pillars: [

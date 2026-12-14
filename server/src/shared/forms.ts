@@ -6,7 +6,7 @@ export const INTERESTS = [
   { value: 'SAFARI', label: 'Wildlife safari' },
   { value: 'KILIMANJARO', label: 'Climb Kilimanjaro' },
   { value: 'ZANZIBAR', label: 'Zanzibar beaches' },
-  { value: 'CULTURE', label: 'Culture & Maasai villages' },
+  { value: 'CULTURE', label: 'Culture & local communities' },
   { value: 'WALKING', label: 'Walking safaris' },
   { value: 'BIRDING', label: 'Birding' },
 ] as const;

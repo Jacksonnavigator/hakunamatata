@@ -79,17 +79,17 @@ const PAGE_TEXT: Record<string, string> = {
   '/northern-circuit': 'Serengeti, Ngorongoro, Tarangire and Lake Manyara: the classic safari parks, reached from Arusha.',
   '/southern-circuit': 'Nyerere, Ruaha and Mikumi: big, wild and quiet, with boat and walking safaris.',
   [DAY_TRIPS_PATH]: 'One-day safaris when time is short, from the Ngorongoro Crater to Tarangire.',
-  '/camping-safaris': 'Sleep under canvas close to the wildlife, from simple camping to comfortable tented camps.',
-  '/cultural-experiences': 'Visits to Maasai communities, coffee farms and local markets, with time to talk and learn.',
+  '/camping-safaris': 'Basic camping in the northern parks: your own dome tent, a dedicated safari cook and nights under the African sky.',
+  '/cultural-experiences': 'Meet the Hadzabe and Datoga communities of Lake Eyasi, as a day trip or an overnight stay on your safari.',
   '/kilimanjaro': "Climb Africa's highest mountain on one of five routes to Uhuru Peak, 5,895m.",
   '/zanzibar': 'Stone Town, spice farms, coral reefs and white beaches, on their own or after a safari.',
   '/tailor-made': 'Your dates, budget and interests: we plan a private trip around you.',
-  '/about': 'Who we are: a Tanzanian team with offices in Arusha, Dar es Salaam and Zanzibar.',
-  '/our-story': 'How Hakuna Matata Tanzania began, and what still drives us today.',
+  '/about': 'A proudly Tanzanian-owned and licensed safari company, with offices in Arusha, Dar es Salaam and Zanzibar.',
+  '/our-story': 'Rooted in Tanzania. Inspired by its people, nature and heritage.',
   '/why-us': 'What travelling with us includes, from the guides and vehicles to itemised park fees.',
   '/our-guides': 'Full-time Tanzanian naturalist guides, trained in wilderness first aid.',
   '/our-safari-vehicles': 'Extended Land Cruisers with a window seat for everyone and a pop-up roof.',
-  '/responsible-tourism': 'How we look after the parks, the communities and the people who work with us.',
+  '/responsible-tourism': 'Our purpose, mission and vision: travel with purpose, and leave a positive legacy for Tanzania.',
 };
 
 const PAGE_IMAGE: Record<string, string> = {

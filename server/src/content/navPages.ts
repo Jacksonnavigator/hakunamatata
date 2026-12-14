@@ -28,6 +28,22 @@ export const navPages: Record<string, PageContent> = {
         heading: 'About the circuit',
         body: '[Draft] The northern parks are close together, so a few days can cover the Serengeti plains, the Ngorongoro Crater and the baobab country of Tarangire. Every trip is tailor-made: tell us your dates and interests and we will send a quote.',
       },
+      // The sections below are the client's own words (content/client/our-story.md, hadzabe-datoga.md, camping-safaris.md).
+      {
+        id: 'contrasts',
+        heading: 'A country of extraordinary contrasts',
+        body: 'Tanzania is a country of extraordinary contrasts. From the vast plains of the Serengeti and the ancient volcanic landscapes of Ngorongoro to the baobab-dotted wilderness of Tarangire, the shores of Lake Victoria and the foothills of Mount Kilimanjaro, every region has its own character, history and story to tell.',
+      },
+      {
+        id: 'lake-eyasi',
+        heading: 'Add the Hadzabe and Datoga of Lake Eyasi',
+        body: 'A visit to the Hadzabe and Datoga communities around Lake Eyasi is an opportunity to experience this lesser-known side of Tanzania. Away from the usual safari routes, this cultural encounter introduces you to two distinct communities whose traditional lifestyles, skills and relationship with the natural environment have been shaped over generations.\n\nAt HAKUNA MATATA TANZANIA, we can incorporate this experience into your Northern Circuit safari, combining it with destinations such as Ngorongoro, Serengeti, Tarangire or Lake Manyara.',
+      },
+      {
+        id: 'camping',
+        heading: 'Camping on the northern circuit',
+        body: "For travellers seeking an adventurous, affordable and rewarding way to explore Tanzania's northern safari circuit, basic camping safaris offer an excellent opportunity to experience the country's remarkable national parks without compromising on the essential elements of a memorable safari.\n\nWhether you are exploring the vast plains of the Serengeti, discovering the wildlife-rich landscapes of Tarangire, visiting Lake Manyara or experiencing the spectacular Ngorongoro Conservation Area, a basic camping safari allows you to enjoy Tanzania's wilderness in a more intimate and adventurous way.",
+      },
     ],
     isPlaceholder: true,
   },
@@ -45,6 +61,12 @@ export const navPages: Record<string, PageContent> = {
         id: 'overview',
         heading: 'About the circuit',
         body: '[Draft] The southern parks are larger and see fewer visitors. They combine well with a few days on Zanzibar. Every trip is tailor-made: tell us your dates and interests and we will send a quote.',
+      },
+      // The client's own words (content/client/our-story.md).
+      {
+        id: 'beyond',
+        heading: 'Beyond the familiar safari routes',
+        body: 'We also believe that some of Tanzania’s most rewarding discoveries lie beyond the familiar safari routes. This is why we value opportunities to introduce our guests to lesser-explored destinations, local traditions, historical places and authentic encounters that reveal a deeper understanding of the country.',
       },
     ],
     isPlaceholder: true,
@@ -64,6 +86,17 @@ export const navPages: Record<string, PageContent> = {
       { title: 'AMREF Flying Doctors', body: 'Evacuation cover with AMREF Flying Doctors is included on every trip.' },
     ],
     sections: [
+      // The client's own words (content/client/about-us.md, camping-safaris.md).
+      {
+        id: 'people',
+        heading: 'Our people, our strength',
+        body: 'We value the people behind every successful journey. From our guides and drivers to our wider team and local partners, we believe everyone deserves dignity, respect, fair compensation and decent working conditions, together with opportunities to develop and grow.',
+      },
+      {
+        id: 'on-safari',
+        heading: 'Your guide on safari',
+        body: "Throughout the day, your professional driver-guide takes you through the remarkable landscapes of Tanzania's northern parks, sharing knowledge about wildlife, animal behaviour, ecosystems and the surrounding environment.",
+      },
       {
         id: 'team',
         heading: 'Meet the guides',
@@ -115,6 +148,17 @@ export const navPages: Record<string, PageContent> = {
         heading: 'What we can plan',
         body: '[Draft] Safaris in all 22 national parks and the iconic reserves, Kilimanjaro climbs, Zanzibar stays and day trips, on their own or combined.',
       },
+      // The sections below are the client's own words (content/client/our-story.md, camping-safaris.md).
+      {
+        id: 'approach',
+        heading: 'No two journeys should be identical',
+        body: 'At HAKUNA MATATA TANZANIA, we believe that no two travellers are alike, and no two journeys should be identical. We therefore approach every safari as an individual experience, carefully considering each guest’s interests, expectations, travel style and sense of adventure. Whether the desire is to witness the Great Migration, explore Tanzania’s celebrated national parks, discover remote and lesser-known landscapes, encounter local cultures or simply enjoy the beauty of Africa at a more relaxed pace, every journey is thoughtfully planned around the individual.\n\nOur approach combines local expertise, personal attention and carefully considered travel arrangements. From the selection of destinations and accommodation to the guiding experience and the smaller details along the way, we place great importance on creating journeys that are seamless, enriching and genuinely memorable.',
+      },
+      {
+        id: 'accommodation',
+        heading: 'Choose how you stay',
+        body: 'Our safaris are privately arranged and thoughtfully tailored around you, with the flexibility to combine different accommodation categories where appropriate.\n\nWhether you choose basic camping, mid-range accommodation, luxury tented camps or lodges, our commitment remains the same: to create a rewarding and memorable journey through Tanzania.\n\nThere is no single way to experience Tanzania. The best accommodation choice is the one that matches your expectations, interests, comfort requirements and budget.',
+      },
     ],
     isPlaceholder: true,
   },
@@ -124,7 +168,7 @@ export const navPages: Record<string, PageContent> = {
     metaDescription: 'The story of Hakuna Matata Tanzania, a locally owned and operated Tanzanian company.',
     eyebrow: 'About us',
     title: 'Our story',
-    intro: 'A Tanzanian company, run by Tanzanians.',
+    intro: 'Rooted in Tanzania. Inspired by its people, nature and heritage.',
     heroImage: '/images/pages/our-story.svg',
     features: [],
     sections: awaiting('The company history'),
@@ -136,7 +180,7 @@ export const navPages: Record<string, PageContent> = {
     metaDescription: 'Our purpose, mission, vision and commitments as a locally owned Tanzanian company.',
     eyebrow: 'About us',
     title: 'Responsible tourism',
-    intro: 'Our purpose, mission and commitments.',
+    intro: 'Our Purpose: A Lasting Legacy for Tanzania',
     heroImage: '/images/pages/responsible-tourism.svg',
     features: [],
     sections: awaiting('Our purpose, mission, vision and commitments'),
@@ -145,10 +189,10 @@ export const navPages: Record<string, PageContent> = {
   'camping-safaris': {
     slug: 'camping-safaris',
     metaTitle: 'Camping Safaris | Hakuna Matata Tanzania',
-    metaDescription: 'Camping safaris in Tanzania with Hakuna Matata Tanzania.',
+    metaDescription: "Basic camping safaris on Tanzania's northern circuit: a private dome tent, sleeping equipment and a dedicated safari cook, at public campsites inside and outside the parks.",
     eyebrow: 'Safaris',
     title: 'Camping safaris',
-    intro: 'Sleep under canvas in the parks.',
+    intro: 'Sleep beneath the African sky, wake up to the sounds of the wilderness and discover the beauty of Tanzania through an authentic camping safari.',
     heroImage: '/images/pages/camping-safaris.svg',
     features: [],
     sections: awaiting('The camping safari description'),
@@ -160,7 +204,7 @@ export const navPages: Record<string, PageContent> = {
     metaDescription: 'Cultural experiences in Tanzania, including visits to the Hadzabe and Datoga communities.',
     eyebrow: 'Safaris',
     title: 'Cultural experiences',
-    intro: 'Meet the communities of Tanzania, including the Hadzabe and Datoga.',
+    intro: 'Discover the cultures and traditions of Lake Eyasi',
     heroImage: '/images/pages/cultural-experiences.svg',
     features: [],
     sections: awaiting('The Hadzabe and Datoga experience'),
