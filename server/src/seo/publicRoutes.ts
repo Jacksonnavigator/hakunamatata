@@ -31,6 +31,7 @@ export const STATIC_PUBLIC_PATHS = [
   '/why-us',
   '/our-guides',
   '/our-safari-vehicles',
+  '/peoples-of-tanzania',
   '/reviews',
   '/faq',
   '/travel-info',

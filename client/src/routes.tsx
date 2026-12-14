@@ -127,6 +127,7 @@ export const routes: RouteObject[] = [
       { path: 'responsible-tourism', element: <ContentPage key="responsible-tourism" slug="responsible-tourism" /> },
       { path: 'camping-safaris', element: <ContentPage key="camping-safaris" slug="camping-safaris" cta /> },
       { path: 'cultural-experiences', element: <ContentPage key="cultural-experiences" slug="cultural-experiences" cta /> },
+      { path: 'peoples-of-tanzania', element: <ContentPage key="peoples-of-tanzania" slug="peoples-of-tanzania" cta /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

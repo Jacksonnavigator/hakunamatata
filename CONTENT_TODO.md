@@ -243,6 +243,11 @@ Loaded word for word from `content/client/*.md` into the Page table (editable in
       (`baseFaqs`: fees, crew, daypack; what is included, island transport, adding a safari).
 - [ ] /our-safari-vehicles: new sections Built for game viewing, On board, Safety and maintenance.
       Confirm Wi-Fi, fridge or cool box, binoculars and radio for the real fleet.
+- [ ] /peoples-of-tanzania (new page, Safaris menu): 16 peoples (Maasai, Hadzabe, Datoga, Iraqw, Chagga,
+      Meru/Arusha, Sambaa, Pare, Sukuma, Nyamwezi, Gogo, Sandawe, Hehe, Haya, Makonde, Swahili coast),
+      heritage sites (Olduvai, Laetoli, Kondoa, Engaruka, Mto wa Mbu, Kilwa/Bagamoyo), four experience
+      cards and "Visiting respectfully". Confirm which visits the client actually offers, and the claim
+      that every visit is arranged and paid for with the community. Needs the client's own consented photos.
 - [ ] /kilimanjaro: four new cards (When to climb, Fitness, Safety on the mountain, Combine with a safari).
 
 ## Noindex until confirmed

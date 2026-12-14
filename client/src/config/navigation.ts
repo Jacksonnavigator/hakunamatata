@@ -57,6 +57,7 @@ const safariLinks: NavLink[] = [
   { label: 'Day Trips', to: DAY_TRIPS_PATH, dynamic: 'day-trips' },
   { label: 'Camping Safaris', to: '/camping-safaris' },
   { label: 'Cultural Experiences', to: '/cultural-experiences' },
+  { label: 'Peoples of Tanzania', to: '/peoples-of-tanzania' },
 ];
 
 const aboutLinks: NavLink[] = [
