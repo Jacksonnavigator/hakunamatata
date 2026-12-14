@@ -239,7 +239,8 @@ Loaded word for word from `content/client/*.md` into the Page table (editable in
       Circuit, Tailor-made, Our Guides, Why Us, FAQ Camping safaris and Cultural experiences groups.
 - [ ] Kilimanjaro Lemosho and Zanzibar escape trips: their own inclusions and exclusions instead of the
       shared safari list (`tourExtras.ts`). Confirm hotel nights before/after the climb, airport
-      transfers and gear hire. The shared FAQs on these two trips still talk about the safari vehicle.
+      transfers and gear hire. Their three shared safari FAQs are replaced with trip-specific ones
+      (`baseFaqs`: fees, crew, daypack; what is included, island transport, adding a safari).
 - [ ] /our-safari-vehicles: new sections Built for game viewing, On board, Safety and maintenance.
       Confirm Wi-Fi, fridge or cool box, binoculars and radio for the real fleet.
 - [ ] /kilimanjaro: four new cards (When to climb, Fitness, Safety on the mountain, Combine with a safari).

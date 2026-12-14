@@ -82,8 +82,12 @@ try {
     }
     if (seedHighlights && same(t.highlights, seedHighlights)) data.highlights = extra.highlights;
     else if (!same(t.highlights, extra.highlights)) skipped.push(`tour ${slug}: highlights already edited, kept`);
-    if (same(t.faqs, defaultFaqs)) data.faqs = [...defaultFaqs, ...extra.faqs];
-    else if (!same(t.faqs, [...defaultFaqs, ...extra.faqs])) skipped.push(`tour ${slug}: FAQs already edited, kept`);
+    const wantFaqs = [...(extra.baseFaqs ?? defaultFaqs), ...extra.faqs];
+    if (!same(t.faqs, wantFaqs)) {
+      // Replace only the seed's own FAQ lists: the shared defaults alone, or the defaults plus this trip's.
+      if (same(t.faqs, defaultFaqs) || same(t.faqs, [...defaultFaqs, ...extra.faqs])) data.faqs = wantFaqs;
+      else skipped.push(`tour ${slug}: FAQs already edited, kept`);
+    }
     if (Object.keys(data).length) {
       changes.push(`tour ${slug}: ${Object.keys(data).join(', ')}`);
       if (!dryRun) await prisma.tour.update({ where: { slug }, data });

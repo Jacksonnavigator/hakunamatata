@@ -10,6 +10,8 @@ export interface TourExtras {
   /** Replaces the shared safari inclusions/exclusions where they do not fit the trip (a climb, a beach stay). */
   inclusions?: string[];
   exclusions?: string[];
+  /** Replaces the shared safari FAQs (fees, vehicle, guide) where they do not fit the trip. */
+  baseFaqs?: { question: string; answer: string }[];
 }
 
 export const tourExtras: Record<string, TourExtras> = {
@@ -67,6 +69,14 @@ export const tourExtras: Record<string, TourExtras> = {
       `${DRAFT}Personal climbing gear (sleeping bag and poles can be hired)`, // TODO: confirm with client
       `${DRAFT}Tips for the mountain crew`,
     ],
+    baseFaqs: [
+      { question: 'Are park fees included in the price?',
+        answer: `${DRAFT}Yes. Kilimanjaro National Park entry, camping and rescue fees are itemised in your quote, so you can see exactly what is included.` },
+      { question: 'Who will be on the mountain with us?',
+        answer: `${DRAFT}A licensed lead guide, assistant guides depending on group size, a cook and a team of porters who carry the tents, food and your main bag. Porter loads are weighed at the gate and kept within the park's limits.` },
+      { question: 'What do I need to carry myself?',
+        answer: `${DRAFT}Only a daypack with water, snacks, rain gear, warm layers and your camera, usually 5 to 7 kg. We send a full packing list when you book.` },
+    ],
   },
   'zanzibar-6-day-escape': {
     highlights: [
@@ -100,6 +110,14 @@ export const tourExtras: Record<string, TourExtras> = {
       `${DRAFT}Zanzibar visitor insurance, paid on arrival`,
       `${DRAFT}Drinks and meals not listed`,
       `${DRAFT}Tips`,
+    ],
+    baseFaqs: [
+      { question: 'What is included in the price?',
+        answer: `${DRAFT}Your hotels, the meals listed, all transfers on the island and the excursions in the itinerary, with entry fees and guides. Your quote lists everything item by item.` },
+      { question: 'How do we get around the island?',
+        answer: `${DRAFT}In a private air-conditioned vehicle with a local driver for every transfer and excursion, so you never have to arrange taxis.` },
+      { question: 'Can we add a safari before Zanzibar?',
+        answer: `${DRAFT}Yes. Short flights link the Serengeti, Arusha and Dar es Salaam with Zanzibar, so a few days on safari fit easily before the beach.` },
     ],
   },
   'ngorongoro-crater-day-safari': {
