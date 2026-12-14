@@ -4,6 +4,7 @@ import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcrypt';
 import { parks } from './seed-data/parks.ts';
 import { defaultExclusions, defaultFaqs, defaultInclusions, defaultPackingList, routes, tours } from './seed-data/tours.ts';
+import { tourExtras } from './seed-data/tourExtras.ts';
 import { blogPosts, legalPages, rates, testimonials } from './seed-data/misc.ts';
 import { loadClientPages } from '../src/content/clientText.ts';
 import { parkCopy, routeCopy, tourCopy, withTourDays } from './seed-data/longform.ts';
@@ -48,8 +49,8 @@ async function seedTours() {
       title: t.title, category: t.category, style: t.style, durationDays: t.durationDays,
       summary: t.summary, description: tourCopy[t.slug]?.description ?? `${t.summary}\n\n${PLACEHOLDER_COPY}`,
       fromPriceUsd: t.fromPriceUsd, priceConfirmed: t.priceConfirmed,
-      highlights: t.highlights, itinerary: withTourDays(t.slug, t.itinerary) as object[],
-      inclusions: defaultInclusions, exclusions: defaultExclusions, faqs: defaultFaqs,
+      highlights: tourExtras[t.slug]?.highlights ?? t.highlights, itinerary: withTourDays(t.slug, t.itinerary) as object[],
+      inclusions: defaultInclusions, exclusions: defaultExclusions, faqs: [...defaultFaqs, ...(tourExtras[t.slug]?.faqs ?? [])],
       gallery: [1, 2, 3].map((n) => ({ src: `/images/tours/${t.slug}-${n}.svg`, alt: `${t.title} photo ${n}` })),
       heroImage: `/images/tours/${t.slug}.svg`, featured: t.featured, published: true,
       isPlaceholder: true, sortOrder: i, routeId: route?.id ?? null,

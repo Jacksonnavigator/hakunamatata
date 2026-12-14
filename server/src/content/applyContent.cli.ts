@@ -11,6 +11,8 @@ import { parseEnv } from 'node:util';
 import { SHARE_DB_URL } from '../share/shareDb.ts';
 import { STAND_IN, hasStandInDays, parkCopy, routeCopy, tourCopy, withTourDays } from '../../prisma/seed-data/longform.ts';
 import { kilimanjaroRouteArticle } from '../../prisma/seed-data/kilimanjaroArticle.ts';
+import { tourExtras } from '../../prisma/seed-data/tourExtras.ts';
+import { defaultFaqs, tours } from '../../prisma/seed-data/tours.ts';
 
 const serverDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (f: string) => (existsSync(f) ? (parseEnv(readFileSync(f, 'utf8')) as Record<string, string>) : {});
@@ -57,6 +59,22 @@ try {
       if (next === days) skipped.push(`tour ${slug}: itinerary has ${days.length} days, draft has ${copy.days.length}; kept`);
       else data.itinerary = next as object[];
     }
+    if (Object.keys(data).length) {
+      changes.push(`tour ${slug}: ${Object.keys(data).join(', ')}`);
+      if (!dryRun) await prisma.tour.update({ where: { slug }, data });
+    }
+  }
+  // Trip-specific highlights and FAQs: only where the trip still has the seed's own highlights and the
+  // shared default FAQs (anything edited in the admin is kept).
+  for (const [slug, extra] of Object.entries(tourExtras)) {
+    const t = await prisma.tour.findUnique({ where: { slug }, select: { highlights: true, faqs: true } });
+    if (!t) continue;
+    const seedHighlights = tours.find((s) => s.slug === slug)?.highlights;
+    const data: { highlights?: string[]; faqs?: object[] } = {};
+    if (seedHighlights && JSON.stringify(t.highlights) === JSON.stringify(seedHighlights)) data.highlights = extra.highlights;
+    else skipped.push(`tour ${slug}: highlights already edited, kept`);
+    if (JSON.stringify(t.faqs) === JSON.stringify(defaultFaqs)) data.faqs = [...defaultFaqs, ...extra.faqs];
+    else skipped.push(`tour ${slug}: FAQs already edited, kept`);
     if (Object.keys(data).length) {
       changes.push(`tour ${slug}: ${Object.keys(data).join(', ')}`);
       if (!dryRun) await prisma.tour.update({ where: { slug }, data });

@@ -232,6 +232,9 @@ Loaded word for word from `content/client/*.md` into the Page table (editable in
       safety, Zanzibar combinations, best time to climb, altitude sickness, porters.
 - [ ] /zanzibar: new sections Spice farm, Prison Island, When to go, Getting there.
 - [ ] /southern-circuit: new sections The parks of the south, When to go, Getting there.
+- [ ] Trips (all seven): three to six highlights each and three or four trip-specific FAQs
+      (`server/prisma/seed-data/tourExtras.ts`), after the shared FAQs. Migration timing, the Ngorongoro
+      crater-floor time limit, Kilimanjaro certificates and light-aircraft luggage limits to be checked.
 - [ ] Client's own words reused (no review needed for wording, only placement): Northern/Southern
       Circuit, Tailor-made, Our Guides, Why Us, FAQ Camping safaris and Cultural experiences groups.
 ## Noindex until confirmed
