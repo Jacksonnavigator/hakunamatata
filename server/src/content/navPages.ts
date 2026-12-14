@@ -137,6 +137,21 @@ export const navPages: Record<string, PageContent> = {
     ],
     sections: [
       {
+        id: 'built-for-safari',
+        heading: 'Built for game viewing',
+        body: '[Draft] Our safaris run in Toyota Land Cruisers, the four-wheel-drive vehicle used across East Africa for its strength on rough tracks, river crossings and the steep road into Ngorongoro Crater. Each one is extended to seat seven guests, with wide side windows so that no one is stuck in a middle seat.\n\nThe pop-up roof lifts so you can stand for open, all-round views and steady photographs, and gives shade on hot afternoons.',
+      },
+      {
+        id: 'on-board',
+        heading: 'On board',
+        body: '[Draft] Every vehicle carries charging points for cameras and phones, on-board Wi-Fi where there is mobile signal, a cool box or fridge for drinks, binoculars, a first-aid kit and a radio to stay in touch with other guides about sightings. Bottled water is provided throughout the day.',
+      },
+      {
+        id: 'safety',
+        heading: 'Safety and maintenance',
+        body: '[Draft] Vehicles are serviced between safaris and checked every morning by your guide, who is also a trained driver-mechanic. Each one carries spare tyres, recovery equipment and a first-aid kit, and every guest is covered by the AMREF Flying Doctors evacuation service.\n\nWe keep group sizes small: a private safari has the vehicle to itself, and you will never share it with more than seven guests.',
+      },
+      {
         id: 'photos',
         heading: 'Fleet photos',
         body: '[Placeholder] Photos of the Hakuna Matata Tanzania fleet will be added once supplied.',

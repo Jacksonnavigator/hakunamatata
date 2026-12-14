@@ -127,6 +127,10 @@ export const pages: Record<string, PageContent> = {
     features: [
       { title: 'Acclimatisation first', body: 'Longer routes give your body time to adjust, which is the biggest factor in reaching the summit.' },
       { title: 'Experienced crews', body: 'Mountain guides, cooks and porters who climb Kilimanjaro season after season.' },
+      { title: 'When to climb', body: '[Draft] The driest months, roughly late June to October and January to early March, are the most popular. You can climb all year, but the long rains of April and May make trails wet and cloudy.' },
+      { title: 'How fit do I need to be?', body: '[Draft] No climbing experience is needed, but you should be comfortable walking five to eight hours a day for several days in a row. Regular hill walks with a loaded daypack in the months before are the best preparation.' },
+      { title: 'Safety on the mountain', body: '[Draft] Your guides check your oxygen level and pulse twice a day, carry emergency oxygen and a first-aid kit, and will turn back with anyone showing serious altitude sickness. Travel insurance that covers trekking to 6,000 metres is essential.' },
+      { title: 'Combine with a safari', body: '[Draft] Kilimanjaro is an hour from Arusha, the starting point for the northern safari parks. Many climbers add a few days in Tarangire, Ngorongoro or the Serengeti, or a week on Zanzibar, after coming down.' },
     ],
     // Scenery notes for the Compare routes table, keyed by route slug (DRAFT).
     sections: [

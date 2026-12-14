@@ -7,6 +7,9 @@ import { DRAFT } from './longform.ts';
 export interface TourExtras {
   highlights: string[];
   faqs: { question: string; answer: string }[];
+  /** Replaces the shared safari inclusions/exclusions where they do not fit the trip (a climb, a beach stay). */
+  inclusions?: string[];
+  exclusions?: string[];
 }
 
 export const tourExtras: Record<string, TourExtras> = {
@@ -47,6 +50,23 @@ export const tourExtras: Record<string, TourExtras> = {
       { question: 'Do I get a certificate?',
         answer: `${DRAFT}Yes. Kilimanjaro National Park issues certificates to climbers who reach the crater rim at Stella Point or the summit at Uhuru Peak. You receive yours at Mweka Gate on the way out.` },
     ],
+    inclusions: [
+      `${DRAFT}Kilimanjaro National Park entry, camping and rescue fees, itemised in your quote`,
+      `${DRAFT}Licensed mountain guides, assistant guides, cook and porters`,
+      `${DRAFT}Mountain tents, sleeping mats, mess tent with table and chairs`,
+      `${DRAFT}All meals on the mountain and treated drinking water`,
+      `${DRAFT}Daily health checks, pulse oximeter and emergency oxygen`,
+      `${DRAFT}Transfers to and from the park gates`,
+      `${DRAFT}Hotel nights in Moshi or Arusha before and after the climb`, // TODO: confirm with client
+      `${DRAFT}Airport transfers`, // TODO: confirm with client
+    ],
+    exclusions: [
+      `${DRAFT}International flights`,
+      `${DRAFT}Tanzania visa`,
+      `${DRAFT}Travel insurance covering trekking to 6,000 metres`,
+      `${DRAFT}Personal climbing gear (sleeping bag and poles can be hired)`, // TODO: confirm with client
+      `${DRAFT}Tips for the mountain crew`,
+    ],
   },
   'zanzibar-6-day-escape': {
     highlights: [
@@ -64,6 +84,22 @@ export const tourExtras: Record<string, TourExtras> = {
         answer: `${DRAFT}Zanzibar is a mostly Muslim island, so cover your shoulders and knees in Stone Town and in villages. Swimwear is fine on the beach and at your hotel.` },
       { question: 'Can non-swimmers join the snorkelling trip?',
         answer: `${DRAFT}Yes. Life jackets are available, and the boat crew can help you in the water. Sea conditions vary with the weather, so the crew decides where it is safe to snorkel on the day.` },
+    ],
+    inclusions: [
+      `${DRAFT}Airport and hotel transfers on Zanzibar`,
+      `${DRAFT}Accommodation and meals as listed`,
+      `${DRAFT}Guided Stone Town walking tour`,
+      `${DRAFT}Boat trip and snorkelling equipment for Mnemba`,
+      `${DRAFT}Jozani Forest entry and guide`,
+      `${DRAFT}Spice farm tour`,
+    ],
+    exclusions: [
+      `${DRAFT}International flights`,
+      `${DRAFT}Tanzania visa`,
+      `${DRAFT}Travel insurance`,
+      `${DRAFT}Zanzibar visitor insurance, paid on arrival`,
+      `${DRAFT}Drinks and meals not listed`,
+      `${DRAFT}Tips`,
     ],
   },
   'ngorongoro-crater-day-safari': {

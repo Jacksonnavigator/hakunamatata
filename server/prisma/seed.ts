@@ -50,7 +50,7 @@ async function seedTours() {
       summary: t.summary, description: tourCopy[t.slug]?.description ?? `${t.summary}\n\n${PLACEHOLDER_COPY}`,
       fromPriceUsd: t.fromPriceUsd, priceConfirmed: t.priceConfirmed,
       highlights: tourExtras[t.slug]?.highlights ?? t.highlights, itinerary: withTourDays(t.slug, t.itinerary) as object[],
-      inclusions: defaultInclusions, exclusions: defaultExclusions, faqs: [...defaultFaqs, ...(tourExtras[t.slug]?.faqs ?? [])],
+      inclusions: tourExtras[t.slug]?.inclusions ?? defaultInclusions, exclusions: tourExtras[t.slug]?.exclusions ?? defaultExclusions, faqs: [...defaultFaqs, ...(tourExtras[t.slug]?.faqs ?? [])],
       gallery: [1, 2, 3].map((n) => ({ src: `/images/tours/${t.slug}-${n}.svg`, alt: `${t.title} photo ${n}` })),
       heroImage: `/images/tours/${t.slug}.svg`, featured: t.featured, published: true,
       isPlaceholder: true, sortOrder: i, routeId: route?.id ?? null,

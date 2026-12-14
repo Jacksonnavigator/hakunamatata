@@ -237,6 +237,13 @@ Loaded word for word from `content/client/*.md` into the Page table (editable in
       crater-floor time limit, Kilimanjaro certificates and light-aircraft luggage limits to be checked.
 - [ ] Client's own words reused (no review needed for wording, only placement): Northern/Southern
       Circuit, Tailor-made, Our Guides, Why Us, FAQ Camping safaris and Cultural experiences groups.
+- [ ] Kilimanjaro Lemosho and Zanzibar escape trips: their own inclusions and exclusions instead of the
+      shared safari list (`tourExtras.ts`). Confirm hotel nights before/after the climb, airport
+      transfers and gear hire. The shared FAQs on these two trips still talk about the safari vehicle.
+- [ ] /our-safari-vehicles: new sections Built for game viewing, On board, Safety and maintenance.
+      Confirm Wi-Fi, fridge or cool box, binoculars and radio for the real fleet.
+- [ ] /kilimanjaro: four new cards (When to climb, Fitness, Safety on the mountain, Combine with a safari).
+
 ## Noindex until confirmed
 
 Pages listed here (a backticked path per list item) are still built, but carry `noindex` and are left out
