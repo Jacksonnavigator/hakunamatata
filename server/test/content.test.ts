@@ -60,7 +60,7 @@ describe('GET /api/pages/:slug', () => {
 
   it('provides the Zanzibar section anchors used by the navigation', async () => {
     const res = await api().get('/api/pages/zanzibar');
-    expect(res.body.data.sections.map((s: { id: string }) => s.id)).toEqual(['stone-town', 'beaches', 'mnemba', 'jozani']);
+    expect(res.body.data.sections.map((s: { id: string }) => s.id)).toEqual(expect.arrayContaining(['stone-town', 'beaches', 'mnemba', 'jozani']));
   });
 
   it('returns 404 for unknown pages, including prototype keys', async () => {

@@ -156,6 +156,23 @@ export const infoPages: Record<string, PageContent> = {
             question: 'Can I travel with children?',
             answer: '[Draft] Yes, many of our trips suit families. Tell us your children’s ages and we will recommend suitable parks and lodges.',
           },
+          // DRAFT (content pass, Dec 2026); see CONTENT_TODO.md.
+          {
+            question: 'When is the best time for a safari?',
+            answer: '[Draft] Wildlife can be seen all year. The long dry season, roughly June to October, is the classic time, as animals gather near water. January and February bring the calving season in the southern Serengeti. The long rains, around April and May, mean greener landscapes and fewer visitors.',
+          },
+          {
+            question: 'What does a typical safari day look like?',
+            answer: '[Draft] Most days start early, when animals are most active, with breakfast at the lodge or camp. Depending on your itinerary you may spend the whole day out with a picnic lunch, or return for lunch and a rest before an afternoon game drive. You are back at your accommodation before sunset, as park rules require.',
+          },
+          {
+            question: 'How much luggage can I bring?',
+            answer: '[Draft] Soft-sided bags are best, as they fit safari vehicles easily. If your itinerary includes light-aircraft flights, the airlines set strict weight limits, often around 15 kg per person including hand luggage. We confirm the limit for your flights when we send your itinerary.',
+          },
+          {
+            question: 'What should I wear on safari?',
+            answer: '[Draft] Comfortable, neutral-coloured clothing in layers, a warm fleece for early mornings, a sun hat and good sunglasses. Avoid camouflage patterns, which are not appropriate for civilians in Tanzania.',
+          },
         ],
       },
       // Answers in the client's own words (content/client/camping-safaris.md).
@@ -220,6 +237,19 @@ export const infoPages: Record<string, PageContent> = {
             question: 'Do I need climbing experience?',
             answer: '[Draft] No technical climbing is needed on the standard routes, but good fitness and a gradual ascent matter. Read our fitness and altitude advice before you go.',
           },
+          // DRAFT (content pass, Dec 2026); see CONTENT_TODO.md.
+          {
+            question: 'When is the best time to climb?',
+            answer: '[Draft] The driest months, roughly January to early March and June to October, are the most popular. Kilimanjaro can be climbed all year, but the long rains, around April and May, make the trails wetter and the views less reliable.',
+          },
+          {
+            question: 'What is altitude sickness, and how do you manage it?',
+            answer: '[Draft] Altitude sickness happens when the body cannot adjust quickly enough to thinner air. Mild symptoms such as headache and tiredness are common. Climbing slowly, drinking plenty of water and choosing a longer route all help. Our mountain guides check on every climber each day, and descending is always the first response if symptoms become serious.',
+          },
+          {
+            question: 'Who carries my luggage on the mountain?',
+            answer: '[Draft] Porters carry your main bag, the tents, food and cooking equipment. You carry a daypack with water, snacks, rain gear and the layers you need during the day. Porters’ loads are weighed to keep them within the official limits.',
+          },
         ],
       },
       {
@@ -233,6 +263,19 @@ export const infoPages: Record<string, PageContent> = {
           {
             question: 'Is medical evacuation cover included?',
             answer: 'AMREF Flying Doctors cover is included. You still need your own comprehensive travel insurance.',
+          },
+          // DRAFT (content pass, Dec 2026); see CONTENT_TODO.md.
+          {
+            question: 'Do I need malaria tablets or vaccinations?',
+            answer: '[Draft] Malaria is present in much of Tanzania, so speak to a travel health clinic or your doctor several weeks before you travel. A yellow fever certificate may be required if you arrive from, or transit through, a country with a risk of yellow fever. Check the official health advice for your route.',
+          },
+          {
+            question: 'Is Tanzania safe to visit?',
+            answer: '[Draft] Tanzania welcomes many visitors each year, and most trips pass without problems. On safari, your guide keeps you safe around wildlife. In towns, take normal precautions with valuables and avoid walking alone at night. Check your government’s current travel advice before you travel.',
+          },
+          {
+            question: 'Can I combine a safari with Zanzibar?',
+            answer: '[Draft] Yes, and it is one of the most popular ways to end a trip. Short scheduled flights connect Arusha, the Serengeti and the southern parks with Zanzibar, and we arrange the transfers in between.',
           },
         ],
       },
@@ -274,6 +317,32 @@ export const infoPages: Record<string, PageContent> = {
         id: 'safety',
         heading: 'Safety',
         body: 'Follow your guide’s instructions around wildlife at all times and stay in the vehicle unless told it is safe. In towns, take normal precautions with valuables. Respect local customs, especially in Stone Town, where modest dress is appreciated.\n\nCheck your government’s current travel advice for Tanzania before you travel.',
+      },
+      // DRAFT (content pass, Dec 2026): general travel facts in our own words; see CONTENT_TODO.md.
+      {
+        id: 'getting-there',
+        heading: 'Getting there',
+        body: '[Draft] Most northern safaris and Kilimanjaro climbs start at Kilimanjaro International Airport (JRO), about an hour’s drive from Arusha. Southern safaris usually start in Dar es Salaam at Julius Nyerere International Airport (DAR), and Zanzibar has its own international airport, Abeid Amani Karume (ZNZ), close to Stone Town.\n\nScheduled light aircraft link Arusha, the Serengeti airstrips, the southern parks and Zanzibar, so a safari and a beach stay combine easily. We meet you at the airport and arrange every transfer in your itinerary.',
+      },
+      {
+        id: 'money',
+        heading: 'Money and tipping',
+        body: '[Draft] The local currency is the Tanzanian shilling (TZS). US dollars are widely accepted for tourist services; bring recent, clean and undamaged notes, as older or torn notes are often refused. Cash machines are found in Arusha, Moshi, Dar es Salaam and Stone Town, but not in the parks, and cards are not accepted everywhere.\n\nTipping is not compulsory, but it is customary on safari and on Kilimanjaro, and an important part of the income of guides, cooks and porters. Ask us for current guidelines when you book.',
+      },
+      {
+        id: 'climate',
+        heading: 'Climate and what to expect',
+        body: '[Draft] Tanzania is close to the equator, so days are warm all year. Altitude makes the biggest difference: Arusha, the Ngorongoro rim and the Kilimanjaro foothills are cool in the early morning and evening, while the coast and Zanzibar are warm and humid.\n\nThere are two rainy seasons: the short rains, roughly November to December, and the long rains, roughly March to May. Rain usually comes in afternoon showers rather than all day, and the landscapes are at their greenest.',
+      },
+      {
+        id: 'practical',
+        heading: 'Electricity, phones and internet',
+        body: '[Draft] Tanzania uses 230V electricity, mostly with British-style three-pin sockets (type G), and some type D sockets. Bring a universal adapter.\n\nMobile coverage is good in towns and along the main roads, but patchy in remote parts of the parks. Many lodges and camps offer Wi-Fi in their main areas, and a local SIM card is easy to buy with your passport.',
+      },
+      {
+        id: 'local-rules',
+        heading: 'Good to know before you go',
+        body: '[Draft] Plastic carrier bags are banned in Tanzania, including in your luggage, so pack with reusable bags. Flying a drone needs official permits, and drones are not allowed in the national parks without them.\n\nAlways ask before photographing people, and respect a refusal. A few words of Swahili, such as "jambo" (hello) and "asante" (thank you), are warmly received.',
       },
     ],
     links: [

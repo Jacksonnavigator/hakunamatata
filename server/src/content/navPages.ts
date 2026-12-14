@@ -68,6 +68,22 @@ export const navPages: Record<string, PageContent> = {
         heading: 'Beyond the familiar safari routes',
         body: 'We also believe that some of Tanzania’s most rewarding discoveries lie beyond the familiar safari routes. This is why we value opportunities to introduce our guests to lesser-explored destinations, local traditions, historical places and authentic encounters that reveal a deeper understanding of the country.',
       },
+      // DRAFT (content pass, Dec 2026): our own words; see CONTENT_TODO.md.
+      {
+        id: 'parks',
+        heading: 'The parks of the south',
+        body: '[Draft] Nyerere National Park, created from the northern part of the Selous Game Reserve, is one of the largest protected areas in Africa. The Rufiji River and its lakes make it ideal for boat safaris, alongside game drives and guided walks.\n\nRuaha National Park is known for its big lion prides, large elephant herds and rugged baobab landscapes along the Great Ruaha River. Mikumi, the closest of the southern parks to Dar es Salaam, has open plains that are good for a short safari, and the forested Udzungwa Mountains next door are a destination for hikers and primate lovers.',
+      },
+      {
+        id: 'when',
+        heading: 'When to go',
+        body: '[Draft] The dry season, roughly June to October, is the best time for game viewing in the south, as wildlife gathers along the rivers. Some camps close during the long rains, around April and May.',
+      },
+      {
+        id: 'getting-there',
+        heading: 'Getting there',
+        body: '[Draft] Southern safaris usually start in Dar es Salaam. Light aircraft fly to airstrips in Nyerere and Ruaha, and Mikumi is reachable by road. The south combines easily with a few days on Zanzibar.',
+      },
     ],
     isPlaceholder: true,
   },

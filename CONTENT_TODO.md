@@ -223,6 +223,17 @@ Loaded word for word from `content/client/*.md` into the Page table (editable in
       or third-party photos of Hadzabe or Datoga people.
 - [ ] Photos for /about, /our-story, /responsible-tourism and /camping-safaris (SVG placeholders for now).
 - [ ] /about: the "Our team" cards remain placeholders until names, roles and photos are supplied.
+
+### Content pass, December 2026 (DRAFT, our own words, general travel facts)
+
+- [ ] /travel-info: new sections Getting there, Money and tipping, Climate, Electricity/phones/internet,
+      Good to know (plastic bag ban, drones, photographing people, Swahili greetings).
+- [ ] /faq: new questions on best time, a safari day, luggage limits, clothing, malaria/vaccinations,
+      safety, Zanzibar combinations, best time to climb, altitude sickness, porters.
+- [ ] /zanzibar: new sections Spice farm, Prison Island, When to go, Getting there.
+- [ ] /southern-circuit: new sections The parks of the south, When to go, Getting there.
+- [ ] Client's own words reused (no review needed for wording, only placement): Northern/Southern
+      Circuit, Tailor-made, Our Guides, Why Us, FAQ Camping safaris and Cultural experiences groups.
 ## Noindex until confirmed
 
 Pages listed here (a backticked path per list item) are still built, but carry `noindex` and are left out

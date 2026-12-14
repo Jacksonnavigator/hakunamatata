@@ -32,7 +32,7 @@ export default function ZanzibarPage() {
                   {s.image && (
                     <Img src={s.image} alt="" className={`aspect-[4/3] w-full rounded-3xl ${i % 2 ? 'md:order-2' : ''}`} />
                   )}
-                  <div>
+                  <div className={s.image ? '' : 'max-w-3xl md:col-span-2'}>
                     <h2 id={`h-${s.id}`} className="text-3xl md:text-4xl">
                       {s.heading}
                     </h2>
