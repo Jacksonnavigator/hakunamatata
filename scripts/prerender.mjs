@@ -86,7 +86,7 @@ function inject(template, { head, html, path, state, overlay, noindexRoute }) {
 }
 
 /** Currency symbols with amounts, USD, and "from <amount>" prices (the same rule as scripts/check-pages.mjs). */
-const MONEY = /[$€£]\s?\d|\bUSD\b|US\$|\bUS dollars?\b|\b(?:starts? from|from)\s*(?:US)?\$?\s?\d[\d,]*\s*(?:per person|pp\b)/i;
+const MONEY = /[$€£]\s?\d|\bUSD\b|US\$|\b(?:US dollars?\s*\d|\d[\d,.]*\s*US dollars?)\b|\b(?:starts? from|from)\s*(?:US)?\$?\s?\d[\d,]*\s*(?:per person|pp\b)/i;
 const PRICE_FIELDS = /"(fromPriceUsd|priceConfirmed|pricePerPersonDayUsd|totalEstimateUsd|depositUsd|depositPercent|estimate|estimateLowUsd|estimateHighUsd|bankTransfer|cardPayments|offers|price|priceCurrency)"\s*:/;
 
 /** Price scan of a written HTML file: visible text, head tags, JSON-LD and the embedded data. */

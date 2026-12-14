@@ -24,7 +24,7 @@ mkdirSync(outDir, { recursive: true });
 
 const showPrices = (await fetch(`${base}/api/site`).then((r) => r.json())).data.showPrices === true;
 /** Currency symbols with amounts, USD, and "from <amount>" prices (same rule as check-pages). */
-const MONEY = /[$€£]\s?\d|\bUSD\b|US\$|\bUS dollars?\b|\b(?:starts? from|from)\s*(?:US)?\$?\s?\d[\d,]*\s*(?:per person|pp\b)/i;
+const MONEY = /[$€£]\s?\d|\bUSD\b|US\$|\b(?:US dollars?\s*\d|\d[\d,.]*\s*US dollars?)\b|\b(?:starts? from|from)\s*(?:US)?\$?\s?\d[\d,]*\s*(?:per person|pp\b)/i;
 const moneyIn = (text) => text.match(MONEY)?.[0] ?? null;
 const run = Date.now().toString(36);
 const emails = { plan: `e2e-plan-${run}@example.test`, bot: `e2e-bot-${run}@example.test`, booking: `e2e-booking-${run}@example.test` };
