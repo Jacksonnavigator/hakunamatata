@@ -25,7 +25,7 @@ export function ContactDetails({ info }: { info: SiteInfo }) {
         <li className="flex gap-3">
           <Mail aria-hidden="true" className="mt-1 shrink-0 text-acacia-700" size={20} />
           <div>
-            <p className="text-sm font-semibold text-ink-900">Email</p>
+            <p className="text-sm font-semibold text-ink-900">{info.operationsEmail ? 'Trip enquiries and bookings' : 'Email'}</p>
             {info.email ? (
               <a href={`mailto:${info.email}`} className="break-all text-earth-700 underline">
                 {info.email}
@@ -33,6 +33,17 @@ export function ContactDetails({ info }: { info: SiteInfo }) {
             ) : (
               <Pending what="Email address" />
             )}
+          </div>
+        </li>
+        )}
+        {info.operationsEmail && (
+        <li className="flex gap-3">
+          <Mail aria-hidden="true" className="mt-1 shrink-0 text-acacia-700" size={20} />
+          <div>
+            <p className="text-sm font-semibold text-ink-900">Operations: confirmed trips and on-trip support</p>
+            <a href={`mailto:${info.operationsEmail}`} className="break-all text-earth-700 underline">
+              {info.operationsEmail}
+            </a>
           </div>
         </li>
         )}

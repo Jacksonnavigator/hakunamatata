@@ -38,6 +38,8 @@ const schema = z.object({
   // Public contact details. Unset values show a "to be confirmed" label while SHOW_DRAFT_LABELS is on;
   // otherwise the line or tile is left out.
   CONTACT_EMAIL: z.string().optional(),
+  /** Operations: guests with a confirmed trip and on-trip support. Shown on Contact and in the footer. */
+  OPERATIONS_EMAIL: z.string().optional(),
   CONTACT_PHONE: z.string().optional(),
   /** International format, digits only or with + and spaces, e.g. +255 700 000 000 */
   WHATSAPP_NUMBER: z.string().optional(),

@@ -45,6 +45,7 @@ export function siteInfo(env: Env) {
   };
   return {
     email: clean(env.CONTACT_EMAIL),
+    operationsEmail: clean(env.OPERATIONS_EMAIL),
     phone: clean(env.CONTACT_PHONE),
     whatsapp: whatsappDigits(env.WHATSAPP_NUMBER),
     emergencyPhone: clean(env.EMERGENCY_PHONE),

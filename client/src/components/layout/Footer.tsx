@@ -30,6 +30,8 @@ export function Footer() {
   const contactLines: { key: string; content: ReactNode }[] = [];
   if (info?.email || labels)
     contactLines.push({ key: 'email', content: <>{icon(Mail)}{info?.email ? <a href={`mailto:${info.email}`} className="break-all text-sand-50 underline">{info.email}</a> : <TBC>Email address to be confirmed</TBC>}</> });
+  if (info?.operationsEmail)
+    contactLines.push({ key: 'ops-email', content: <>{icon(Mail)}<span><a href={`mailto:${info.operationsEmail}`} className="break-all text-sand-50 underline">{info.operationsEmail}</a> <span className="text-sand-200">(operations)</span></span></> });
   if (info?.phone || labels)
     contactLines.push({ key: 'phone', content: <>{icon(Phone)}{info?.phone ? <a href={tel(info.phone)} className="text-sand-50 underline">{info.phone}</a> : <TBC>Phone number to be confirmed</TBC>}</> });
   if (info?.emergencyPhone || labels)

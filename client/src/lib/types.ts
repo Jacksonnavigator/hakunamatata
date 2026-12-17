@@ -216,6 +216,8 @@ export interface Office {
 /** Contact details from server env vars; null = not set yet (show a placeholder). */
 export interface SiteInfo {
   email: string | null;
+  /** Operations address for confirmed trips and on-trip support; null = not set. */
+  operationsEmail?: string | null;
   phone: string | null;
   whatsapp: string | null;
   emergencyPhone: string | null;
