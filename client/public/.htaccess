@@ -1,0 +1,40 @@
+# Apache settings for the static site (cPanel / shared hosting). Copied into the build as-is.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Send everything over HTTPS, on the main domain without www.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://hakunamatata-tanzania.com%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Compress text files (HTML, CSS, JavaScript, SVG, fonts listed below) before sending them.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/avif .avif
+  AddType font/woff2 .woff2
+</IfModule>
+
+# Caching: the browser keeps files so a reload or the next page opens instantly.
+<IfModule mod_headers.c>
+  # HTML: always check for a newer version (cheap; unchanged pages are not downloaded again).
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Scripts and styles have a content hash in their name, so they can be kept for a year.
+  <FilesMatch "^.+-[A-Za-z0-9_-]{8,}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Photos, icons and fonts: kept for 30 days.
+  <FilesMatch "\.(jpg|jpeg|png|webp|avif|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
