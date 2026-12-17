@@ -221,6 +221,9 @@ export interface SiteInfo {
   phone: string | null;
   whatsapp: string | null;
   emergencyPhone: string | null;
+  /** Every number when several are set; the first equals `phone` / `emergencyPhone`. */
+  phones?: string[];
+  emergencyPhones?: string[];
   /** Social handles without @ */
   instagram: string | null;
   youtube: string | null;
@@ -241,6 +244,7 @@ export interface SiteInfo {
 /** Registration details are null until confirmed (labelled in development, left out otherwise). */
 export interface CompanyInfo {
   tradingName: string;
+  legalName?: string;
   registrationNumber: string | null;
   tin: string | null;
   licence: string | null;

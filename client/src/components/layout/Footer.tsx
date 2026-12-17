@@ -25,6 +25,13 @@ export function Footer() {
   const showPrices = info?.showPrices === true;
   const labels = info?.showDraftLabels === true;
   const tel = (n: string) => `tel:${n.replace(/[^\d+]/g, '')}`;
+  const phoneLinks = (numbers: string[]) =>
+    numbers.map((n, i) => (
+      <span key={n}>
+        {i > 0 && <span className="px-1.5 text-sand-300">|</span>}
+        <a href={tel(n)} className="whitespace-nowrap text-sand-50 underline">{n}</a>
+      </span>
+    ));
   const icon = (I: typeof Mail) => <I aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-sunset-300" />;
   const addressed = (info?.offices ?? []).filter((o) => o.address);
   const contactLines: { key: string; content: ReactNode }[] = [];
@@ -33,7 +40,7 @@ export function Footer() {
   if (info?.operationsEmail)
     contactLines.push({ key: 'ops-email', content: <>{icon(Mail)}<span><a href={`mailto:${info.operationsEmail}`} className="break-all text-sand-50 underline">{info.operationsEmail}</a> <span className="text-sand-200">(operations)</span></span></> });
   if (info?.phone || labels)
-    contactLines.push({ key: 'phone', content: <>{icon(Phone)}{info?.phone ? <a href={tel(info.phone)} className="text-sand-50 underline">{info.phone}</a> : <TBC>Phone number to be confirmed</TBC>}</> });
+    contactLines.push({ key: 'phone', content: <>{icon(Phone)}{info?.phone ? <span>{phoneLinks(info.phones?.length ? info.phones : [info.phone])}</span> : <TBC>Phone number to be confirmed</TBC>}</> });
   if (info?.emergencyPhone || labels)
     contactLines.push({
       key: 'emergency',
@@ -42,7 +49,7 @@ export function Footer() {
           {icon(Siren)}
           <span>
             <span className="text-sand-200">Emergency (travellers on a trip): </span>
-            {info?.emergencyPhone ? <a href={tel(info.emergencyPhone)} className="text-sand-50 underline">{info.emergencyPhone}</a> : <TBC>Emergency number to be confirmed</TBC>}
+            {info?.emergencyPhone ? phoneLinks(info.emergencyPhones?.length ? info.emergencyPhones : [info.emergencyPhone]) : <TBC>Emergency number to be confirmed</TBC>}
           </span>
         </>
       ),

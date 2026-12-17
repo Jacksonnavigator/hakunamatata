@@ -8,6 +8,9 @@ import { publicReviewFilter } from './testimonials.ts';
 
 const clean = (v: string | undefined) => (v && v.trim() ? v.trim() : null);
 
+/** Several values in one env var, separated by |, comma or semicolon (e.g. two phone numbers). */
+const list = (v: string | undefined) => (clean(v) ?? '').split(/\s*[|,;]\s*/).filter(Boolean);
+
 /** Digits only (wa.me format), or null if unset or implausible. */
 export function whatsappDigits(raw: string | undefined): string | null {
   const digits = (raw ?? '').replace(/[^\d]/g, '');
@@ -46,9 +49,12 @@ export function siteInfo(env: Env) {
   return {
     email: clean(env.CONTACT_EMAIL),
     operationsEmail: clean(env.OPERATIONS_EMAIL),
-    phone: clean(env.CONTACT_PHONE),
+    /** The main number (call tiles, structured data); `phones` lists every number. */
+    phone: list(env.CONTACT_PHONE)[0] ?? null,
+    phones: list(env.CONTACT_PHONE),
     whatsapp: whatsappDigits(env.WHATSAPP_NUMBER),
-    emergencyPhone: clean(env.EMERGENCY_PHONE),
+    emergencyPhone: list(env.EMERGENCY_PHONE)[0] ?? null,
+    emergencyPhones: list(env.EMERGENCY_PHONE),
     instagram: handle(env.INSTAGRAM_HANDLE),
     youtube: handle(env.YOUTUBE_HANDLE),
     facebook: facebookUrl(env.FACEBOOK_URL),
@@ -65,6 +71,8 @@ export function siteInfo(env: Env) {
     company: {
       // Official trading name, confirmed by the client.
       tradingName: 'HAKUNA MATATA TANZANIA',
+      // Registered company name, from the client's contact sheet (December 2026).
+      legalName: 'HAKUNA MATATA TANZANIA LIMITED',
       registrationNumber: clean(env.COMPANY_REGISTRATION_NUMBER),
       tin: clean(env.COMPANY_TIN),
       licence: clean(env.TOUR_OPERATOR_LICENCE),

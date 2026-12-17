@@ -20,6 +20,12 @@ export function CompanyDetails({ company, tone = 'light', labels = false }: { co
         <dt>Trading name:</dt>
         <dd className="font-semibold">{company?.tradingName ?? 'HAKUNA MATATA TANZANIA'}</dd>
       </div>
+      {company?.legalName && (
+        <div className="flex gap-1.5">
+          <dt>Company:</dt>
+          <dd>{company.legalName}</dd>
+        </div>
+      )}
       {rows
         .filter(([, value]) => value || labels)
         .map(([label, value]) => (
