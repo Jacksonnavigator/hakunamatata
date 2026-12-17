@@ -4,6 +4,7 @@
 // Team members are placeholders: never invent names or biographies.
 import type { PageContent } from './pages.ts';
 import { whyUs } from './brand.ts';
+import { clientFaqGroups } from './clientFaq.ts';
 
 const placeholderMember = (role: string) => ({
   name: 'Team member to be confirmed',
@@ -116,7 +117,9 @@ export const infoPages: Record<string, PageContent> = {
     heroImage: '/images/pages/faq.svg',
     features: [],
     sections: [],
+    // The client's own FAQ first (clientFaq.ts), then booking, camping, culture and Kilimanjaro.
     faqGroups: [
+      ...clientFaqGroups,
       {
         id: 'booking',
         topic: 'Booking and payments',
@@ -137,41 +140,6 @@ export const infoPages: Record<string, PageContent> = {
             question: 'Are park fees included?',
             // DRAFT wording (client feedback pass, see CONTENT_TODO.md).
             answer: 'Park and concession fees are itemised in your quote, so you can see exactly what is included.',
-          },
-        ],
-      },
-      {
-        id: 'safari',
-        topic: 'On safari',
-        items: [
-          {
-            question: 'What vehicles do you use?',
-            answer: 'Extended 7-seater Land Cruisers with pop-up roofs, so everyone has a window seat, plus charging, Wi-Fi and a chilled fridge.',
-          },
-          {
-            question: 'Who will guide us?',
-            answer: 'Full-time Tanzanian naturalist guides with 8 to 15+ years in the field, trained in wilderness first aid.',
-          },
-          {
-            question: 'Can I travel with children?',
-            answer: '[Draft] Yes, many of our trips suit families. Tell us your children’s ages and we will recommend suitable parks and lodges.',
-          },
-          // DRAFT (content pass, Dec 2026); see CONTENT_TODO.md.
-          {
-            question: 'When is the best time for a safari?',
-            answer: '[Draft] Wildlife can be seen all year. The long dry season, roughly June to October, is the classic time, as animals gather near water. January and February bring the calving season in the southern Serengeti. The long rains, around April and May, mean greener landscapes and fewer visitors.',
-          },
-          {
-            question: 'What does a typical safari day look like?',
-            answer: '[Draft] Most days start early, when animals are most active, with breakfast at the lodge or camp. Depending on your itinerary you may spend the whole day out with a picnic lunch, or return for lunch and a rest before an afternoon game drive. You are back at your accommodation before sunset, as park rules require.',
-          },
-          {
-            question: 'How much luggage can I bring?',
-            answer: '[Draft] Soft-sided bags are best, as they fit safari vehicles easily. If your itinerary includes light-aircraft flights, the airlines set strict weight limits, often around 15 kg per person including hand luggage. We confirm the limit for your flights when we send your itinerary.',
-          },
-          {
-            question: 'What should I wear on safari?',
-            answer: '[Draft] Comfortable, neutral-coloured clothing in layers, a warm fleece for early mornings, a sun hat and good sunglasses. Avoid camouflage patterns, which are not appropriate for civilians in Tanzania.',
           },
         ],
       },
@@ -249,33 +217,6 @@ export const infoPages: Record<string, PageContent> = {
           {
             question: 'Who carries my luggage on the mountain?',
             answer: '[Draft] Porters carry your main bag, the tents, food and cooking equipment. You carry a daypack with water, snacks, rain gear and the layers you need during the day. Porters’ loads are weighed to keep them within the official limits.',
-          },
-        ],
-      },
-      {
-        id: 'travel',
-        topic: 'Travel and safety',
-        items: [
-          {
-            question: 'Do I need a visa?',
-            answer: 'Most visitors need a visa. Rules change, so check the official Tanzania immigration website before you travel. See our Travel Info page for links.',
-          },
-          {
-            question: 'Is medical evacuation cover included?',
-            answer: 'AMREF Flying Doctors cover is included. You still need your own comprehensive travel insurance.',
-          },
-          // DRAFT (content pass, Dec 2026); see CONTENT_TODO.md.
-          {
-            question: 'Do I need malaria tablets or vaccinations?',
-            answer: '[Draft] Malaria is present in much of Tanzania, so speak to a travel health clinic or your doctor several weeks before you travel. A yellow fever certificate may be required if you arrive from, or transit through, a country with a risk of yellow fever. Check the official health advice for your route.',
-          },
-          {
-            question: 'Is Tanzania safe to visit?',
-            answer: '[Draft] Tanzania welcomes many visitors each year, and most trips pass without problems. On safari, your guide keeps you safe around wildlife. In towns, take normal precautions with valuables and avoid walking alone at night. Check your government’s current travel advice before you travel.',
-          },
-          {
-            question: 'Can I combine a safari with Zanzibar?',
-            answer: '[Draft] Yes, and it is one of the most popular ways to end a trip. Short scheduled flights connect Arusha, the Serengeti and the southern parks with Zanzibar, and we arrange the transfers in between.',
           },
         ],
       },

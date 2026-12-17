@@ -43,7 +43,7 @@ export function travelAgencyJsonLd(info: SiteInfo | undefined): JsonLdObject {
     '@id': organizationId(),
     name: site.name,
     url: absoluteUrl('/'),
-    logo: absoluteUrl('/favicon.svg'),
+    logo: absoluteUrl('/brand/logo.png'),
     description: site.tagline,
     areaServed: { '@type': 'Country', name: 'Tanzania' },
     ...(info?.email ? { email: info.email } : {}),

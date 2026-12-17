@@ -39,6 +39,7 @@ export const livePatterns = [
   '/camping-safaris',
   '/cultural-experiences',
   '/peoples-of-tanzania',
+  '/explore-tanzania',
 ] as const;
 
 export function isLive(to: string): boolean {

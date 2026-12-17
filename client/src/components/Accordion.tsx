@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { paragraphs } from '@/lib/format';
 
 interface Item {
   question: string;
@@ -43,8 +44,10 @@ export function Accordion({ id, items, headingLevel = 3 }: { id: string; items: 
                 <ChevronDown aria-hidden="true" size={20} className={`shrink-0 transition-transform ${expanded ? 'rotate-180' : ''}`} />
               </button>
             </H>
-            <div id={panel} role="region" aria-labelledby={btn} hidden={!expanded} className="px-5 pb-5 text-ink-700">
-              {item.answer}
+            <div id={panel} role="region" aria-labelledby={btn} hidden={!expanded} className="space-y-3 px-5 pb-5 text-ink-700">
+              {paragraphs(item.answer).map((p, j) => (
+                <p key={j}>{p}</p>
+              ))}
             </div>
           </div>
         );

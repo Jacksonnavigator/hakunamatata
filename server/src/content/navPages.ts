@@ -2,6 +2,7 @@
 // fleet, guides, AMREF cover, 22 parks); everything else is marked [Draft] and listed in CONTENT_TODO.md.
 // Our Story, Responsible Tourism, Camping Safaris and Cultural Experiences are placeholders: their
 // text is the client's own, loaded verbatim in Part 3 from content/client/*.md.
+import { exploreTanzaniaPage } from './exploreTanzania.ts';
 import type { PageContent } from './pages.ts';
 
 const awaiting = (what: string): PageContent['sections'] => [
@@ -13,6 +14,7 @@ const awaiting = (what: string): PageContent['sections'] => [
 ];
 
 export const navPages: Record<string, PageContent> = {
+  'explore-tanzania': exploreTanzaniaPage,
   'northern-circuit': {
     slug: 'northern-circuit',
     metaTitle: 'Northern Circuit Safaris | Hakuna Matata Tanzania',

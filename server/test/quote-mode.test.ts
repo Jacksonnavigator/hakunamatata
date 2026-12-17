@@ -23,6 +23,18 @@ function expectNoPrices(label: string, body: unknown) {
   expect(json, `${label}: money text`).not.toMatch(MONEY);
 }
 
+/**
+ * The client's own FAQ answer on currency says US dollars are widely accepted: travel advice, not a
+ * price, and kept word for word. Only that one answer is left out of the scan; everything else is checked.
+ */
+const CURRENCY_QUESTION = 'What currency is used in Tanzania, and how much cash should I bring?';
+function withoutCurrencyAdvice(body: unknown): unknown {
+  const page = (body as { data?: { faqGroups?: { items: { question: string }[] }[] } }).data;
+  if (!page?.faqGroups) return body;
+  const faqGroups = page.faqGroups.map((g) => ({ ...g, items: g.items.filter((i) => i.question !== CURRENCY_QUESTION) }));
+  return { ...(body as object), data: { ...page, faqGroups } };
+}
+
 describe('quote mode: public API responses', () => {
   const PUBLIC_PATHS = [
     '/api/site',
@@ -61,7 +73,7 @@ describe('quote mode: public API responses', () => {
   it.each(PUBLIC_PATHS)('%s has no prices', async (path) => {
     const res = await get(path);
     expect(res.status, path).toBe(200);
-    expectNoPrices(path, res.body);
+    expectNoPrices(path, withoutCurrencyAdvice(res.body));
   });
 
   it('reports showPrices false and the confirmed trading name with registration placeholders', async () => {

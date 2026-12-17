@@ -248,6 +248,12 @@ Loaded word for word from `content/client/*.md` into the Page table (editable in
       heritage sites (Olduvai, Laetoli, Kondoa, Engaruka, Mto wa Mbu, Kilwa/Bagamoyo), four experience
       cards and "Visiting respectfully". Confirm which visits the client actually offers, and the claim
       that every visit is arranged and paid for with the community. Needs the client's own consented photos.
+- [x] /faq: the client's own FAQ (six groups, word for word, `server/src/content/clientFaq.ts`) replaces
+      the draft "On safari" and "Travel and safety" groups. Booking, Camping, Culture and Kilimanjaro remain.
+- [x] /explore-tanzania (new page, Parks menu and footer): the client's attractions directory by city and
+      town, word for word (`server/src/content/exploreTanzania.ts`). No photos yet.
+- [x] Logo: the client's logo (`client/public/brand/`): emblem in header and footer, browser and phone icons.
+- [x] Phone: +255 669 820 807 for calls and WhatsApp (`CONTACT_PHONE`, `WHATSAPP_NUMBER`).
 - [ ] /kilimanjaro: four new cards (When to climb, Fitness, Safety on the mountain, Combine with a safari).
 
 ## Noindex until confirmed

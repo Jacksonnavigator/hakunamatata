@@ -74,7 +74,7 @@ export const mainNav: NavItem[] = [
   { label: 'Safaris', to: '/safaris', mega: { links: safariLinks, cards: [] } },
   { label: 'Kilimanjaro', to: '/kilimanjaro', mega: { links: [{ label: 'Climbing Kilimanjaro', to: '/kilimanjaro' }, ...kiliRoutes], cards: [] } },
   { label: 'Zanzibar', to: '/zanzibar' },
-  { label: 'Parks', to: '/parks' },
+  { label: 'Parks', to: '/parks', mega: { links: [{ label: 'All national parks', to: '/parks' }, { label: 'Explore Tanzania by town', to: '/explore-tanzania' }], cards: [] } },
   { label: 'About Us', to: '/about', mega: { links: aboutLinks, cards: [] } },
   { label: 'Tailor-made', to: '/tailor-made' },
   { label: 'Blog', to: '/blog' },
@@ -105,6 +105,7 @@ export const footerNav: NavGroup[] = [
     links: [
       { label: 'Zanzibar', to: '/zanzibar' },
       { label: 'All national parks', to: '/parks' },
+      { label: 'Explore Tanzania', to: '/explore-tanzania' },
       { label: 'Serengeti', to: '/parks/serengeti' },
       { label: 'Ngorongoro Crater', to: '/parks/ngorongoro' },
       { label: 'Tarangire', to: '/parks/tarangire' },
