@@ -112,8 +112,8 @@ describe('SHOW_DRAFT_LABELS', () => {
   });
 
   it('with labels on (development), the drafts stay visible for the team', async () => {
-    const res = await appWithMailbox().api().get('/api/pages/our-guides');
-    expect(JSON.stringify(res.body)).toMatch(/\[Placeholder\]/);
+    const res = await appWithMailbox().api().get('/api/pages/tailor-made');
+    expect(JSON.stringify(res.body)).toMatch(/\[(Placeholder|Draft)\]/);
     expect(env.SHOW_DRAFT_LABELS).toBe(true);
   });
 });

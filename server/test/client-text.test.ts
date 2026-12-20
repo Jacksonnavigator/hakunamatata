@@ -14,6 +14,10 @@ const EXPECTED_WORDS: Record<ClientTextFile, number> = {
   'hadzabe-datoga': 712,
   'our-story': 750,
   'purpose-mission-vision': 708,
+  'our-safari-guides': 510,
+  'our-safari-vehicles': 527,
+  'private-safaris': 1543,
+  'luxury-safaris': 443,
 };
 
 /** Source as a reader sees it: "* " list markers are layout, not words; whitespace collapsed. */

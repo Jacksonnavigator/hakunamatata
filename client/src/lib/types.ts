@@ -173,6 +173,16 @@ export interface HomeBlocks {
   stories: { heading: string; intro: string };
   social: { heading: string; intro: string };
   closing: { heading: string };
+  /** The client's home page text, word for word. */
+  story?: HomeStory;
+}
+
+export interface HomeStory {
+  heading: string;
+  paragraphs: string[];
+  tagline: string;
+  sections: { heading: string; to?: string; body: string[] }[];
+  closing: string;
 }
 
 export interface BlogPostSummary {

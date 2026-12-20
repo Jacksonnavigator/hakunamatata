@@ -47,8 +47,7 @@ export const defaultInclusions = [
   'All TANAPA, Ngorongoro and concession fees, itemised in your quote',
   'Extended 7-seater Land Cruiser with guaranteed window seat and pop-up roof',
   'Full-time Tanzanian naturalist guide',
-  'AMREF Flying Doctors evacuation cover',
-  'Onboard Wi-Fi, 220V/USB charging and chilled fridge',
+  'Charging points and a safari refrigerator on board',
   'Airport transfers', // TODO: confirm with client
   'Accommodation and meals as listed', // TODO: confirm with client
 ];
@@ -64,7 +63,7 @@ export const defaultFaqs = [
   { question: 'Are park fees included in the price?',
     answer: 'Yes. All TANAPA, Ngorongoro and concession fees, plus any bush flights, are itemised in your quote, so you can see exactly what is included.' },
   { question: 'What vehicle will we travel in?',
-    answer: 'An extended 7-seater Land Cruiser with a guaranteed window seat for every traveller, pop-up roof, 220V/USB charging, onboard Wi-Fi and a chilled fridge.' },
+    answer: 'An extended 7-seater Land Cruiser with a guaranteed window seat for every traveller, pop-up roof, large sliding windows, charging points and a safari refrigerator.' },
   { question: 'Who will guide us?',
     answer: 'A full-time Tanzanian naturalist guide with 8 to 15+ years of experience, trained in wilderness first aid. English as standard; French, Spanish, German or Italian on request.' },
 ];

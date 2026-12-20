@@ -27,8 +27,10 @@
    secondary ink-700 on sand-50 9.7:1, headings acacia-900 on sand-50 12.9:1, sand-50 on acacia-800 9.7:1. */@theme {
   /* Client palette (2026-12-11): yellowish-brown throughout. Light ochre/khaki backgrounds,
      deep brown for dark sections and headings (the "acacia" names are kept so no class changes). */
-  --color-sand-50: #f4e7c9;
-  --color-sand-100: #ecd9ad;
+  /* Client request (2026-12-20): white background across the whole site. sand-50 (page, header,
+     badges) is pure white; sand-100 (cards, bands) a very light warm off-white so they stay visible. */
+  --color-sand-50: #ffffff;
+  --color-sand-100: #f7f2e8;
   --color-sand-200: #dfc48e;
   --color-sand-300: #cdaa6c;
 

@@ -18,7 +18,7 @@ export const trustFacts = [
  * (CONTENT_TODO.md); no other organisation's logos are used.
  */
 export const credentials = [
-  { id: 'amref', name: 'AMREF Flying Doctors', detail: 'Evacuation cover on every trip' },
+  { id: 'support', name: '24/7 support', detail: 'Operations team on call during your trip' },
   { id: 'tanapa', name: 'TANAPA', detail: 'Tanzania National Parks partner' },
   { id: 'tato', name: 'TATO', detail: 'Tanzania Association of Tour Operators member' },
   { id: 'tripadvisor', name: 'TripAdvisor', detail: 'Certificate of Excellence' },

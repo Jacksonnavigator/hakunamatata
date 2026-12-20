@@ -55,6 +55,8 @@ const safariLinks: NavLink[] = [
   { label: 'Northern Circuit', to: '/northern-circuit' },
   { label: 'Southern Circuit', to: '/southern-circuit' },
   { label: 'Day Trips', to: DAY_TRIPS_PATH, dynamic: 'day-trips' },
+  { label: 'Private Safaris', to: '/private-safaris' },
+  { label: 'Luxury Safaris', to: '/luxury-safaris' },
   { label: 'Camping Safaris', to: '/camping-safaris' },
   { label: 'Cultural Experiences', to: '/cultural-experiences' },
   { label: 'Peoples of Tanzania', to: '/peoples-of-tanzania' },

@@ -117,7 +117,7 @@ See our Cancellation Policy.
 
 ## Travel documents and insurance
 - You are responsible for valid passports, visas and any required health certificates.
-- Comprehensive travel insurance is required. AMREF Flying Doctors cover is included in our trips.
+- Comprehensive travel insurance is required. Please confirm that it includes emergency medical evacuation.
 
 ## Liability
 [Liability terms to be confirmed after legal review.]

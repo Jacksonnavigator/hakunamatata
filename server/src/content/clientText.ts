@@ -22,6 +22,11 @@ export const CLIENT_TEXT_FILES = {
   'purpose-mission-vision': 'responsible-tourism',
   'hadzabe-datoga': 'cultural-experiences',
   'camping-safaris': 'camping-safaris',
+  // December 2026 documents from the client.
+  'our-safari-guides': 'our-guides',
+  'our-safari-vehicles': 'our-safari-vehicles',
+  'private-safaris': 'private-safaris',
+  'luxury-safaris': 'luxury-safaris',
 } as const;
 
 export type ClientTextFile = keyof typeof CLIENT_TEXT_FILES;
@@ -32,6 +37,10 @@ const EXTRA_HEADINGS = new Set([
   'Rooted in Tanzania. Driven by Purpose. Inspired by Discovery.',
   'Travel With Purpose. Leave a Positive Legacy.',
   'Our Identity. Our Promise.',
+  'Knowledgeable. Experienced. Passionate. Proudly Tanzanian.',
+  'Built for the African Wild. Designed Around Your Comfort.',
+  'Your Journey. Your Pace. Your Tanzania.',
+  'Experience Tanzania in Exceptional Comfort and Style',
 ]);
 
 export const clientTextDir = new URL('../../../content/client/', import.meta.url);

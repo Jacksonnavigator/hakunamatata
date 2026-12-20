@@ -101,7 +101,7 @@ export const navPages: Record<string, PageContent> = {
       { title: 'Full-time naturalists', body: 'Our guides work with us full time and are Tanzanian naturalists.' },
       { title: '8 to 15+ years', body: 'Between 8 and more than 15 years of guiding experience in the field.' },
       { title: 'Wilderness first aid', body: 'Every guide is trained in wilderness first aid.' },
-      { title: 'AMREF Flying Doctors', body: 'Evacuation cover with AMREF Flying Doctors is included on every trip.' },
+      { title: 'First aid', body: 'Our guides are trained in first aid and carry a first-aid kit.' },
     ],
     sections: [
       // The client's own words (content/client/about-us.md, camping-safaris.md).
@@ -126,7 +126,7 @@ export const navPages: Record<string, PageContent> = {
   'our-safari-vehicles': {
     slug: 'our-safari-vehicles',
     metaTitle: 'Our Safari Vehicles | Hakuna Matata Tanzania',
-    metaDescription: 'Extended 7-seater Land Cruisers with pop-up roofs, a window seat for everyone, charging, Wi-Fi and a chilled fridge.',
+    metaDescription: 'Extended 7-seater Land Cruisers with pop-up roofs, a window seat for everyone, charging points and a safari refrigerator.',
     eyebrow: 'About us',
     title: 'Our safari vehicles',
     intro: 'Extended 7-seater Land Cruisers, built for game viewing.',
@@ -134,8 +134,8 @@ export const navPages: Record<string, PageContent> = {
     features: [
       { title: 'A window seat for everyone', body: 'Extended 7-seater Land Cruisers, so every guest sits by a window.' },
       { title: 'Pop-up roofs', body: 'Stand up for open views and photography.' },
-      { title: 'Charging and Wi-Fi', body: 'Charging points and Wi-Fi on board.' },
-      { title: 'A chilled fridge', body: 'Cold drinks between game drives.' },
+      { title: 'Charging points', body: 'Charge cameras, phones and other devices on board.' },
+      { title: 'Safari refrigerator', body: 'Keeps drinking water and refreshments cool.' },
     ],
     sections: [
       {
@@ -146,12 +146,12 @@ export const navPages: Record<string, PageContent> = {
       {
         id: 'on-board',
         heading: 'On board',
-        body: '[Draft] Every vehicle carries charging points for cameras and phones, on-board Wi-Fi where there is mobile signal, a cool box or fridge for drinks, binoculars, a first-aid kit and a radio to stay in touch with other guides about sightings. Bottled water is provided throughout the day.',
+        body: '[Draft] Every vehicle carries charging points for cameras and phones, a safari refrigerator for drinks, binoculars, a first-aid kit and a radio to stay in touch with other guides about sightings. Bottled water is provided throughout the day.',
       },
       {
         id: 'safety',
         heading: 'Safety and maintenance',
-        body: '[Draft] Vehicles are serviced between safaris and checked every morning by your guide, who is also a trained driver-mechanic. Each one carries spare tyres, recovery equipment and a first-aid kit, and every guest is covered by the AMREF Flying Doctors evacuation service.\n\nWe keep group sizes small: a private safari has the vehicle to itself, and you will never share it with more than seven guests.',
+        body: '[Draft] Vehicles are serviced between safaris and checked every morning by your guide, who is also a trained driver-mechanic. Each one carries spare tyres, recovery equipment and a first-aid kit.\n\nWe keep group sizes small: a private safari has the vehicle to itself, and you will never share it with more than seven guests.',
       },
       {
         id: 'photos',
@@ -247,6 +247,32 @@ export const navPages: Record<string, PageContent> = {
       "Datoga blacksmith or homestead visit (the client's own consented photo)",
     ],
     isPlaceholder: true,
+  },
+  'private-safaris': {
+    slug: 'private-safaris',
+    metaTitle: 'Private Safaris in Tanzania | Hakuna Matata Tanzania',
+    metaDescription: '',
+    eyebrow: 'Safaris',
+    title: 'Private Safaris in Tanzania',
+    intro: "Your Journey. Your Pace. Your Tanzania.",
+    heroImage: '/images/pages/safaris.svg',
+    features: [],
+    // Title, meta description and body come from the client's text (content/client/private-safaris.md).
+    sections: awaiting('The client text'),
+    isPlaceholder: false,
+  },
+  'luxury-safaris': {
+    slug: 'luxury-safaris',
+    metaTitle: 'Tanzania Luxury Safaris | Hakuna Matata Tanzania',
+    metaDescription: '',
+    eyebrow: 'Safaris',
+    title: 'Tanzania Luxury Safaris',
+    intro: "Experience Tanzania in Exceptional Comfort and Style",
+    heroImage: '/images/pages/tailor-made.svg',
+    features: [],
+    // Title, meta description and body come from the client's text (content/client/luxury-safaris.md).
+    sections: awaiting('The client text'),
+    isPlaceholder: false,
   },
   // DRAFT, our own words from general, stable facts (content pass, December 2026). No photos of people
   // except the client's own consented images. Listed in CONTENT_TODO.md.

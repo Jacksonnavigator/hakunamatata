@@ -58,7 +58,7 @@ export const infoPages: Record<string, PageContent> = {
       {
         id: 'vehicles',
         heading: 'Vehicles built for game viewing',
-        body: 'Extended 7-seater Land Cruisers with pop-up roofs, so everyone has a window seat. Charging points, Wi-Fi and a chilled fridge on board.',
+        body: 'Extended 7-seater Land Cruisers with pop-up roofs, so everyone has a window seat. Charging points and a safari refrigerator on board.',
       },
       {
         id: 'guides',
@@ -69,7 +69,7 @@ export const infoPages: Record<string, PageContent> = {
         id: 'pricing',
         // DRAFT wording (client feedback pass, see CONTENT_TODO.md).
         heading: 'Itemised quotes',
-        body: 'Every tailored quote lists park and concession fees line by line, so you can see exactly what is included. AMREF Flying Doctors cover is included.',
+        body: 'Every tailored quote lists park and concession fees line by line, so you can see exactly what is included.',
       },
       {
         id: 'coverage',
