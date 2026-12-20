@@ -41,7 +41,8 @@ export function Footer() {
     contactLines.push({ key: 'ops-email', content: <>{icon(Mail)}<span><a href={`mailto:${info.operationsEmail}`} className="break-all text-sand-50 underline">{info.operationsEmail}</a> <span className="text-sand-200">(operations)</span></span></> });
   if (info?.phone || labels)
     contactLines.push({ key: 'phone', content: <>{icon(Phone)}{info?.phone ? <span>{phoneLinks(info.phones?.length ? info.phones : [info.phone])}</span> : <TBC>Phone number to be confirmed</TBC>}</> });
-  if (info?.emergencyPhone || labels)
+  const samePhones = (info?.emergencyPhones ?? []).join() === (info?.phones ?? []).join();
+  if ((info?.emergencyPhone && !samePhones) || (labels && !info?.emergencyPhone))
     contactLines.push({
       key: 'emergency',
       content: (
@@ -54,7 +55,7 @@ export function Footer() {
         </>
       ),
     });
-  if (addressed.length > 0 || (labels && info))
+  if (addressed.length > 1 || (labels && info))
     contactLines.push({
       key: 'offices',
       content: (
@@ -97,7 +98,7 @@ export function Footer() {
       </div>
 
       {/* Sitemap columns; accordions below md (links stay in the DOM, so they remain crawlable) */}
-      <div className="container-page py-4 md:grid md:grid-cols-3 md:gap-10 md:py-12 lg:grid-cols-5">
+      <div className="container-page py-4 md:grid md:grid-cols-4 md:gap-10 md:py-10">
         {columns.map((group, i) => (
           <FooterColumn key={group.heading} heading={group.heading} id={`footer-col-${i}`}>
             <ul className="space-y-2.5">
@@ -146,7 +147,7 @@ export function Footer() {
       <div className="border-t border-sand-50/10">
         <div className="container-page flex flex-col gap-3 py-6 text-sm text-sand-200 lg:flex-row lg:items-center lg:justify-between">
           <p>
-            © {year} {info?.company.tradingName ?? site.name}
+            © {year} {info?.company.legalName ?? info?.company.tradingName ?? site.name}{info?.company.registeredAddress ? ` · ${info.company.registeredAddress}` : ''}
           </p>
           <nav aria-label="Policies">
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
@@ -161,9 +162,11 @@ export function Footer() {
           </nav>
           {showPrices && <p>{site.pricingNote}</p>}
         </div>
-        <div className="container-page pb-6 text-[0.8125rem] text-sand-200">
-          <CompanyDetails company={info?.company} tone="dark" labels={labels} />
-        </div>
+        {labels && (
+          <div className="container-page pb-6 text-[0.8125rem] text-sand-200">
+            <CompanyDetails company={info?.company} tone="dark" labels={labels} />
+          </div>
+        )}
       </div>
     </footer>
   );
