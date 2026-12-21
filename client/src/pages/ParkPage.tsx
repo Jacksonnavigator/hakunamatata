@@ -75,7 +75,7 @@ function BestMonths({ months }: { months: number[] }) {
         {MONTHS.map((m, i) => (
           <li
             key={m}
-            className={`rounded-md py-1.5 ${best.has(i + 1) ? 'bg-acacia-800 font-semibold text-sand-50' : 'bg-sand-100 text-ink-500'}`}
+            className={`rounded-md py-1.5 ${best.has(i + 1) ? 'bg-sunset-400 font-semibold text-ink-900' : 'bg-sand-100 text-ink-500'}`}
           >
             {m}
           </li>

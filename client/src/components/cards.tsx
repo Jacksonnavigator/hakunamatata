@@ -20,26 +20,25 @@ export function TourCard({ tour, headingLevel = 'h3' }: { tour: TourSummary; hea
   const H = headingLevel;
   return (
     <article className={card} data-trip-card={tour.category}>
-      <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[4/5]">
-        {/* Decorative: the title over the photo names the trip. */}
+      <div className="relative aspect-[4/3] overflow-hidden">
+        {/* Decorative: the title below the photo names the trip. */}
         <Img src={withStandIns(tour.heroImage, tour)} alt="" sizes={CARD_SIZES} deferred className={`h-full w-full ${zoom}`} />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-acacia-900/90 via-acacia-900/25 to-acacia-900/10" />
         <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-sand-50/95 px-3 py-1 text-sm font-semibold text-acacia-900 shadow-sm">
           <Clock aria-hidden="true" size={15} /> {formatDays(tour.durationDays)}
         </span>
-        <div className="absolute right-5 bottom-4 left-5 text-sand-50">
-          <p className="text-xs font-semibold tracking-[0.14em] text-sunset-300 uppercase">
+      </div>
+        <div className="px-5 pt-5 text-ink-900">
+          <p className="text-xs font-semibold tracking-[0.14em] text-earth-700 uppercase">
             {categoryLabel[tour.category]} · {styleLabel[tour.style]}
           </p>
-          <H className="mt-1.5 text-2xl leading-tight !text-sand-50">
+          <H className="mt-1.5 text-2xl leading-tight">
             {/* Stretched link: whole card is clickable, one accessible link per card. */}
             <Link to={`/safaris/${tour.slug}`} className="after:absolute after:inset-0 focus:outline-none">
               {tour.title}
             </Link>
           </H>
         </div>
-      </div>
-      <div className="px-5 pt-5">
+      <div className="px-5 pt-3">
         <p className="line-clamp-3 text-ink-700">{tour.summary}</p>
         {tour.highlights.length > 0 && (
           <ul className="mt-3 space-y-1 text-sm text-ink-700" aria-label="Highlights">
@@ -69,7 +68,7 @@ export function TourCard({ tour, headingLevel = 'h3' }: { tour: TourSummary; hea
         <Link
           to={`/safaris/${tour.slug}`}
           aria-label={`View trip: ${tour.title}`}
-          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-acacia-800 px-4 py-2 text-sm font-semibold text-acacia-900 transition-colors group-hover:bg-acacia-800 group-hover:text-sand-50"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-acacia-800 px-4 py-2 text-sm font-semibold text-acacia-900 transition-colors group-hover:bg-sunset-400 group-hover:text-ink-900"
         >
           View trip <ArrowRight size={15} />
         </Link>
@@ -83,20 +82,19 @@ export function ParkCard({ park }: { park: ParkSummary }) {
     <article className={card}>
       <div className="relative aspect-[4/3] overflow-hidden">
         <Img src={park.heroImage} alt="" sizes={CARD_SIZES} deferred className={`h-full w-full ${zoom}`} />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-acacia-900/90 via-acacia-900/20 to-transparent" />
         {park.unescoSite && <UnescoBadge className="absolute top-3 left-3" />}
-        <div className="absolute right-5 bottom-4 left-5 text-sand-50">
-          <p className="text-xs font-semibold tracking-[0.14em] text-sunset-300 uppercase">
+      </div>
+        <div className="px-5 pt-5 text-ink-900">
+          <p className="text-xs font-semibold tracking-[0.14em] text-earth-700 uppercase">
             {parkTypeLabel[park.type]} · {circuitLabel[park.circuit]}
           </p>
-          <h3 className="mt-1 text-2xl !text-sand-50">
+          <h3 className="mt-1 text-2xl">
             <Link to={`/parks/${park.slug}`} className="after:absolute after:inset-0 focus:outline-none">
               {park.name}
             </Link>
           </h3>
         </div>
-      </div>
-      <div className="p-5">
+      <div className="px-5 pt-2 pb-5">
         <p className="line-clamp-2 text-ink-700">{park.summary}</p>
       </div>
     </article>

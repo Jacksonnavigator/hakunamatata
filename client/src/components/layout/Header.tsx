@@ -54,7 +54,7 @@ export function Header() {
       data-transparent={transparent || undefined}
       className={`no-print fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,border-color] duration-300 ${
         transparent
-          ? 'border-b border-sand-50/15 bg-gradient-to-b from-acacia-900/55 to-transparent'
+          ? 'border-b border-transparent [text-shadow:0_1px_8px_rgb(0_0_0/0.7)]'
           : 'border-b border-sand-200 bg-sand-50/95 shadow-[0_8px_24px_-18px_rgb(31_26_20/0.4)] backdrop-blur'
       }`}
     >
@@ -86,6 +86,7 @@ export function Header() {
               rel="noopener noreferrer"
               aria-label="WhatsApp us (opens in a new tab)"
               className={`${iconBtn} max-sm:hidden`}
+              data-header-whatsapp
             >
               <MessageCircle aria-hidden="true" size={21} />
             </a>
@@ -98,6 +99,7 @@ export function Header() {
             ref={menuButton}
             type="button"
             className={`${iconBtn} xl:hidden`}
+            data-menu-button
             aria-label="Open menu"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"

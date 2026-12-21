@@ -9,7 +9,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary: 'bg-sunset-400 text-ink-900 hover:bg-sunset-300',
-  secondary: 'bg-acacia-800 text-sand-50 hover:bg-acacia-700',
+  secondary: 'bg-sunset-400 text-ink-900 hover:bg-sunset-300',
   ghost: 'border border-acacia-800/30 text-acacia-800 hover:bg-acacia-800/5',
   light: 'border border-sand-50/60 text-sand-50 hover:bg-sand-50/10',
 };

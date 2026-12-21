@@ -94,7 +94,7 @@ export function DesktopNav({ items, tone, onOpenChange }: { items: NavItem[]; to
   const linkBase = 'whitespace-nowrap rounded-full px-2 py-2 text-[0.95rem] font-medium transition-colors 2xl:px-3';
 
   return (
-    <nav ref={navRef} aria-label="Main" className="hidden xl:block">
+    <nav ref={navRef} aria-label="Main" className="hidden xl:block" data-desktop-nav>
       <ul className="flex items-center">
         {items.map((item) => {
           const base = item.to.split('?')[0];
@@ -116,7 +116,7 @@ export function DesktopNav({ items, tone, onOpenChange }: { items: NavItem[]; to
               : 'text-ink-900 hover:text-earth-700';
           if (!item.mega) {
             return (
-              <li key={item.label}>
+              <li key={item.label} data-nav-item={base}>
                 <NavLink to={item.to} data-nav-top data-label={item.label} onKeyDown={(e) => onTopKey(e, item)} className={`${linkBase} ${color}`}>
                   {item.label}
                 </NavLink>

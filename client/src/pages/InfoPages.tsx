@@ -227,11 +227,11 @@ function PhotoSlots({ slots }: { slots: string[] }) {
 /** Closing call to action for planning pages (no prices: it asks for a quote). */
 function QuoteCta() {
   return (
-    <section aria-labelledby="quote-cta" className="rounded-3xl bg-acacia-900 p-8 text-sand-50 md:p-12">
-      <h2 id="quote-cta" className="text-3xl text-sand-50 md:text-4xl">
+    <section aria-labelledby="quote-cta" className="rounded-3xl bg-[#fdebd3] p-8 text-ink-900 md:p-12">
+      <h2 id="quote-cta" className="text-3xl md:text-4xl">
         Plan your trip with us
       </h2>
-      <p className="mt-3 max-w-2xl text-sand-200">Tell us your dates and interests and our team will send a tailored quote.</p>
+      <p className="mt-3 max-w-2xl text-ink-700">Tell us your dates and interests and our team will send a tailored quote.</p>
       <div className="mt-6">
         <ButtonLink to="/plan-my-safari">Plan my trip</ButtonLink>
       </div>

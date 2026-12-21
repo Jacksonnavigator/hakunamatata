@@ -76,7 +76,7 @@ export const pages: Record<string, PageContent> = {
     eyebrow: '100% local · Arusha, Dar es Salaam, Zanzibar',
     title: 'Tanzania, guided by the people who call it home.',
     intro: 'Tanzania safaris, hiking, vacation, and local activities. All 22 national parks and iconic reserves.',
-    heroImage: '/images/pages/home.svg',
+    heroImage: '/images/parks/serengeti.svg',
     features: whyUs,
     home: homeBlocks,
     sections: [

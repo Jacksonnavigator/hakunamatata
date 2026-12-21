@@ -42,7 +42,7 @@ export default function ParksPage() {
                       onClick={() => setStaticCircuit(c.id)}
                       aria-pressed={active?.id === c.id}
                       className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
-                        active?.id === c.id ? 'bg-acacia-800 text-sand-50' : 'bg-white text-acacia-900 ring-1 ring-sand-300 hover:bg-sand-100'
+                        active?.id === c.id ? 'bg-sunset-400 text-ink-900' : 'bg-white text-acacia-900 ring-1 ring-sand-300 hover:bg-sand-100'
                       }`}
                     >
                       {c.heading}
@@ -56,7 +56,7 @@ export default function ParksPage() {
                       preventScrollReset
                       aria-current={active?.id === c.id ? 'page' : undefined}
                       className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
-                        active?.id === c.id ? 'bg-acacia-800 text-sand-50' : 'bg-white text-acacia-900 ring-1 ring-sand-300 hover:bg-sand-100'
+                        active?.id === c.id ? 'bg-sunset-400 text-ink-900' : 'bg-white text-acacia-900 ring-1 ring-sand-300 hover:bg-sand-100'
                       }`}
                     >
                       {c.heading}

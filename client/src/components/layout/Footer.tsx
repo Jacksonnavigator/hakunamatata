@@ -15,7 +15,7 @@ import { useMainNav } from './useMainNav';
 // background data refresh waits until this boundary has hydrated (lib/revalidateAfterHydration.ts).
 const NewsletterSignup = lazyTracked(() => import('@/components/NewsletterSignup').then((m) => ({ default: m.NewsletterSignup })));
 
-const TBC = ({ children }: { children: string }) => <span className="italic text-sand-300">{children}</span>;
+const TBC = ({ children }: { children: string }) => <span className="italic text-ink-500">{children}</span>;
 
 export function Footer() {
   // Build year in the prerendered HTML and the hydration render; the visitor's current year after mount.
@@ -28,17 +28,17 @@ export function Footer() {
   const phoneLinks = (numbers: string[]) =>
     numbers.map((n, i) => (
       <span key={n}>
-        {i > 0 && <span className="px-1.5 text-sand-300">|</span>}
-        <a href={tel(n)} className="whitespace-nowrap text-sand-50 underline">{n}</a>
+        {i > 0 && <span className="px-1.5 text-ink-500">|</span>}
+        <a href={tel(n)} className="whitespace-nowrap text-ink-900 underline">{n}</a>
       </span>
     ));
-  const icon = (I: typeof Mail) => <I aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-sunset-300" />;
+  const icon = (I: typeof Mail) => <I aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-earth-700" />;
   const addressed = (info?.offices ?? []).filter((o) => o.address);
   const contactLines: { key: string; content: ReactNode }[] = [];
   if (info?.email || labels)
-    contactLines.push({ key: 'email', content: <>{icon(Mail)}{info?.email ? <a href={`mailto:${info.email}`} className="break-all text-sand-50 underline">{info.email}</a> : <TBC>Email address to be confirmed</TBC>}</> });
+    contactLines.push({ key: 'email', content: <>{icon(Mail)}{info?.email ? <a href={`mailto:${info.email}`} className="break-all text-ink-900 underline">{info.email}</a> : <TBC>Email address to be confirmed</TBC>}</> });
   if (info?.operationsEmail)
-    contactLines.push({ key: 'ops-email', content: <>{icon(Mail)}<span><a href={`mailto:${info.operationsEmail}`} className="break-all text-sand-50 underline">{info.operationsEmail}</a> <span className="text-sand-200">(operations)</span></span></> });
+    contactLines.push({ key: 'ops-email', content: <>{icon(Mail)}<span><a href={`mailto:${info.operationsEmail}`} className="break-all text-ink-900 underline">{info.operationsEmail}</a> <span className="text-ink-700">(operations)</span></span></> });
   if (info?.phone || labels)
     contactLines.push({ key: 'phone', content: <>{icon(Phone)}{info?.phone ? <span>{phoneLinks(info.phones?.length ? info.phones : [info.phone])}</span> : <TBC>Phone number to be confirmed</TBC>}</> });
   const samePhones = (info?.emergencyPhones ?? []).join() === (info?.phones ?? []).join();
@@ -49,7 +49,7 @@ export function Footer() {
         <>
           {icon(Siren)}
           <span>
-            <span className="text-sand-200">Emergency (travellers on a trip): </span>
+            <span className="text-ink-700">Emergency (travellers on a trip): </span>
             {info?.emergencyPhone ? phoneLinks(info.emergencyPhones?.length ? info.emergencyPhones : [info.emergencyPhone]) : <TBC>Emergency number to be confirmed</TBC>}
           </span>
         </>
@@ -59,8 +59,8 @@ export function Footer() {
     contactLines.push({
       key: 'offices',
       content: (
-        <span className="text-sand-200">
-          <span className="font-medium text-sand-50">Offices:</span> {(addressed.length > 0 ? addressed : info!.offices).map((o) => o.city).join(' · ')}
+        <span className="text-ink-700">
+          <span className="font-medium text-ink-900">Offices:</span> {(addressed.length > 0 ? addressed : info!.offices).map((o) => o.city).join(' · ')}
         </span>
       ),
     });
@@ -76,21 +76,21 @@ export function Footer() {
   }));
 
   return (
-    <footer className="no-print bg-acacia-900 text-sand-100">
+    <footer className="no-print border-t border-sunset-300 bg-[#fdebd3] text-ink-700">
       {/* Logo band; the newsletter needs the API, so the view-only static site shows the logo alone. */}
-      <div className="border-b border-sand-50/10">
+      <div className="border-b border-sand-200">
         <div className="container-page grid gap-6 py-8 md:grid-cols-2 md:items-center md:gap-8 md:py-12">
           <div>
             <Logo tone="light" size="lg" />
-            <p className="mt-4 max-w-md text-sand-200">{site.tagline}</p>
+            <p className="mt-4 max-w-md text-ink-700">{site.tagline}</p>
           </div>
           {!publicStatic && (
             <section aria-labelledby="footer-newsletter">
-              <p id="footer-newsletter" className="mb-3 text-xs font-semibold tracking-[0.18em] text-sunset-300 uppercase">
+              <p id="footer-newsletter" className="mb-3 text-xs font-semibold tracking-[0.18em] text-earth-700 uppercase">
                 Newsletter
               </p>
               <Suspense fallback={<div className="h-40" />}>
-                <NewsletterSignup tone="dark" />
+                <NewsletterSignup />
               </Suspense>
             </section>
           )}
@@ -104,7 +104,7 @@ export function Footer() {
             <ul className="space-y-2.5">
               {group.links.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="text-sand-100 hover:text-sunset-300">
+                  <Link to={l.to} className="text-ink-900 hover:text-earth-700">
                     {l.label}
                   </Link>
                 </li>
@@ -117,7 +117,7 @@ export function Footer() {
       {/* Contact, emergency line, offices and social links (all from server env vars). A line shows only
           when its value is set; while draft labels are on (development), unset ones say "to be confirmed". */}
       {(contactLines.length > 0 || socials.length > 0) && (
-        <div className="container-page flex flex-col gap-4 border-t border-sand-50/10 py-6 text-[0.9375rem] md:flex-row md:items-start md:justify-between md:py-8">
+        <div className="container-page flex flex-col gap-4 border-t border-sand-200 py-6 text-[0.9375rem] md:flex-row md:items-start md:justify-between md:py-8">
           <ul className="flex flex-wrap gap-x-8 gap-y-3">
             {contactLines.map((line) => (
               <li key={line.key} className="flex items-start gap-2.5">
@@ -134,7 +134,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${name} (opens in a new tab)`}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-sand-50/20 text-sand-50 hover:bg-sand-50/10"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-sand-300 text-ink-900 hover:bg-sand-100"
                   >
                     <Icon aria-hidden="true" size={20} />
                   </a>
@@ -144,8 +144,8 @@ export function Footer() {
           )}
         </div>
       )}
-      <div className="border-t border-sand-50/10">
-        <div className="container-page flex flex-col gap-3 py-6 text-sm text-sand-200 lg:flex-row lg:items-center lg:justify-between">
+      <div className="border-t border-sand-200">
+        <div className="container-page flex flex-col gap-3 py-6 text-sm text-ink-700 lg:flex-row lg:items-center lg:justify-between">
           <p>
             © {year} {info?.company.legalName ?? info?.company.tradingName ?? site.name}{info?.company.registeredAddress ? ` · ${info.company.registeredAddress}` : ''}
           </p>
@@ -153,7 +153,7 @@ export function Footer() {
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {livePolicyNav.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="hover:text-sunset-300">
+                  <Link to={l.to} className="hover:text-earth-700">
                     {l.label}
                   </Link>
                 </li>
@@ -163,8 +163,8 @@ export function Footer() {
           {showPrices && <p>{site.pricingNote}</p>}
         </div>
         {labels && (
-          <div className="container-page pb-6 text-[0.8125rem] text-sand-200">
-            <CompanyDetails company={info?.company} tone="dark" labels={labels} />
+          <div className="container-page pb-6 text-[0.8125rem] text-ink-700">
+            <CompanyDetails company={info?.company} tone="light" labels={labels} />
           </div>
         )}
       </div>
@@ -175,9 +175,9 @@ export function Footer() {
 /** A footer link column: a plain heading from md up, a disclosure button on mobile. */
 function FooterColumn({ heading, id, children }: { heading: string; id: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
-  const label = 'text-xs font-semibold tracking-[0.18em] text-sunset-300 uppercase';
+  const label = 'text-xs font-semibold tracking-[0.18em] text-earth-700 uppercase';
   return (
-    <nav aria-label={heading} className="border-b border-sand-50/10 md:border-0">
+    <nav aria-label={heading} className="border-b border-sand-200 md:border-0">
       <p className={`${label} mb-4 max-md:hidden`}>{heading}</p>
       <button
         type="button"

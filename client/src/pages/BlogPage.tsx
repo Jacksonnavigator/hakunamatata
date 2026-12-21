@@ -39,7 +39,7 @@ export default function BlogPage() {
                         <Link
                           to={href({ category: c.name })}
                           aria-current={active ? 'page' : undefined}
-                          className={`inline-block rounded-full border px-4 py-2 text-sm ${active ? 'border-acacia-800 bg-acacia-800 text-sand-50' : 'border-sand-300 bg-white text-ink-700 hover:border-acacia-700'}`}
+                          className={`inline-block rounded-full border px-4 py-2 text-sm ${active ? 'border-sunset-400 bg-sunset-400 text-ink-900' : 'border-sand-300 bg-white text-ink-700 hover:border-acacia-700'}`}
                         >
                           {c.label}
                         </Link>

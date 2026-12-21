@@ -134,3 +134,20 @@
   a { color: inherit; text-decoration: none; }
   main { padding: 0 !important; }
 }
+
+/* Google website translator (LanguagePicker): hide its top banner, tooltip and highlight. */
+.goog-te-banner-frame, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+/* Newer Google translator toolbar, spinner and hover popup (class names Google ships today). */
+iframe.VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf, .VIpgJd-ZVi9od-aZ2wEe, .VIpgJd-yAWNEb-L7lbkb, .VIpgJd-ZVi9od-l4eHX-hSRGPd, #goog-gt-tt, .goog-tooltip, .goog-tooltip:hover, .skiptranslate > iframe { display: none !important; visibility: hidden !important; }
+html, body { top: 0 !important; position: static !important; }
+.VIpgJd-yAWNEb-OEVmcd, font[style] { background-color: transparent !important; box-shadow: none !important; }
+#google_translate_element { display: none !important; }
+/* Translated pages (Google adds .translated-ltr/.translated-rtl to <html>): longer labels do not fit
+   the full menu, so drop Blog from the top menu (it stays in the footer and the mobile menu) and the
+   header WhatsApp icon (the floating button stays). */
+html:is(.translated-ltr, .translated-rtl) [data-header-whatsapp],
+html:is(.translated-ltr, .translated-rtl) [data-nav-item="/blog"] { display: none !important; }
+/* The header's text shadow is for links over the photo, not for its solid buttons. */
+header[data-transparent] [class*="bg-sunset"] { text-shadow: none; }
