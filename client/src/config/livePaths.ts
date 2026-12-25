@@ -28,7 +28,6 @@ export const livePatterns = [
   '/cancellation-policy',
   '/search',
   '/newsletter/unsubscribe',
-  '/photo-credits',
   '/northern-circuit',
   '/southern-circuit',
   '/our-guides',

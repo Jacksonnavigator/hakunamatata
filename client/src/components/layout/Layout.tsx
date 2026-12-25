@@ -10,6 +10,7 @@ import { useSiteInfo } from '@/hooks/queries';
 import { travelAgencyJsonLd } from '@/lib/jsonLd';
 import { PageSkeleton } from '@/components/QueryState';
 import { AfterHydration } from '@/lib/revalidateAfterHydration';
+import { publicStatic } from '@/config/site';
 
 export function Layout() {
   const siteInfo = useSiteInfo();
@@ -34,7 +35,10 @@ export function Layout() {
       <Footer />
       <WhatsAppButton />
       <LanguagePicker />
-      <ScrollRestoration />
+      {/* The static site loads every page as a new document (main.tsx), where React Router gives every
+          page the same history key and would restore the previous page's scroll position. The browser's
+          own restoration is right there: new pages open at the top, Back returns to where you were. */}
+      {!publicStatic && <ScrollRestoration />}
     </div>
     </HeaderOverlayProvider>
   );

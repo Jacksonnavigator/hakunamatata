@@ -37,7 +37,6 @@ export const STATIC_PUBLIC_PATHS = [
   '/faq',
   '/travel-info',
   '/contact',
-  '/photo-credits',
 ] as const;
 
 /** Shown only while prices are public; otherwise it redirects to /plan-my-safari and is not a page. */

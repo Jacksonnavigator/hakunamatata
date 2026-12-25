@@ -1,5 +1,13 @@
 let BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
 
+/**
+ * The static site has no API: its forms post to the PHP mailer that ships with it
+ * (client/public/send-enquiry.php), which emails the request to the travel team.
+ */
+const STATIC_FORMS: Record<string, string> = { '/enquiries/contact': 'contact', '/enquiries/plan-safari': 'plan-safari' };
+const postUrl = (path: string) =>
+  import.meta.env.VITE_PUBLIC_STATIC === 'true' && STATIC_FORMS[path] ? `/send-enquiry.php?form=${STATIC_FORMS[path]}` : `${BASE}/api${path}`;
+
 /** Absolute API origin for server-side rendering (the prerenderer), where relative URLs cannot be fetched. */
 export function setApiBase(url: string) {
   BASE = url.replace(/\/$/, '');
@@ -28,7 +36,7 @@ async function toApiError(res: Response): Promise<ApiError> {
 
 /** POST JSON to the API. Throws ApiError (with field errors on 400, status 429 when rate limited). */
 export async function apiPost<T>(path: string, body: unknown): Promise<T> {
-  const res = await fetch(`${BASE}/api${path}`, {
+  const res = await fetch(postUrl(path), {
     method: 'POST',
     headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
     body: JSON.stringify(body),

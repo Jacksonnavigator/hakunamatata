@@ -4,7 +4,6 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Seo } from '@/components/Seo';
 import { PageHero } from '@/components/PageHero';
 import { QueryState } from '@/components/QueryState';
-import { StaticContactNotice } from '@/components/StaticContactNotice';
 import { EstimatePanel, ESTIMATE_LABEL } from '@/components/EstimatePanel';
 import { ContactFields } from '@/components/form/ContactFields';
 import { Field, FieldError, FormAlert, Honeypot, describedBy, inputClass } from '@/components/form/Field';
@@ -18,7 +17,6 @@ import { zodResolver } from '@/lib/zodResolver';
 import { monthLabel, prefillMessage, readPlanPrefill } from '@/lib/planPrefill';
 import { ACCOMMODATION, INTERESTS, budgetOptions, LIMITS, PLAN_STEPS, dateRangeIssue, planSafariSchema, type PlanSafari, type PlanSafariInput } from '@shared/forms';
 import { estimateRange } from '@shared/estimate';
-import { publicStatic } from '@/config/site';
 
 type FieldName = FieldPath<PlanSafariInput>;
 const tripHint = `Trips can be up to ${LIMITS.maxTripDays} days.`;
@@ -32,11 +30,7 @@ export default function PlanSafariPage() {
         <>
           <Seo title={content.metaTitle} description={content.metaDescription} image={content.heroImage} appendSiteName={false} />
           <PageHero eyebrow={content.eyebrow} title={content.title} intro={content.intro} image={content.heroImage} />
-          {publicStatic ? (
-            <StaticContactNotice message="Online trip-planning requests are unavailable during this read-only launch. Please contact us directly to discuss your trip." />
-          ) : (
-            <PlanForm />
-          )}
+          <PlanForm />
         </>
       )}
     </QueryState>

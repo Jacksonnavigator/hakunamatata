@@ -32,7 +32,6 @@ const ContactPage = lazy(() => import('@/pages/ContactPage'));
 const LegalPage = lazy(() => import('@/pages/LegalPage'));
 const SearchPage = lazy(() => import('@/pages/SearchPage'));
 const UnsubscribePage = lazy(() => import('@/pages/UnsubscribePage'));
-const PhotoCreditsPage = lazy(() => import('@/pages/PhotoCreditsPage'));
 
 const AdminLayout = lazy(() => import('@/admin/AdminLayout'));
 const AdminLoginPage = lazy(() => import('@/admin/pages/LoginPage'));
@@ -115,7 +114,6 @@ export const routes: RouteObject[] = [
             { path: 'newsletter/unsubscribe', element: <UnsubscribePage /> },
           ]
         : []),
-      { path: 'photo-credits', element: <PhotoCreditsPage /> },
       // Client feedback pass, Part 2 (see docs/nav-notes.md).
       { path: 'northern-circuit', element: <CircuitPage key="northern" slug="northern-circuit" circuit="NORTHERN" /> },
       { path: 'southern-circuit', element: <CircuitPage key="southern" slug="southern-circuit" circuit="SOUTHERN" /> },

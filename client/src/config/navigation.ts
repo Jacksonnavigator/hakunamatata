@@ -124,7 +124,6 @@ export const footerNav: NavGroup[] = [
       { label: 'Contact us', to: '/contact' },
       { label: 'Travel info', to: '/travel-info' },
       { label: 'FAQ', to: '/faq' },
-      { label: 'Photo credits', to: '/photo-credits' },
     ],
   },
 ];
